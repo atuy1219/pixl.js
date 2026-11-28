@@ -73,7 +73,8 @@ EMSCRIPTEN_KEEPALIVE int allmiibo_step(unsigned count) {
     fault_set_jmp(&fault);
     bool reset = pins_is_set(pins, 29);
     for (unsigned i = 0; i < count; ++i) {
-        last_pc=cpu_reg_read(nrf52832_get_cpu(chip),ARM_REG_PC);
+        // Architectural Thumb PC reads include a +4 pipeline offset.
+        last_pc=cpu_reg_read(nrf52832_get_cpu(chip),ARM_REG_PC)-4u;
         nrf52832_step(chip);
         bool next = pins_is_set(pins, 29);
         if (reset && !next) lcd_reset(&lcd);
