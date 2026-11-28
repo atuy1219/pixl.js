@@ -1,26 +1,4772 @@
 {
   "0x0000000000000002": {
     "name": "マリオ",
-    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/aaaa/index.html"
+    "source": "manual Japanese localization",
+    "official_product_verified": false
   },
   "0x0000000000340102": {
     "name": "マリオ",
-    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abaa/index.html"
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00000000003c0102": {
+    "name": "マリオ（ゴールド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00000000003d0102": {
+    "name": "マリオ（シルバー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0000000002380602": {
+    "name": "マリオ（クラシックカラー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0000000002390602": {
+    "name": "マリオ（モダンカラー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
   },
   "0x0000000003710102": {
-    "name": "マリオ【ウェディングスタイル】",
-    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abat/index.html"
+    "name": "マリオ（ウェディングスタイル）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00000003039bff02": {
+    "name": "マリオ（パワーアップバンド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x000000030430ff02": {
+    "name": "ゴールデン（パワーアップバンド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00000004043f1c02": {
+    "name": "マリオ（木製ブロック）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0000000404431c02": {
+    "name": "マリオ（メロディカー）（木製ブロック）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0000010000190002": {
+    "name": "ドクターマリオ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0000030003a60102": {
+    "name": "マリオ（ネコ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
   },
   "0x0000040004c10102": {
     "name": "ゾウマリオ",
-    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abay/index.html"
+    "source": "manual Japanese localization",
+    "official_product_verified": false
   },
   "0x0000050004e90102": {
-    "name": "マリオ&チコ",
-    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abbb/index.html"
+    "name": "マリオ＆チコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00010000000c0002": {
+    "name": "ルイージ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0001000000350102": {
+    "name": "ルイージ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00010003039cff02": {
+    "name": "ルイージ（パワーアップバンド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0001000404401c02": {
+    "name": "ルイージ（木製ブロック）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0002000000010002": {
+    "name": "ピーチ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0002000000360102": {
+    "name": "ピーチ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0002000003720102": {
+    "name": "ピーチ（ウェディングスタイル）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00020003039dff02": {
+    "name": "ピーチ（パワーアップバンド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0002000404411c02": {
+    "name": "ピーチ（木製ブロック）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0002010003a70102": {
+    "name": "ピーチ（ネコ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0003000000020002": {
+    "name": "ヨッシー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0003000000370102": {
+    "name": "ヨッシー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00030003039fff02": {
+    "name": "ヨッシー（パワーアップバンド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0003000404421c02": {
+    "name": "ヨッシー（木製ブロック）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0003010200410302": {
+    "name": "あみぐるみヨッシー（みどり）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0003010200420302": {
+    "name": "あみぐるみヨッシー（ピンク）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0003010200430302": {
+    "name": "あみぐるみヨッシー（みずいろ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00030102023e0302": {
+    "name": "あみぐるみヨッシー ビッグ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0004000002620102": {
+    "name": "ロゼッタ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0004010000130002": {
+    "name": "ロゼッタ＆チコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
   },
   "0x0004010004ea0102": {
-    "name": "ロゼッタ&チコ",
-    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abbc/index.html"
+    "name": "ロゼッタ＆チコたち",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0005000000140002": {
+    "name": "クッパ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0005000000390102": {
+    "name": "クッパ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0005000003730102": {
+    "name": "クッパ（ウェディングスタイル）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0005ff00023a0702": {
+    "name": "ハンマースラムクッパ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0006000000150002": {
+    "name": "クッパJr.",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00070000001a0002": {
+    "name": "ワリオ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0007000002630102": {
+    "name": "ワリオ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0008000000030002": {
+    "name": "ドンキーコング",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0008000002640102": {
+    "name": "ドンキーコング",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x000800030431ff02": {
+    "name": "ドンキーコング（パワーアップバンド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00080100042f1a02": {
+    "name": "ドンキーコング＆ポリーン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0008ff00023b0702": {
+    "name": "ターボチャージドンキーコング",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00090000000d0002": {
+    "name": "ディディーコング",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0009000002650102": {
+    "name": "ディディーコング",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x000900030432ff02": {
+    "name": "ディディーコング（パワーアップバンド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x000a000000380102": {
+    "name": "キノピオ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x000a000303a0ff02": {
+    "name": "キノピオ（パワーアップバンド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x000a000404451c02": {
+    "name": "キノピオ（木製ブロック）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x000a010004c20102": {
+    "name": "キノピオ隊長＆おしゃべりフラワー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0013000002660102": {
+    "name": "デイジー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00130000037a0002": {
+    "name": "デイジー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00130003039eff02": {
+    "name": "デイジー（パワーアップバンド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0014000002670102": {
+    "name": "ワルイージ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0015000003670102": {
+    "name": "クリボー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0017000002680102": {
+    "name": "テレサ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0023000003680102": {
+    "name": "ノコノコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00240000038d0002": {
+    "name": "パックンフラワー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0025010004c30102": {
+    "name": "ポプリン＆フロリアン王子",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00800102035d0302": {
+    "name": "ポチ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x00c00000037b0002": {
+    "name": "キングクルール",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0100000000040002": {
+    "name": "リンク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01000000034b0902": {
+    "name": "リンク（時のオカリナ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01000000034c0902": {
+    "name": "リンク（ムジュラの仮面）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01000000034d0902": {
+    "name": "リンク（トワイライトプリンセス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01000000034e0902": {
+    "name": "リンク（スカイウォードソード）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01000000034f0902": {
+    "name": "リンク（ドット）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0100000003530902": {
+    "name": "リンク（弓）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0100000003540902": {
+    "name": "リンク（騎乗）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01000000037c0002": {
+    "name": "こどもリンク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0100000003990902": {
+    "name": "リンク（夢をみる島）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0100000004180902": {
+    "name": "リンク（ティアーズ オブ ザ キングダム）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0100010000160002": {
+    "name": "トゥーンリンク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0100010003500902": {
+    "name": "トゥーンリンク（風のタクト）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01010000000e0002": {
+    "name": "ゼルダ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0101000003520902": {
+    "name": "ゼルダ（風のタクト）（風のタクト）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0101000003560902": {
+    "name": "ゼルダ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0101000004190902": {
+    "name": "ゼルダ（ティアーズ オブ ザ キングダム）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0101010000170002": {
+    "name": "シーク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0101030004140902": {
+    "name": "ゼルダ＆ロフトバード",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01020100001b0002": {
+    "name": "ガノンドロフ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01020100041a0902": {
+    "name": "ガノンドロフ（ティアーズ オブ ザ キングダム）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01030000024f0902": {
+    "name": "ウルフリンク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0105000003580902": {
+    "name": "ダルケル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0106000003590902": {
+    "name": "ウルボザ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01070000035a0902": {
+    "name": "ミファー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01080000035b0902": {
+    "name": "リーバル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0109000004a30902": {
+    "name": "ルージュ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x010a000004a40902": {
+    "name": "シド",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x010b000004a50902": {
+    "name": "チューリ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x010c000004a60902": {
+    "name": "ユン坊",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x010d000004a70902": {
+    "name": "ミネルのゴーレム",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0140000003550902": {
+    "name": "ガーディアン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01410000035c0902": {
+    "name": "ボコブリン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0180000000080002": {
+    "name": "むらびと",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01810000024b0502": {
+    "name": "しずえ（夏服）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01810000037d0002": {
+    "name": "しずえ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0181000100440502": {
+    "name": "しずえ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0181000101d40502": {
+    "name": "しずえ（キャラぱふぇ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01810100023f0502": {
+    "name": "しずえ（冬服）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0181010100b40502": {
+    "name": "しずえ（冬服）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01810201011a0502": {
+    "name": "しずえ（着物）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0181030101700502": {
+    "name": "しずえ（ドレス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0181040103aa0502": {
+    "name": "しずえ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0181050103bf0502": {
+    "name": "しずえ（セーター）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0182000002400502": {
+    "name": "とたけけ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0182000100a80502": {
+    "name": "とたけけ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0182000101d80502": {
+    "name": "とたけけ（ぴこぷり）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0182000103b20502": {
+    "name": "とたけけ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0182010100460502": {
+    "name": "DJ K.K.",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0183000002420502": {
+    "name": "たぬきち",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0183000100450502": {
+    "name": "たぬきち",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01830101010e0502": {
+    "name": "たぬきち（ジャケット）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0183020103a80502": {
+    "name": "たぬきち",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0183030103be0502": {
+    "name": "たぬきち（コート）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01840000024d0502": {
+    "name": "まめきち＆つぶきち",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0184050103a90502": {
+    "name": "まめきち＆つぶきち",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01850001004b0502": {
+    "name": "まめきち",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0185020101170502": {
+    "name": "まめきち（エプロン）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0185040101790502": {
+    "name": "まめきち（スーツ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0186010100af0502": {
+    "name": "つぶきち（制服）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0186030101750502": {
+    "name": "つぶきち（スーツ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0187000100470502": {
+    "name": "あさみ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0187000103b00502": {
+    "name": "あさみ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0188000002410502": {
+    "name": "きぬよ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0188000101120502": {
+    "name": "きぬよ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0188000103af0502": {
+    "name": "きぬよ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0189000100ab0502": {
+    "name": "ケイト",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0189010103b10502": {
+    "name": "ことの",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018a000002450502": {
+    "name": "リサ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018a000100a90502": {
+    "name": "リサ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018b000002460502": {
+    "name": "カイゾー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018b000101150502": {
+    "name": "カイゾー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018c000002430502": {
+    "name": "ケント",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018c0001004c0502": {
+    "name": "ケント",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018c010101180502": {
+    "name": "ケント（レインコート）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018d0000024c0502": {
+    "name": "みしらぬネコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018d0001010c0502": {
+    "name": "みしらぬネコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018e000002490502": {
+    "name": "リセットさん",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018e000100490502": {
+    "name": "リセットさん",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018e010101780502": {
+    "name": "リセットさん（帽子なし）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018f000100b30502": {
+    "name": "ラケットさん",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x018f010101190502": {
+    "name": "ラケットさん（帽子なし）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0190000101710502": {
+    "name": "マスター",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01910001004e0502": {
+    "name": "カットリーヌ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0192000002470502": {
+    "name": "フータ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01920001010d0502": {
+    "name": "フータ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0192000103ad0502": {
+    "name": "フータ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0193000002480502": {
+    "name": "フーコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0193000101740502": {
+    "name": "フーコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0193000103ae0502": {
+    "name": "フーコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01940000024a0502": {
+    "name": "シャンク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0194000100aa0502": {
+    "name": "シャンク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0194000103b60502": {
+    "name": "シャンク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0195000100b00502": {
+    "name": "えきいんさん",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01960000024e0502": {
+    "name": "かっぺい",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0196000100480502": {
+    "name": "かっぺい",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0197000101770502": {
+    "name": "ゲコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0198000100b10502": {
+    "name": "クーコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0199000101160502": {
+    "name": "クク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x019a000100b70502": {
+    "name": "うおまさ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x019b000100b60502": {
+    "name": "カメヤマさん",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x019c000101730502": {
+    "name": "パロンチーノ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x019d000100ac0502": {
+    "name": "おまわりさんA",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x019e000100ad0502": {
+    "name": "おまわりさんB",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x019f000101110502": {
+    "name": "ぺりお",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a00001010f0502": {
+    "name": "ぺりこ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a1000101100502": {
+    "name": "ぺりみ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a20001017d0502": {
+    "name": "ジョニー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a2000103b90502": {
+    "name": "ジョニー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a30001004a0502": {
+    "name": "カブリバ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a40001004d0502": {
+    "name": "ラコスケ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a5000101720502": {
+    "name": "ハッケミィ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a6000100500502": {
+    "name": "ローラン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a6000103b70502": {
+    "name": "ローラン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a7000101140502": {
+    "name": "セイイチ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a80001004f0502": {
+    "name": "つねきち",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a80101017e0502": {
+    "name": "つねきち（シャツ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01a9000101760502": {
+    "name": "グレース",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01aa000100530502": {
+    "name": "ホンマさん",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01ab0001017c0502": {
+    "name": "ベルリーナ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01ac0001017f0502": {
+    "name": "ぴょんたろう",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01ad000100b80502": {
+    "name": "パンプキング",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01ae0001011b0502": {
+    "name": "フランクリン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01af0001011c0502": {
+    "name": "ジングル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01b0000100520502": {
+    "name": "コトブキ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01b1000100b20502": {
+    "name": "ししょー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01b10101017b0502": {
+    "name": "ししょー（派手なジャケット）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01b3000100b50502": {
+    "name": "あやしいネコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01b4000101130502": {
+    "name": "レイジ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01b5000100510502": {
+    "name": "ゆめみ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01b6000100ae0502": {
+    "name": "まいこちゃん",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01c1000002440502": {
+    "name": "タクミ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01c1000100540502": {
+    "name": "タクミ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01c10101017a0502": {
+    "name": "タクミ（黒いスカートとリボン）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x01c1020103bb0502": {
+    "name": "タクミ（島）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0200000100a10502": {
+    "name": "さくらじま",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02010001016a0502": {
+    "name": "マコト",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0202000101030502": {
+    "name": "パトラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02030001019a0502": {
+    "name": "あるみ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0206000103120502": {
+    "name": "こまち",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0208000100960502": {
+    "name": "みやび",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02090001019f0502": {
+    "name": "アントニオ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0214000100e40502": {
+    "name": "たいへいた",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0215000101820502": {
+    "name": "タンタン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0216000100570502": {
+    "name": "ガンテツ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0217000101b30502": {
+    "name": "チャウヤン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02190001007e0502": {
+    "name": "バッカス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x021a000100da0502": {
+    "name": "クロー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x021b000100800502": {
+    "name": "れんにゅう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x021c000102f70502": {
+    "name": "ネーヤ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x021d000101cd0502": {
+    "name": "ムー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x021e000101230502": {
+    "name": "レイチェル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x021f000103170502": {
+    "name": "ダイク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0220000100fd0502": {
+    "name": "チャーミー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02210001013c0502": {
+    "name": "ベアード",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0222000101440502": {
+    "name": "クマロス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x022d000100f20502": {
+    "name": "ツバクロ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x022e000101d30502": {
+    "name": "パーチク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x022f0001011e0502": {
+    "name": "アンチョビ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0230000101d20502": {
+    "name": "ピーチク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02310001006a0502": {
+    "name": "ジーニョ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0232000102ea0502": {
+    "name": "レイコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0233000103060502": {
+    "name": "イッテツ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0235000100840502": {
+    "name": "うずまき",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0238000102f80502": {
+    "name": "ジャコテン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x023c000100bd0502": {
+    "name": "マスカラス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x023d000101b50502": {
+    "name": "ジョッキー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x023e000100d10502": {
+    "name": "ふみたろう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x023f000101660502": {
+    "name": "ちゅんのすけ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x024a000101d10502": {
+    "name": "セルバンテス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x024b000101260502": {
+    "name": "ロデオ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x024d000102f60502": {
+    "name": "モーリス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x024f000100810502": {
+    "name": "ボルシチ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0251000100c10502": {
+    "name": "テッチャン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0252000100fe0502": {
+    "name": "ノルマン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x025d000100550502": {
+    "name": "ニコバン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x025e000101250502": {
+    "name": "マール",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x025f000101c50502": {
+    "name": "ブーケ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x025f000101d70502": {
+    "name": "ブーケ（amiiboフェスティバル）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0260000100d20502": {
+    "name": "オリビア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0261000100650502": {
+    "name": "キャビア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0262000101370502": {
+    "name": "ヒャクパー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0263000100750502": {
+    "name": "ビンタ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0264000101ac0502": {
+    "name": "たま",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0265000101540502": {
+    "name": "ジンペイ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0266000100680502": {
+    "name": "かぶきち",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0267000101080502": {
+    "name": "１ごう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02680001007d0502": {
+    "name": "ジェーン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02690001011f0502": {
+    "name": "トラこ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x026a000101460502": {
+    "name": "アセクサ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x026b000100e90502": {
+    "name": "ショコラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x026c000100c30502": {
+    "name": "バンタム",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x026d0001013f0502": {
+    "name": "さっち",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x026e000100ba0502": {
+    "name": "みかっち",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x026f000101900502": {
+    "name": "ラムネ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0270000100ff0502": {
+    "name": "ナイル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02710001019b0502": {
+    "name": "チャス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0272000101860502": {
+    "name": "ちょい",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x027d000100630502": {
+    "name": "グルミン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x027e000101690502": {
+    "name": "メープル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x027f000100b90502": {
+    "name": "ポンチョ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0280000100830502": {
+    "name": "きんぞう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0281000101200502": {
+    "name": "アイダホ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0282000101810502": {
+    "name": "パッチ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0282000101d60502": {
+    "name": "パッチ（amiiboフェスティバル）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0283000100c70502": {
+    "name": "ガビ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0284000102fe0502": {
+    "name": "のりお",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0286000103130502": {
+    "name": "ピッコロ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02870001005a0502": {
+    "name": "アセロラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x028a000102e90502": {
+    "name": "メイ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x028b000100e30502": {
+    "name": "ジャスミン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x028c0001013e0502": {
+    "name": "パンタ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x028d000101bd0502": {
+    "name": "ニッシー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x028e0001019e0502": {
+    "name": "アネッサ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x028f0101031a0502": {
+    "name": "マーティー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0299000100950502": {
+    "name": "ケンタ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x029a000100ee0502": {
+    "name": "ぺしみち",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x029b000100cb0502": {
+    "name": "しもやけ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x029e0001013d0502": {
+    "name": "ドミグラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02a2000101ba0502": {
+    "name": "アリア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02a3000102ff0502": {
+    "name": "パタヤ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02a4000100720502": {
+    "name": "キンカク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02a50001018c0502": {
+    "name": "カサンドラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02a6000101240502": {
+    "name": "クロベエ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02b1000100690502": {
+    "name": "カルピ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02b2000100c40502": {
+    "name": "まきば",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02b70001030f0502": {
+    "name": "いさこ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02b80001019c0502": {
+    "name": "ハナコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02c3000100dc0502": {
+    "name": "アルベルト",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02c4000100670502": {
+    "name": "クロコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02c5000103080502": {
+    "name": "ホウサク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02c7000101220502": {
+    "name": "ヤマト",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02c9000100cd0502": {
+    "name": "ハイド",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02ca000101ca0502": {
+    "name": "アリゲッティ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02cb000101360502": {
+    "name": "タツオ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02d6000100560502": {
+    "name": "ドレミ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02d7000101300502": {
+    "name": "タケル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02d8000100e20502": {
+    "name": "ネルソン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02d9000101c80502": {
+    "name": "ブルース",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02da000101330502": {
+    "name": "ナディア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02db0001005e0502": {
+    "name": "トムソン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02dc000100be0502": {
+    "name": "ジェシカ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02dd000100ea0502": {
+    "name": "ペーター",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02de0001009c0502": {
+    "name": "ナタリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02df000101910502": {
+    "name": "チャック",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02e00101031d0502": {
+    "name": "チェルシー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x02ea000101800502": {
+    "name": "キャラメル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02ea000101d50502": {
+    "name": "キャラメル（amiiboフェスティバル）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x02eb000100de0502": {
+    "name": "ジョン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02ec000101c40502": {
+    "name": "ラッキー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02ed0001015a0502": {
+    "name": "ロビン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02ee000101990502": {
+    "name": "トミ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02ef000100580502": {
+    "name": "ブレンダ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02f0000100a70502": {
+    "name": "ベン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02f1000101450502": {
+    "name": "バニラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02f2000100cc0502": {
+    "name": "ペリーヌ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02f3000102f90502": {
+    "name": "マロン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02f4000103050502": {
+    "name": "ベーグル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02f8000101380502": {
+    "name": "チャンプ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02f9000101020502": {
+    "name": "もんじゃ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02fa000100970502": {
+    "name": "ハチ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02fb000100900502": {
+    "name": "ハンナ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x02fc0001018f0502": {
+    "name": "ボブ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0307000100640502": {
+    "name": "ピータン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03080001014d0502": {
+    "name": "リチャード",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0309000100c60502": {
+    "name": "ナッキー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x030a000101c70502": {
+    "name": "アンヌ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x030b000100790502": {
+    "name": "まりも",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x030c000101b80502": {
+    "name": "のりっぺ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x030d000101840502": {
+    "name": "スミモモ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x030e0001012f0502": {
+    "name": "マグロ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x030f0001016d0502": {
+    "name": "ボン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0310000100f80502": {
+    "name": "フォアグラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0311000100d60502": {
+    "name": "マモル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0312000103090502": {
+    "name": "アチョット",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0313000101210502": {
+    "name": "ミランダ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0314000102f40502": {
+    "name": "ケチャップ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0316000101c00502": {
+    "name": "スワンソン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0317000100a60502": {
+    "name": "カモミ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03180001006c0502": {
+    "name": "タックン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0323000100760502": {
+    "name": "オパール",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0324000101890502": {
+    "name": "ヒュージ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03250001010a0502": {
+    "name": "３ごう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0326000101390502": {
+    "name": "エレフィン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0327000101c30502": {
+    "name": "サリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0328000102eb0502": {
+    "name": "パオロ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03290001009d0502": {
+    "name": "エックスエル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x032a000103070502": {
+    "name": "エクレア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x032c000101480502": {
+    "name": "はじめ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x032d000100bc0502": {
+    "name": "ティーナ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x032e0101031c0502": {
+    "name": "フィーカ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x03380001011d0502": {
+    "name": "レイニー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0339000101b10502": {
+    "name": "ガチャ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x033a000101cc0502": {
+    "name": "コージィ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x033b000100fa0502": {
+    "name": "フルメタル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x033c000101000502": {
+    "name": "ドク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x033d0001013a0502": {
+    "name": "サム",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x033e000101a20502": {
+    "name": "チョキ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x033f0001008f0502": {
+    "name": "クワトロ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03410001030e0502": {
+    "name": "タンボ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0342000101280502": {
+    "name": "ハルマキ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0343000102ef0502": {
+    "name": "ストロー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0344000100c50502": {
+    "name": "カール",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03450001005f0502": {
+    "name": "エスメラルダ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0347000103020502": {
+    "name": "カックン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03480001006b0502": {
+    "name": "リンダ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03490001018d0502": {
+    "name": "タイシ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x034a000101430502": {
+    "name": "アイーダ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x034b0001009f0502": {
+    "name": "ヘンリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0356000101350502": {
+    "name": "ユキ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0357000100eb0502": {
+    "name": "スミ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0358000102fa0502": {
+    "name": "アーシンド",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x035a000100850502": {
+    "name": "ビリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x035c000101290502": {
+    "name": "ピティエ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x035d000100c90502": {
+    "name": "やさお",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x035e0001018e0502": {
+    "name": "バーバラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0369000100d30502": {
+    "name": "アラン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x036a0001019d0502": {
+    "name": "ダンベル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x036b0001018b0502": {
+    "name": "まんたろう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x036d000103040502": {
+    "name": "マッスル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x036e000102fb0502": {
+    "name": "ボイド",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03700001015d0502": {
+    "name": "ウズメ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03710001005c0502": {
+    "name": "たもつ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03720001010b0502": {
+    "name": "４ごう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0373000101340502": {
+    "name": "スナイル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0374010103190502": {
+    "name": "リラ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x037e000101560502": {
+    "name": "ハムスケ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x037f000101aa0502": {
+    "name": "アップル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0380000101870502": {
+    "name": "グラハム",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0381000100d50502": {
+    "name": "ジミー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03820001016b0502": {
+    "name": "シャンティ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03830001009b0502": {
+    "name": "どぐろう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0384000100860502": {
+    "name": "ゆきみ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0385000101060502": {
+    "name": "ハムジ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0390000101850502": {
+    "name": "ゴンザレス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0392000101270502": {
+    "name": "チャコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0393000100a00502": {
+    "name": "あんこ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0394000100890502": {
+    "name": "ガブリエル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0395000102fc0502": {
+    "name": "エーミー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0398000100bf0502": {
+    "name": "オリバー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0399000101c20502": {
+    "name": "ディビッド",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03a40001014f0502": {
+    "name": "ヴァヤシコフ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03a50001015b0502": {
+    "name": "セントアロー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03a6000100c80502": {
+    "name": "サバンナ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03a7000101a10502": {
+    "name": "サブレ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03a8000100910502": {
+    "name": "シュバルツ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03a9000100710502": {
+    "name": "マキバスター",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03aa000100e60502": {
+    "name": "キザノホマレ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03ab000103160502": {
+    "name": "アイソトープ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03ac000101880502": {
+    "name": "ドサコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03ad000101b20502": {
+    "name": "シルブプレ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03ae000100870502": {
+    "name": "デースケ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03af0001012c0502": {
+    "name": "アンソニー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03b0000101a90502": {
+    "name": "オカッピ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03b1000100f00502": {
+    "name": "ジュリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03bc0001008a0502": {
+    "name": "ユーカリ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03bd000100f90502": {
+    "name": "メルボルン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03be000101980502": {
+    "name": "アデレード",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03bf000101bc0502": {
+    "name": "シドニー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03c0000103100502": {
+    "name": "ゴンゾー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03c1000100bb0502": {
+    "name": "ドングリ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03c40001012b0502": {
+    "name": "キャンベラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03c50001015c0502": {
+    "name": "オズモンド",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03c6000100930502": {
+    "name": "ロッキー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03d1000100c20502": {
+    "name": "アップリケ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03d2000100e50502": {
+    "name": "アザラク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03d3000102f30502": {
+    "name": "マミィ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03d6000101570502": {
+    "name": "キッズ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03d7000101b40502": {
+    "name": "シルビア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03d9000101a50502": {
+    "name": "カンロク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03da000101510502": {
+    "name": "マイク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03db0001006d0502": {
+    "name": "マリア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03e6000100ec0502": {
+    "name": "グラさん",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03e70001012a0502": {
+    "name": "キング",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03e8000102f50502": {
+    "name": "サンデー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03ea0001030b0502": {
+    "name": "ティーチャー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03ec000101830502": {
+    "name": "リック",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03ed000101a30502": {
+    "name": "アーサー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03ee0001008b0502": {
+    "name": "ライオネル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03fa000100d00502": {
+    "name": "チッチ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03fb000101cf0502": {
+    "name": "エテキチ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03fc000101470502": {
+    "name": "エイプリル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03fd000101580502": {
+    "name": "サルモンティ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03fe000101a40502": {
+    "name": "モンこ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x03ff000100f40502": {
+    "name": "さすけ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04000001006f0502": {
+    "name": "シェリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0401000100660502": {
+    "name": "デリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x040c000101590502": {
+    "name": "とめ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x040d000100780502": {
+    "name": "らっきょ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x040e000100880502": {
+    "name": "イザベラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x040f000101500502": {
+    "name": "サラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04100001007f0502": {
+    "name": "ピース",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0411000101ab0502": {
+    "name": "ジャン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04140001030a0502": {
+    "name": "かんゆ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0415000101bb0502": {
+    "name": "ちょろきち",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0416000100fb0502": {
+    "name": "ラザニア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0418000100d80502": {
+    "name": "ブロッコリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x041a000100e00502": {
+    "name": "ピン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x041b000100f10502": {
+    "name": "マルコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x041c000101410502": {
+    "name": "ふくこ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x041d0001018a0502": {
+    "name": "チューこ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x041e0001015f0502": {
+    "name": "チーズ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0429000100700502": {
+    "name": "おくたろう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x042a0001012d0502": {
+    "name": "タコリーナ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x042b000101af0502": {
+    "name": "タコヤ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0436000101940502": {
+    "name": "タキュ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0437000101050502": {
+    "name": "ちとせ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0438000103000502": {
+    "name": "ラン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0439000103110502": {
+    "name": "ヘルツ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x043b000103030502": {
+    "name": "ジュリア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x043c000101cb0502": {
+    "name": "トキオ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x043d0001007c0502": {
+    "name": "ケイン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x043e000101490502": {
+    "name": "しのぶ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x043f000101550502": {
+    "name": "フララ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0440000100ca0502": {
+    "name": "ヒノコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x044b0001016c0502": {
+    "name": "アポロ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x044c0001008e0502": {
+    "name": "アンデス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x044d000101930502": {
+    "name": "セバスチャン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x044e000103150502": {
+    "name": "ひでよし",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0450000100cf0502": {
+    "name": "クスケチャ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04510001015e0502": {
+    "name": "ハルク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0452000100730502": {
+    "name": "ギンカク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0453000101040502": {
+    "name": "フランク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0454000101ae0502": {
+    "name": "ティファニー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x045f000101a80502": {
+    "name": "オーロラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0460000100a50502": {
+    "name": "ペンタ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0461000101610502": {
+    "name": "ビス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0462000100f60502": {
+    "name": "ダルマン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0463000101310502": {
+    "name": "サブリナ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0464000100c00502": {
+    "name": "ポーラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04650001006e0502": {
+    "name": "ホッケー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0468000102f20502": {
+    "name": "カマボコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0469000101640502": {
+    "name": "ショーイ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x046a000101d00502": {
+    "name": "のりまき",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x046b000101970502": {
+    "name": "ボルト",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x046c0001008c0502": {
+    "name": "レイラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x046d000100f30502": {
+    "name": "フラッペ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0478000101630502": {
+    "name": "ハムカツ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0479000100920502": {
+    "name": "トンコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x047a000100600502": {
+    "name": "グレオ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x047b000100f50502": {
+    "name": "クッチャネ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x047c000101a00502": {
+    "name": "ルーシー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x047d0001012e0502": {
+    "name": "ポーク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x04800001008d0502": {
+    "name": "ハカセ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0481000102f10502": {
+    "name": "ダリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0482000102fd0502": {
+    "name": "マーガレット",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0483000101b00502": {
+    "name": "ちえり",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04850001014c0502": {
+    "name": "ためこ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0486000100fc0502": {
+    "name": "トンファン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0487000101bf0502": {
+    "name": "イノッチ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0488000100980502": {
+    "name": "ブリトニー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0489000100ef0502": {
+    "name": "アグネス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04940001009a0502": {
+    "name": "リリアン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0495000101920502": {
+    "name": "マーサ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0496000100d90502": {
+    "name": "やよい",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04970001007a0502": {
+    "name": "モモチ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04980001014a0502": {
+    "name": "モサキチ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0499000100df0502": {
+    "name": "ペチカ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x049a0001014e0502": {
+    "name": "ロッタ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x049b000100610502": {
+    "name": "バズレー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x049c000101400502": {
+    "name": "ゲンジ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x049d000100ed0502": {
+    "name": "ルナ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x049e000101b70502": {
+    "name": "トビオ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x049f000103010502": {
+    "name": "ビネガー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04a00001016e0502": {
+    "name": "フランソワ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04a10001016f0502": {
+    "name": "クリスチーヌ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04a2000102e80502": {
+    "name": "プースケ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04a3000101c90502": {
+    "name": "サントス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x04a4000100d40502": {
+    "name": "チョコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04a5000100740502": {
+    "name": "ミミィ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04a6000100a30502": {
+    "name": "アマミン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04a7000101a60502": {
+    "name": "ミラコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04a80101031e0502": {
+    "name": "トビー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x04b2000101b90502": {
+    "name": "くるぶし",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04b3000100dd0502": {
+    "name": "ユメコ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04b40001030c0502": {
+    "name": "スクワット",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04b6000102ec0502": {
+    "name": "みつお",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04b9000101600502": {
+    "name": "パティ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04ba0001005d0502": {
+    "name": "おさい",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04c5000101010502": {
+    "name": "メリヤス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04c6000101670502": {
+    "name": "トロワ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04c7000100940502": {
+    "name": "モヘア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04c8000102ed0502": {
+    "name": "アクリル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04c90001030d0502": {
+    "name": "ラムール",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04cc000100a40502": {
+    "name": "マリー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04cd000101520502": {
+    "name": "カルロス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04ce000100db0502": {
+    "name": "みぞれ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04cf000100e10502": {
+    "name": "つかさ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04d0000101960502": {
+    "name": "ウェンディ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04d10001009e0502": {
+    "name": "フリル",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04d2000101a70502": {
+    "name": "ジュペッティ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04d30101031b0502": {
+    "name": "エトワール",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x04dd000100a20502": {
+    "name": "ももこ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04de000100ce0502": {
+    "name": "シルエット",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04df000100e80502": {
+    "name": "リッキー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04e0000100f70502": {
+    "name": "レベッカ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04e1000101be0502": {
+    "name": "ガリガリ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04e2000101090502": {
+    "name": "２ごう",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04e3000101650502": {
+    "name": "キャロライン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04e4000101b60502": {
+    "name": "ララミー",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04e5000101ad0502": {
+    "name": "スパーク",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04e6000100820502": {
+    "name": "ミント",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04e7000101320502": {
+    "name": "カジロウ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04e8000101ce0502": {
+    "name": "パセリ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04ea000103180502": {
+    "name": "ナターシャ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04eb000102f00502": {
+    "name": "もんぺ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04ec000100770502": {
+    "name": "グミ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04ed000100620502": {
+    "name": "クリス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04ee0001014b0502": {
+    "name": "ジュン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04ef0001013b0502": {
+    "name": "アイリス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04fa000101680502": {
+    "name": "チョモラン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04fb000101c60502": {
+    "name": "ゴメス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04fc000102ee0502": {
+    "name": "ハリマオ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04fd0001007b0502": {
+    "name": "ルーズ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04fe000100590502": {
+    "name": "ヒョウタ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x04ff000101620502": {
+    "name": "マリリン",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0500000100e70502": {
+    "name": "コユキ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x050b000100990502": {
+    "name": "チーフ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x050c000101c10502": {
+    "name": "ブンジロウ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x050d000101420502": {
+    "name": "ロボ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x050e000100d70502": {
+    "name": "ビアンカ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x050f000103140502": {
+    "name": "けん",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0510000101070502": {
+    "name": "ツンドラ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0511000101950502": {
+    "name": "シベリア",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0513000102e70502": {
+    "name": "ヴァネッサ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0514000101530502": {
+    "name": "リリィ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x05150001005b0502": {
+    "name": "リカルド",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0580000000050002": {
+    "name": "フォックス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05810000001c0002": {
+    "name": "ファルコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05840000037e0002": {
+    "name": "ウルフ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c0000000060002": {
+    "name": "サムス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c0000003651302": {
+    "name": "サムス・アラン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c0000004121302": {
+    "name": "サムス（メトロイド ドレッド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c00000043a1302": {
+    "name": "サムス＆ヴァイオラ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c00000043b1302": {
+    "name": "サムス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c00100001d0002": {
+    "name": "ゼロスーツサムス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c1000003661302": {
+    "name": "メトロイド",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c20000037f0002": {
+    "name": "リドリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c3000003800002": {
+    "name": "ダークサムス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c4000004131302": {
+    "name": "E.M.M.I.",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x05c50000043c1302": {
+    "name": "サイラックス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0600000000120002": {
+    "name": "キャプテン・ファルコン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x06400100001e0002": {
+    "name": "ピクミン＆オリマー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x06420000035f1102": {
+    "name": "ピクミン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x06c00000000f0002": {
+    "name": "リトル・マック",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0700000000070002": {
+    "name": "Wii Fit トレーナー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0740000000100002": {
+    "name": "ピット",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0741000000200002": {
+    "name": "ブラックピット",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x07420000001f0002": {
+    "name": "パルテナ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x07800000002d0002": {
+    "name": "Mr.ゲーム＆ウォッチ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x07810000002e0002": {
+    "name": "ロボット（ファミコン）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0781000000330002": {
+    "name": "ロボット（NES）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x07820000002f0002": {
+    "name": "ダックハント",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x078f000003810002": {
+    "name": "アイスクライマー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x07c0000000210002": {
+    "name": "Mii 格闘タイプ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x07c0010000220002": {
+    "name": "Mii 剣術タイプ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x07c0020000230002": {
+    "name": "Mii 射撃タイプ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08000100003e0402": {
+    "name": "ガール",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08000100025f0402": {
+    "name": "ガール（ライムグリーン）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0800010003690402": {
+    "name": "ガール（ネオンピンク）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0800010003820002": {
+    "name": "インクリング",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0800010004150402": {
+    "name": "インクリング（イエロー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08000200003f0402": {
+    "name": "ボーイ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0800020002600402": {
+    "name": "ボーイ（パープル）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08000200036a0402": {
+    "name": "ボーイ（ネオングリーン）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0800030000400402": {
+    "name": "イカ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0800030002610402": {
+    "name": "イカ（オレンジ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08000300036b0402": {
+    "name": "イカ（ネオンパープル）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08010000025d0402": {
+    "name": "アオリ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0801000004360402": {
+    "name": "アオリ（オルタナ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08020000025e0402": {
+    "name": "ホタル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0802000004370402": {
+    "name": "ホタル（オルタナ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0803000003760402": {
+    "name": "ヒメ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0803000004380402": {
+    "name": "ヒメ（サイド・オーダー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0804000003770402": {
+    "name": "イイダ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0804000004390402": {
+    "name": "イイダ（サイド・オーダー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08050100038e0402": {
+    "name": "タコガール",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08050200038f0402": {
+    "name": "タコボーイ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08050200041b0402": {
+    "name": "オクトリング（ブルー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0805030003900402": {
+    "name": "タコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x08060100041c0402": {
+    "name": "コジャケ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0807000004330402": {
+    "name": "フウカ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0807000004f70402": {
+    "name": "フウカ（スプラトゥーン レイダース）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0808000004340402": {
+    "name": "ウツホ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0808000004f80402": {
+    "name": "ウツホ（スプラトゥーン レイダース）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0809000004350402": {
+    "name": "マンタロー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0809000004f90402": {
+    "name": "マンタロー（スプラトゥーン レイダース）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c0010102690e02": {
+    "name": "マリオ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c00201026a0e02": {
+    "name": "マリオ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c00301026b0e02": {
+    "name": "マリオ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c00401026c0e02": {
+    "name": "マリオ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c00501026d0e02": {
+    "name": "マリオ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c10101026e0e02": {
+    "name": "ルイージ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c10201026f0e02": {
+    "name": "ルイージ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c1030102700e02": {
+    "name": "ルイージ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c1040102710e02": {
+    "name": "ルイージ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c1050102720e02": {
+    "name": "ルイージ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c2010102730e02": {
+    "name": "ピーチ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c2020102740e02": {
+    "name": "ピーチ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c2030102750e02": {
+    "name": "ピーチ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c2040102760e02": {
+    "name": "ピーチ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c2050102770e02": {
+    "name": "ピーチ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c3010102780e02": {
+    "name": "デイジー（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c3020102790e02": {
+    "name": "デイジー（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c30301027a0e02": {
+    "name": "デイジー（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c30401027b0e02": {
+    "name": "デイジー（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c30501027c0e02": {
+    "name": "デイジー（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c40101027d0e02": {
+    "name": "ヨッシー（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c40201027e0e02": {
+    "name": "ヨッシー（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c40301027f0e02": {
+    "name": "ヨッシー（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c4040102800e02": {
+    "name": "ヨッシー（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c4050102810e02": {
+    "name": "ヨッシー（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c5010102820e02": {
+    "name": "ワリオ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c5020102830e02": {
+    "name": "ワリオ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c5030102840e02": {
+    "name": "ワリオ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c5040102850e02": {
+    "name": "ワリオ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c5050102860e02": {
+    "name": "ワリオ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c6010102870e02": {
+    "name": "ワルイージ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c6020102880e02": {
+    "name": "ワルイージ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c6030102890e02": {
+    "name": "ワルイージ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c60401028a0e02": {
+    "name": "ワルイージ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c60501028b0e02": {
+    "name": "ワルイージ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c70101028c0e02": {
+    "name": "ドンキーコング（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c70201028d0e02": {
+    "name": "ドンキーコング（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c70301028e0e02": {
+    "name": "ドンキーコング（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c70401028f0e02": {
+    "name": "ドンキーコング（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c7050102900e02": {
+    "name": "ドンキーコング（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c8010102910e02": {
+    "name": "ディディーコング（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c8020102920e02": {
+    "name": "ディディーコング（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c8030102930e02": {
+    "name": "ディディーコング（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c8040102940e02": {
+    "name": "ディディーコング（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c8050102950e02": {
+    "name": "ディディーコング（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c9010102960e02": {
+    "name": "クッパ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c9020102970e02": {
+    "name": "クッパ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c9030102980e02": {
+    "name": "クッパ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c9040102990e02": {
+    "name": "クッパ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09c90501029a0e02": {
+    "name": "クッパ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ca0101029b0e02": {
+    "name": "クッパJr.（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ca0201029c0e02": {
+    "name": "クッパJr.（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ca0301029d0e02": {
+    "name": "クッパJr.（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ca0401029e0e02": {
+    "name": "クッパJr.（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ca0501029f0e02": {
+    "name": "クッパJr.（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cb010102a00e02": {
+    "name": "テレサ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cb020102a10e02": {
+    "name": "テレサ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cb030102a20e02": {
+    "name": "テレサ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cb040102a30e02": {
+    "name": "テレサ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cb050102a40e02": {
+    "name": "テレサ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cc010102a50e02": {
+    "name": "ベビィマリオ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cc020102a60e02": {
+    "name": "ベビィマリオ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cc030102a70e02": {
+    "name": "ベビィマリオ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cc040102a80e02": {
+    "name": "ベビィマリオ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cc050102a90e02": {
+    "name": "ベビィマリオ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cd010102aa0e02": {
+    "name": "ベビィルイージ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cd020102ab0e02": {
+    "name": "ベビィルイージ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cd030102ac0e02": {
+    "name": "ベビィルイージ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cd040102ad0e02": {
+    "name": "ベビィルイージ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cd050102ae0e02": {
+    "name": "ベビィルイージ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ce010102af0e02": {
+    "name": "キャサリン（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ce020102b00e02": {
+    "name": "キャサリン（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ce030102b10e02": {
+    "name": "キャサリン（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ce040102b20e02": {
+    "name": "キャサリン（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09ce050102b30e02": {
+    "name": "キャサリン（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cf010102b40e02": {
+    "name": "ロゼッタ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cf020102b50e02": {
+    "name": "ロゼッタ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cf030102b60e02": {
+    "name": "ロゼッタ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cf040102b70e02": {
+    "name": "ロゼッタ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09cf050102b80e02": {
+    "name": "ロゼッタ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d0010102b90e02": {
+    "name": "メタルマリオ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d0020102ba0e02": {
+    "name": "メタルマリオ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d0030102bb0e02": {
+    "name": "メタルマリオ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d0040102bc0e02": {
+    "name": "メタルマリオ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d0050102bd0e02": {
+    "name": "メタルマリオ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d1010102be0e02": {
+    "name": "ピンクゴールドピーチ（サッカー）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d1020102bf0e02": {
+    "name": "ピンクゴールドピーチ（野球）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d1030102c00e02": {
+    "name": "ピンクゴールドピーチ（テニス）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d1040102c10e02": {
+    "name": "ピンクゴールドピーチ（ゴルフ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x09d1050102c20e02": {
+    "name": "ピンクゴールドピーチ（乗馬）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a00000103ab0502": {
+    "name": "モーリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a01000103ac0502": {
+    "name": "ロドリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a02000103b30502": {
+    "name": "ジャスティン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a03000103b40502": {
+    "name": "レックス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a04000103b50502": {
+    "name": "ウリ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a05000103b80502": {
+    "name": "パニエル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a06000103ba0502": {
+    "name": "ゆうたろう",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a07000103bc0502": {
+    "name": "ニコ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a08000103bd0502": {
+    "name": "ナッティー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a09000103c00502": {
+    "name": "レム",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0a0a000103c10502": {
+    "name": "キャンディ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0a0b000103c20502": {
+    "name": "ちゃちゃまる",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0a0c000103c30502": {
+    "name": "モニカ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0a0d000103c40502": {
+    "name": "パンクス",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0a0e000103c50502": {
+    "name": "みすず",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0a0f000103c60502": {
+    "name": "ジャック",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0a10000103c70502": {
+    "name": "リアーナ",
+    "source": "ACNHAPI localized character name",
+    "official_product_verified": false
+  },
+  "0x0a11000103c80502": {
+    "name": "ミッチェル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a12000103c90502": {
+    "name": "スピカ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a13000103ca0502": {
+    "name": "テンシン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a14000103cb0502": {
+    "name": "よしの",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a15000103cc0502": {
+    "name": "ドンチャン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a16000103cd0502": {
+    "name": "リカ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a17000103ce0502": {
+    "name": "ギーガー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a18000103cf0502": {
+    "name": "シオン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a19000103d00502": {
+    "name": "のぶお",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a1a000103d10502": {
+    "name": "ビーフン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a1b000103d20502": {
+    "name": "フェザー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a1c000103d30502": {
+    "name": "デジャネイロ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a1d000103d40502": {
+    "name": "シャンペン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a1e000103d50502": {
+    "name": "ペチュニア",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a1f000103d60502": {
+    "name": "ピロンコン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a20000103d70502": {
+    "name": "マーチ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x0a400000041d0002": {
+    "name": "ミェンミェン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1902000003830002": {
+    "name": "フシギソウ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1906000000240002": {
+    "name": "リザードン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1907000003840002": {
+    "name": "ゼニガメ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1919000000090002": {
+    "name": "ピカチュウ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1927000000260002": {
+    "name": "プリン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x19960000023d0002": {
+    "name": "ミュウツー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x19ac000003850002": {
+    "name": "ピチュー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1ac0000000110002": {
+    "name": "ルカリオ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1b92000000250002": {
+    "name": "ゲッコウガ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1bd7000003860002": {
+    "name": "ガオガエン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1d000001025c0d02": {
+    "name": "ダークミュウツー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1d01000003750d02": {
+    "name": "名探偵ピカチュウ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1d40000003870002": {
+    "name": "ポケモントレーナー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f000000000a0002": {
+    "name": "カービィ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f00000002540c02": {
+    "name": "カービィ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f00000004c41e03": {
+    "name": "カービィ（ワープスター）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f00010004c51e03": {
+    "name": "ソードカービィ（ドラグーン）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f01000000270002": {
+    "name": "メタナイト",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f01000002550c02": {
+    "name": "メタナイト",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f01000004c61e03": {
+    "name": "メタナイト（シャドースター）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f02000000280002": {
+    "name": "デデデ大王",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f02000002560c02": {
+    "name": "デデデ大王",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f02000004c71e03": {
+    "name": "デデデ大王（タンクスター）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f02010004c81e03": {
+    "name": "ノワールデデデ（ハイドラ）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f03000002570c02": {
+    "name": "ワドルディ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f03010004c91e03": {
+    "name": "バンダナワドルディ（ウィングスター）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f04000004ca1e03": {
+    "name": "コックカワサキ（ホップスター）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x1f400000035e1002": {
+    "name": "キュービィ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x21000000000b0002": {
+    "name": "マルス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x2101000000180002": {
+    "name": "アイク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x2102000000290002": {
+    "name": "ルキナ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x21030000002a0002": {
+    "name": "ルフレ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x2104000002520002": {
+    "name": "ロイ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x21050000025a0002": {
+    "name": "カムイ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x2105010003630002": {
+    "name": "カムイ（2P）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x2106000003601202": {
+    "name": "アルム",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x2107000003611202": {
+    "name": "セリカ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x21080000036f1202": {
+    "name": "クロム",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x2108000003880002": {
+    "name": "クロム",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x2109000003701202": {
+    "name": "チキ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x210b000003a50002": {
+    "name": "ベレト",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x22400000002b0002": {
+    "name": "シュルク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x22410000041e0002": {
+    "name": "ホムラ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x22420000041f0002": {
+    "name": "ヒカリ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x22430000043d1b02": {
+    "name": "ノア",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x22440000043e1b02": {
+    "name": "ミオ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x22800000002c0002": {
+    "name": "ネス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x2281000002510002": {
+    "name": "リュカ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x22c00000003a0202": {
+    "name": "ちびロボ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3200000000300002": {
+    "name": "ソニック",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x32400000025b0002": {
+    "name": "ベヨネッタ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3240010003640002": {
+    "name": "ベヨネッタ（2P）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3340000000320002": {
+    "name": "パックマン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3380000003781402": {
+    "name": "アストラのソラール",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x33c0000004200002": {
+    "name": "カズヤ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3480000000310002": {
+    "name": "ロックマン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3480000002580002": {
+    "name": "ロックマン（ゴールド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3480000003791502": {
+    "name": "ロックマン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c0000002530002": {
+    "name": "リュウ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c0000104a81d02": {
+    "name": "リュウ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c0000104cb1d02": {
+    "name": "リュウ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c1000003890002": {
+    "name": "ケン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c1000104a91d02": {
+    "name": "ケン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c1000104cc1d02": {
+    "name": "ケン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c2000004aa1d02": {
+    "name": "ルーク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c2000104ab1d02": {
+    "name": "ルーク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c2000104cd1d02": {
+    "name": "ルーク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c3000004ac1d02": {
+    "name": "ジェイミー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c3000104ad1d02": {
+    "name": "ジェイミー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c3000104ce1d02": {
+    "name": "ジェイミー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c4000004ae1d02": {
+    "name": "キンバリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c4000104af1d02": {
+    "name": "キンバリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c4000104cf1d02": {
+    "name": "キンバリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c5000104b01d02": {
+    "name": "春麗",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c5000104d01d02": {
+    "name": "春麗",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c6000104b11d02": {
+    "name": "ガイル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c6000104d11d02": {
+    "name": "ガイル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c7000104b21d02": {
+    "name": "ジュリ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c7000104d21d02": {
+    "name": "ジュリ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c8000104b31d02": {
+    "name": "ブランカ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c8000104d31d02": {
+    "name": "ブランカ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c9000104b41d02": {
+    "name": "ダルシム",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34c9000104d41d02": {
+    "name": "ダルシム",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34ca000104b51d02": {
+    "name": "エドモンド本田",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34ca000104d51d02": {
+    "name": "エドモンド本田",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34cb000104b61d02": {
+    "name": "ディージェイ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34cb000104d61d02": {
+    "name": "ディージェイ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34cc000104b71d02": {
+    "name": "マノン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34cc000104d71d02": {
+    "name": "マノン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34cd000104b81d02": {
+    "name": "マリーザ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34cd000104d81d02": {
+    "name": "マリーザ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34ce000104b91d02": {
+    "name": "JP",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34ce000104d91d02": {
+    "name": "JP",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34cf000104ba1d02": {
+    "name": "ザンギエフ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34cf000104da1d02": {
+    "name": "ザンギエフ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d0000104bb1d02": {
+    "name": "リリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d0000104db1d02": {
+    "name": "リリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d1000104bc1d02": {
+    "name": "キャミィ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d1000104dc1d02": {
+    "name": "キャミィ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d2000104bd1d02": {
+    "name": "ラシード",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d2000104dd1d02": {
+    "name": "ラシード",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d3000104be1d02": {
+    "name": "A.K.I.",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d3000104de1d02": {
+    "name": "A.K.I.",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d4000104bf1d02": {
+    "name": "エド",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d4000104df1d02": {
+    "name": "エド",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d5000104c01d02": {
+    "name": "豪鬼",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d5000104e01d02": {
+    "name": "豪鬼",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d6000104e11d02": {
+    "name": "ベガ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d6000104eb1d02": {
+    "name": "ベガ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d8000104e31d02": {
+    "name": "エレナ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d8000104ec1d02": {
+    "name": "エレナ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d9000104e41d02": {
+    "name": "サガット",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34d9000104ed1d02": {
+    "name": "サガット",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34da000104e51d02": {
+    "name": "クリムゾン・ヴァイパー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34da000104ee1d02": {
+    "name": "クリムゾン・ヴァイパー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34db000104e61d02": {
+    "name": "アレックス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34db000104ef1d02": {
+    "name": "アレックス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34dc000104e71d02": {
+    "name": "イングリッド",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x34dc000104f01d02": {
+    "name": "イングリッド",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3500010002e10f02": {
+    "name": "隻眼のリオレウス＆ライダー（男の子）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3500020002e20f02": {
+    "name": "隻眼のリオレウス＆ライダー（女の子）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3501000002e30f02": {
+    "name": "ナビルー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3502010002e40f02": {
+    "name": "リオレイア＆シュヴァル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3503010002e50f02": {
+    "name": "ベリオロス＆アユリア",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3504010002e60f02": {
+    "name": "クルペッコ＆ダン先輩",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35050000040c0f02": {
+    "name": "破滅レウス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35060000040d0f02": {
+    "name": "エナ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35070000040e0f02": {
+    "name": "ツキノ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35080000040f1802": {
+    "name": "マガイマガド",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3509000004101802": {
+    "name": "オトモアイルー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35090100042b1802": {
+    "name": "オトモアイルー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x350a000004111802": {
+    "name": "オトモガルク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x350a0100042c1802": {
+    "name": "オトモガルク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x350b0000042d1802": {
+    "name": "メル・ゼナ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x350c000004fa0f02": {
+    "name": "レウス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x350d000004fb0f02": {
+    "name": "レウスV",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x350e000004fc0f02": {
+    "name": "ルディ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3540000005032002": {
+    "name": "グレース・アッシュクロフト",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3541000005042002": {
+    "name": "レオン・S・ケネディ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3580000005062102": {
+    "name": "ディアナ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35c0000002500a02": {
+    "name": "ショベルナイト",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35c0000003920a02": {
+    "name": "ショベルナイト（ゴールド）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35c10000036c0a02": {
+    "name": "プレイグナイト",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35c20000036d0a02": {
+    "name": "スペクターナイト",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x35c30000036e0a02": {
+    "name": "キングナイト",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3600000002590002": {
+    "name": "クラウド",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3600010003620002": {
+    "name": "クラウド（2P）",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3601000004210002": {
+    "name": "セフィロス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3640000003a20002": {
+    "name": "勇者",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3740000103741402": {
+    "name": "スーパーマリオシリアル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x37800000038a0002": {
+    "name": "スネーク",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x37c00000038b0002": {
+    "name": "シモン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x37c10000038c0002": {
+    "name": "リヒター",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3800000103931702": {
+    "name": "パワプロくん",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3801000103941702": {
+    "name": "猪狩守",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3802000103951702": {
+    "name": "矢部明雄",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3803000103961702": {
+    "name": "早川あおい",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3804000103971702": {
+    "name": "ガンダー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3805000103981702": {
+    "name": "ダイジョーブ博士",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3840000104241902": {
+    "name": "王道遊我",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3841000104251902": {
+    "name": "上城龍久",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3842000104261902": {
+    "name": "蒼月学人",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3843000104271902": {
+    "name": "霧島ロミン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3844000104281902": {
+    "name": "霧島ロア",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3845000104291902": {
+    "name": "西園寺ネイル",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x38460001042a1902": {
+    "name": "六葉アサナ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x38c0000003911602": {
+    "name": "トレジャーゴブリン",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3a00000003a10002": {
+    "name": "ジョーカー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3b40000003a30002": {
+    "name": "バンジョー＆カズーイ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3c80000003a40002": {
+    "name": "テリー・ボガード",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3c80000104e81d02": {
+    "name": "テリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3c80000104f11d02": {
+    "name": "テリー",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3c81000104f21d02": {
+    "name": "不知火舞",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3c81000104f31d02": {
+    "name": "不知火舞",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3dc0000004220002": {
+    "name": "スティーブ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3dc1000004230002": {
+    "name": "アレックス",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
+  },
+  "0x3f000000042e0002": {
+    "name": "ソラ",
+    "source": "manual Japanese localization",
+    "official_product_verified": false
   }
 }

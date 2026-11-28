@@ -70,7 +70,7 @@ def main():
     if args.update:
         snapshot.write_bytes(body)
         (DATA/"amiibo_api_snapshot.ref").write_text(args.update+"\n",encoding="ascii")
-    print(f"{len(items)} amiibo / {len(groups)} gameSeries / {sum(x['id'] in ja for x in items)} verified Japanese names")
+    print(f"{len(items)} amiibo / {len(groups)} gameSeries / {sum(x['id'] in ja for x in items)} localized names (not necessarily official product labels)")
 
 if __name__ == "__main__":
     main()
