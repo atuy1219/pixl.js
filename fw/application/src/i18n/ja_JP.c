@@ -193,4 +193,5 @@ const char * const lang_ja_JP[_L_COUNT] = {
     [_L_APP_GAME_TINY_INVADERS] = "インベーダー",
     [_L_APP_GAME_TINY_LANDER] = "ランダー",
     [_L_APP_GAME_TINY_TRIS] = "トリス",
+    [_L_APP_YOKAI] = "妖怪ウォッチ",
 };

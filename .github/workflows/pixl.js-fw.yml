@@ -23,6 +23,8 @@ jobs:
 
     - name: Change Owner of Container Working Directory
       run: chown root:root .
+    - name: generate font
+      run: python3 fw/scripts/font_data_gen.py
     - name: build firmware
       run: cd fw && make all RELEASE=1 APP_VERSION=$GITHUB_RUN_NUMBER BOARD=${{matrix.board}}
     - name: copy artifact
