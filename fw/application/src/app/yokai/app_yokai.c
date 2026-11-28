@@ -1,6 +1,9 @@
 /* Dedicated toy library. Imported payloads are used verbatim.
+ * Built-in sword entries generate virtual NTAG213 data on selection.
  * NFC uses the same NTAG213 handler as Card Emulator, without saving slots. */
 #include "app_yokai.h"
+#include "yokai_sword.h"
+#include "nrf.h"
 #include "mini_app_registry.h"
 #include "mini_app_launcher.h"
 #include "mui_include.h"
@@ -21,7 +24,22 @@
 #define QDB_SIZE 128
 #define QDB_BASE 256
 enum { VIEW_LIST, VIEW_DETAIL };
-enum { BACK=1, NEXT, PREV, FILE_ITEM, DB_ITEM, CATEGORY_BASE=16 };
+enum { BACK=1, NEXT, PREV, FILE_ITEM, DB_ITEM, SWORD_IMPORT, CATEGORY_BASE=16, SWORD_BASE=64 };
+
+/* Product labels from Bandai; type codes from Mt. Wildwood game research.
+ * Missing codes are intentionally not guessed. */
+static const struct { const char *name; char code[4]; } sword_catalog[]={
+    {"フドウ雷鳴剣（不動明王）",""},
+    {"フドウ雷鳴剣（不動明王・天）","MBU"},
+    {"フドウ雷鳴剣（不動明王・界）","MC1"},
+    {"スザク蒼天斬","MBV"},
+    {"ゲンブ法典斧","MBX"},
+    {"アシュラ豪炎丸","MBW"},
+    {"ビャッコ大霊槍","MBY"},
+    {"エンマブレード",""},
+    {"邪王剣",""},
+};
+#define SWORD_COUNT (sizeof(sword_catalog)/sizeof(sword_catalog[0]))
 
 static const char *const names[]={"妖怪アーク","妖聖剣","妖怪Yメダル","妖怪メダル"};
 static const char *const dirs[]={"/yokai/ark","/yokai/sword","/yokai/y","/yokai/medal"};
@@ -33,7 +51,7 @@ typedef struct {
     mui_view_t *detail;
     int8_t category;
     uint16_t page;
-    bool nfc_active, qr_active;
+    bool nfc_active, qr_active, sword_external;
     char title[64];
     char db_name[VFS_MAX_NAME_LEN];
     uint16_t root_page;
@@ -185,21 +203,46 @@ static void open_payload(yokai_app_t *a,const char *name) {
     }
     mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_DETAIL);
 }
+static void open_sword(yokai_app_t *a,unsigned index) {
+    if(index>=SWORD_COUNT)return;
+    a->error[0]=0;a->qr_active=false;
+    stop_nfc(a);
+    snprintf(a->title,sizeof(a->title),"%s",sword_catalog[index].name);
+    if(!sword_catalog[index].code[0]){
+        strcpy(a->error,"種別ID未確認");
+    }else{
+        uint8_t seed[8],data[180];
+        for(unsigned i=0;i<2;i++){
+            uint32_t id=NRF_FICR->DEVICEID[i];
+            for(unsigned j=0;j<4;j++)seed[4*i+j]=(uint8_t)(id>>(8*j));
+        }
+        if(!yokai_sword_generate(sword_catalog[index].code,seed,data))
+            strcpy(a->error,"NFCデータ生成失敗");
+        else if(!start_nfc(a,data))
+            strcpy(a->error,"NFC起動失敗");
+    }
+    mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_DETAIL);
+}
+
 static void on_select(mui_list_view_event_t e,mui_list_view_t *list,mui_list_item_t *item) {
     if(e!=MUI_LIST_VIEW_EVENT_SELECTED) return;
     yokai_app_t *a=mui_list_view_get_user_data(list);
     uintptr_t action=(uintptr_t)item->user_data;
     if(action==BACK) {
         if(a->category<0) {mini_app_launcher_kill(mini_app_launcher(),MINI_APP_ID_YOKAI);return;}
-        if(a->db_name[0]){a->db_name[0]=0;a->page=a->root_page;}else{a->category=-1;a->page=0;}
+        if(a->db_name[0]){a->db_name[0]=0;a->page=a->root_page;}
+        else if(a->category==1&&a->sword_external){a->sword_external=false;a->page=0;}
+        else{a->category=-1;a->page=0;}
     } else if(action==NEXT) ++a->page;
     else if(action==PREV && a->page) --a->page;
     else if(action>=QDB_BASE && a->db_name[0]){qdb_record(a,action-QDB_BASE);return;}
     else if(action==DB_ITEM && a->category==3){snprintf(a->db_name,sizeof(a->db_name),"%s",string_get_cstr(item->text));a->root_page=a->page;a->page=0;}
+    else if(action==SWORD_IMPORT && a->category==1){a->sword_external=true;a->page=0;}
+    else if(action>=SWORD_BASE && action<SWORD_BASE+SWORD_COUNT && a->category==1 && !a->sword_external){open_sword(a,action-SWORD_BASE);return;}
     else if(action==FILE_ITEM && a->category>=0) {
         open_payload(a,string_get_cstr(item->text)); return;
     } else if(action>=CATEGORY_BASE && action<CATEGORY_BASE+4) {
-        a->category=action-CATEGORY_BASE;a->page=0;
+        a->category=action-CATEGORY_BASE;a->page=0;a->sword_external=false;
     }
     show_list(a);
 }
@@ -207,6 +250,10 @@ static void show_list(yokai_app_t *a) {
     mui_list_view_clear_items(a->list);
     if(a->category<0) {
         for(unsigned i=0;i<4;i++) mui_list_view_add_item(a->list,ICON_FOLDER,names[i],(void*)(uintptr_t)(CATEGORY_BASE+i));
+    } else if(a->category==1&&!a->sword_external){
+        for(unsigned i=0;i<SWORD_COUNT;i++)
+            mui_list_view_add_item(a->list,sword_catalog[i].code[0]?ICON_FILE:ICON_ERROR,sword_catalog[i].name,(void*)(uintptr_t)(SWORD_BASE+i));
+        mui_list_view_add_item(a->list,ICON_FOLDER,"外部データ",(void*)SWORD_IMPORT);
     } else if(a->db_name[0]){qdb_page(a);
     } else {
         vfs_driver_t *d=vfs_get_default_driver();
