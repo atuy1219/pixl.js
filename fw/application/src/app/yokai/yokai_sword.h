@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #ifndef YOKAI_SWORD_H
 #define YOKAI_SWORD_H
-#include <stdbool.h>
 #include <stdint.h>
-/* Construct an experimental YW4 NTAG213 from a known type code and stable seed. */
-bool yokai_sword_generate(const char code[4],const uint8_t seed[8],uint8_t tag[180]);
+#define YOKAI_SWORD_TAG_SIZE 180
+/* Returns a read-only internal Flash image, or NULL for an unknown code. */
+const uint8_t *yokai_sword_data(const char code[4]);
 #endif

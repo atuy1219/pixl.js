@@ -1,9 +1,8 @@
 /* Dedicated toy library. Imported payloads are used verbatim.
- * Built-in sword entries generate virtual NTAG213 data on selection.
+ * Built-in sword entries use fixed, previously generated NTAG213 images.
  * NFC uses the same NTAG213 handler as Card Emulator, without saving slots. */
 #include "app_yokai.h"
 #include "yokai_sword.h"
-#include "nrf.h"
 #include "mini_app_registry.h"
 #include "mini_app_launcher.h"
 #include "mui_include.h"
@@ -26,18 +25,14 @@
 enum { VIEW_LIST, VIEW_DETAIL };
 enum { BACK=1, NEXT, PREV, FILE_ITEM, DB_ITEM, SWORD_IMPORT, CATEGORY_BASE=16, SWORD_BASE=64 };
 
-/* Product labels from Bandai; type codes from Mt. Wildwood game research.
- * Missing codes are intentionally not guessed. */
+/* Names and type codes from allmiibo_yokai_import.zip/index.csv. */
 static const struct { const char *name; char code[4]; } sword_catalog[]={
-    {"フドウ雷鳴剣（不動明王）",""},
-    {"フドウ雷鳴剣（不動明王・天）","MBU"},
-    {"フドウ雷鳴剣（不動明王・界）","MC1"},
-    {"スザク蒼天斬","MBV"},
-    {"ゲンブ法典斧","MBX"},
-    {"アシュラ豪炎丸","MBW"},
-    {"ビャッコ大霊槍","MBY"},
-    {"エンマブレード",""},
-    {"邪王剣",""},
+    {"不動雷鳴剣（天）","MBU"},
+    {"朱雀蒼天斬","MBV"},
+    {"阿修羅豪炎丸","MBW"},
+    {"玄武法典斧","MBX"},
+    {"白虎大霊槍","MBY"},
+    {"不動雷鳴剣（界）","MC1"},
 };
 #define SWORD_COUNT (sizeof(sword_catalog)/sizeof(sword_catalog[0]))
 
@@ -208,19 +203,9 @@ static void open_sword(yokai_app_t *a,unsigned index) {
     a->error[0]=0;a->qr_active=false;
     stop_nfc(a);
     snprintf(a->title,sizeof(a->title),"%s",sword_catalog[index].name);
-    if(!sword_catalog[index].code[0]){
-        strcpy(a->error,"種別ID未確認");
-    }else{
-        uint8_t seed[8],data[180];
-        for(unsigned i=0;i<2;i++){
-            uint32_t id=NRF_FICR->DEVICEID[i];
-            for(unsigned j=0;j<4;j++)seed[4*i+j]=(uint8_t)(id>>(8*j));
-        }
-        if(!yokai_sword_generate(sword_catalog[index].code,seed,data))
-            strcpy(a->error,"NFCデータ生成失敗");
-        else if(!start_nfc(a,data))
-            strcpy(a->error,"NFC起動失敗");
-    }
+    const uint8_t *data=yokai_sword_data(sword_catalog[index].code);
+    if(!data) strcpy(a->error,"NFCデータなし");
+    else if(!start_nfc(a,data)) strcpy(a->error,"NFC起動失敗");
     mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_DETAIL);
 }
 
@@ -252,7 +237,7 @@ static void show_list(yokai_app_t *a) {
         for(unsigned i=0;i<4;i++) mui_list_view_add_item(a->list,ICON_FOLDER,names[i],(void*)(uintptr_t)(CATEGORY_BASE+i));
     } else if(a->category==1&&!a->sword_external){
         for(unsigned i=0;i<SWORD_COUNT;i++)
-            mui_list_view_add_item(a->list,sword_catalog[i].code[0]?ICON_FILE:ICON_ERROR,sword_catalog[i].name,(void*)(uintptr_t)(SWORD_BASE+i));
+            mui_list_view_add_item(a->list,ICON_FILE,sword_catalog[i].name,(void*)(uintptr_t)(SWORD_BASE+i));
         mui_list_view_add_item(a->list,ICON_FOLDER,"外部データ",(void*)SWORD_IMPORT);
     } else if(a->db_name[0]){qdb_page(a);
     } else {
