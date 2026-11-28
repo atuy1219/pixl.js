@@ -18,8 +18,10 @@
 #define QR_VERSION 6
 #define QR_CAPACITY qrcodegen_BUFFER_LEN_FOR_VERSION(QR_VERSION)
 #define QR_MAX_PAYLOAD 128
+#define QDB_SIZE 128
+#define QDB_BASE 256
 enum { VIEW_LIST, VIEW_DETAIL };
-enum { BACK=1, NEXT, PREV, FILE_ITEM, CATEGORY_BASE=16 };
+enum { BACK=1, NEXT, PREV, FILE_ITEM, DB_ITEM, CATEGORY_BASE=16 };
 
 static const char *const names[]={"妖怪アーク","妖聖剣","妖怪Yメダル","妖怪メダル"};
 static const char *const dirs[]={"/yokai/ark","/yokai/sword","/yokai/y","/yokai/medal"};
@@ -32,7 +34,9 @@ typedef struct {
     int8_t category;
     uint16_t page;
     bool nfc_active, qr_active;
-    char title[VFS_MAX_NAME_LEN];
+    char title[64];
+    char db_name[VFS_MAX_NAME_LEN];
+    uint16_t root_page;
     char error[64];
     tag_data_buffer_t *borrowed;
     union { uint8_t qr[QR_CAPACITY]; uint8_t saved[NFC_STORAGE_SIZE]; };
@@ -110,6 +114,51 @@ static void detail_input(mui_view_t *v,mui_input_event_t *e) {
         stop_nfc(a); a->qr_active=false; show_list(a);
     }
 }
+/* QDB1 header: magic, LE count, LE record size. Record: label[64], length, payload[63]. */
+static bool qdb_open(yokai_app_t *a,vfs_driver_t **driver,vfs_file_t *fd,uint16_t *count) {
+    char path[VFS_MAX_PATH_LEN];uint8_t h[8];vfs_obj_t obj;
+    int len=snprintf(path,sizeof(path),"%s/%s",dirs[3],a->db_name);
+    vfs_driver_t *d=vfs_get_default_driver();
+    if(len<0 || len>=sizeof(path)||!d||d->stat_file(path,&obj)!=VFS_OK||obj.type!=VFS_TYPE_REG||
+       obj.size<8||d->open_file(path,fd,VFS_MODE_READONLY)!=VFS_OK)return false;
+    if(d->read_file(fd,h,8)!=8||memcmp(h,"QDB1",4)||h[6]!=QDB_SIZE||h[7]!=0){d->close_file(fd);return false;}
+    *count=h[4]|((uint16_t)h[5]<<8);
+    if(!*count||obj.size!=8u+(uint32_t)*count*QDB_SIZE){d->close_file(fd);return false;}
+    *driver=d;return true;
+}
+static bool qdb_valid(const uint8_t *r){return r[0]&&memchr(r,0,64)&&r[64]>0&&r[64]<=63;}
+static void qdb_record(yokai_app_t *a,uint16_t index){
+    uint8_t r[QDB_SIZE],temp[QR_CAPACITY];vfs_driver_t *d;vfs_file_t fd;uint16_t count;
+    a->error[0]=0;a->title[0]=0;a->qr_active=false;
+    if(qdb_open(a,&d,&fd,&count)){
+        if(index<count)for(uint32_t i=0;i<=index;i++){
+            if(d->read_file(&fd,r,QDB_SIZE)!=QDB_SIZE)break;
+            if(i==index&&qdb_valid(r)){
+                snprintf(a->title,sizeof(a->title),"%s",(const char*)r);
+                memcpy(temp,r+65,r[64]);
+                a->qr_active=qrcodegen_encodeBinary(temp,r[64],a->qr,qrcodegen_Ecc_LOW,1,QR_VERSION,qrcodegen_Mask_AUTO,true);
+            }
+        }
+        d->close_file(&fd);
+    }
+    if(!a->qr_active)strcpy(a->error,"QRデータ読み込み失敗");
+    mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_DETAIL);
+}
+static void qdb_page(yokai_app_t *a){
+    uint8_t r[QDB_SIZE];vfs_driver_t *d;vfs_file_t fd;uint16_t count=0;
+    uint32_t start=(uint32_t)a->page*PAGE_ITEMS,added=0;
+    if(qdb_open(a,&d,&fd,&count)){
+        for(uint32_t i=0;i<count&&i<start+PAGE_ITEMS;i++){
+            if(d->read_file(&fd,r,QDB_SIZE)!=QDB_SIZE)break;
+            if(i<start||!qdb_valid(r))continue;
+            mui_list_view_add_item(a->list,ICON_FILE,(const char*)r,(void*)(uintptr_t)(QDB_BASE+i));added++;
+        }
+        d->close_file(&fd);
+    }
+    if(!added)mui_list_view_add_item(a->list,ICON_ERROR,"データなし",(void*)0);
+    if(a->page)mui_list_view_add_item(a->list,ICON_FOLDER,"前のページ",(void*)PREV);
+    if(start+PAGE_ITEMS<count)mui_list_view_add_item(a->list,ICON_FOLDER,"次のページ",(void*)NEXT);
+}
 static void open_payload(yokai_app_t *a,const char *name) {
     char path[VFS_MAX_PATH_LEN];
     int len=snprintf(path,sizeof(path),"%s/%s",dirs[a->category],name);
@@ -142,9 +191,11 @@ static void on_select(mui_list_view_event_t e,mui_list_view_t *list,mui_list_ite
     uintptr_t action=(uintptr_t)item->user_data;
     if(action==BACK) {
         if(a->category<0) {mini_app_launcher_kill(mini_app_launcher(),MINI_APP_ID_YOKAI);return;}
-        a->category=-1; a->page=0;
+        if(a->db_name[0]){a->db_name[0]=0;a->page=a->root_page;}else{a->category=-1;a->page=0;}
     } else if(action==NEXT) ++a->page;
     else if(action==PREV && a->page) --a->page;
+    else if(action>=QDB_BASE && a->db_name[0]){qdb_record(a,action-QDB_BASE);return;}
+    else if(action==DB_ITEM && a->category==3){snprintf(a->db_name,sizeof(a->db_name),"%s",string_get_cstr(item->text));a->root_page=a->page;a->page=0;}
     else if(action==FILE_ITEM && a->category>=0) {
         open_payload(a,string_get_cstr(item->text)); return;
     } else if(action>=CATEGORY_BASE && action<CATEGORY_BASE+4) {
@@ -156,6 +207,7 @@ static void show_list(yokai_app_t *a) {
     mui_list_view_clear_items(a->list);
     if(a->category<0) {
         for(unsigned i=0;i<4;i++) mui_list_view_add_item(a->list,ICON_FOLDER,names[i],(void*)(uintptr_t)(CATEGORY_BASE+i));
+    } else if(a->db_name[0]){qdb_page(a);
     } else {
         vfs_driver_t *d=vfs_get_default_driver();
         vfs_dir_t dir;vfs_obj_t obj;unsigned seen=0,added=0;bool more=false;
@@ -164,10 +216,11 @@ static void show_list(yokai_app_t *a) {
                 if(obj.type!=VFS_TYPE_REG) continue;
                 bool qr=a->category==3 && suffix(obj.name,".qr") && obj.size<=QR_MAX_PAYLOAD && obj.size>0;
                 bool bin=suffix(obj.name,".bin") && obj.size==NTAG213_PAGES*4;
-                if(!qr&&!bin)continue;
+                bool db=a->category==3&&suffix(obj.name,".qdb")&&obj.size>=8+QDB_SIZE;
+                if(!qr&&!bin&&!db)continue;
                 if(seen++<(uint32_t)a->page*PAGE_ITEMS)continue;
                 if(added==PAGE_ITEMS){more=true;break;}
-                mui_list_view_add_item(a->list,ICON_FILE,obj.name,(void*)FILE_ITEM);++added;
+                mui_list_view_add_item(a->list,db?ICON_FOLDER:ICON_FILE,obj.name,(void*)(uintptr_t)(db?DB_ITEM:FILE_ITEM));++added;
             }
             d->close_dir(&dir);
         }

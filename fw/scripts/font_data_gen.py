@@ -4,6 +4,7 @@ import os
 import re
 import subprocess
 import platform
+import json
 
 
 # Absolute path to the directories containing the .c files
@@ -90,6 +91,11 @@ def main():
         with open(os.path.join(data_dir, file_name), "r", encoding="utf-8") as file:
             combined_content += file.read()
 
+    catalog_path=os.path.join(data_dir,"yokai_medal_catalog.json")
+    if os.path.isfile(catalog_path):
+        with open(catalog_path,encoding="utf8") as f:
+            for table in json.load(f)["tables"]:
+                combined_content += table["name"]+"".join(r["name"] for r in table["records"])
     combined_content += "".join(chr(i) for i in range(0x3041, 0x30ff+1))
     sorted_converted = convert_and_sort(combined_content.splitlines())
     write_to_file(

@@ -27,6 +27,8 @@ jobs:
       run: python3 fw/scripts/font_data_gen.py
     - name: build firmware
       run: cd fw && make all RELEASE=1 APP_VERSION=$GITHUB_RUN_NUMBER BOARD=${{matrix.board}}
+    - name: generate external QR catalog
+      run: python3 fw/scripts/yokai_medal_db_gen.py --out yokai_medal_db.zip
     - name: copy artifact
       run: mv fw/_build/bootloader.hex . && mv fw/_build/pixljs.hex . && mv fw/_build/pixljs_all.hex . && mv fw/_build/pixjs_ota_v${{github.run_number}}.zip . && mv fw/docs/fw_readme.txt . && mv  fw/scripts/fw_update.bat .
     - name: upload artifact
@@ -40,3 +42,4 @@ jobs:
           pixjs_ota_v${{github.run_number}}.zip
           fw_readme.txt
           fw_update.bat
+          yokai_medal_db.zip
