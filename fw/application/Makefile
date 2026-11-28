@@ -290,7 +290,7 @@ SRC_FILES += \
   $(PROJ_DIR)/app/chameleon/port/tag_helper.c \
   $(PROJ_DIR)/app/desktop/app_desktop.c \
   $(PROJ_DIR)/app/yokai/app_yokai.c \
-  $(PROJ_DIR)/app/yokai/yokai_sword.c \
+  $(PROJ_DIR)/app/yokai/yw4_catalog.c \
   $(PROJ_DIR)/app/desktop/view/app_list_view.c \
   $(PROJ_DIR)/app/amiibo/app_amiibo.c \
   $(PROJ_DIR)/app/amiibo/view/amiibo_detail_view.c \
@@ -697,6 +697,13 @@ help:
 	@echo		flash_softdevice
 	@echo		sdk_config - starting external tool for editing sdk_config.h
 	@echo		flash      - flashing binary
+
+# Generate before SDK source/dependency discovery, including parallel builds.
+# Pure Python stdlib; unchanged output is not rewritten.
+YW4_CATALOG_STATUS := $(shell python3 ../scripts/yw4_catalog_gen.py && echo YW4_OK)
+ifeq ($(filter YW4_OK,$(YW4_CATALOG_STATUS)),)
+  $(error YW4 catalog generation or archive verification failed)
+endif
 
 TEMPLATE_PATH := $(SDK_ROOT)/components/toolchain/gcc
 

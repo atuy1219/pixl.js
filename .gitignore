@@ -50,3 +50,6 @@ dist
 fw/scripts/.venv
 
 fw/temp
+
+# Reproducible catalog generated from the original UID manifest.
+fw/application/src/app/yokai/yw4_catalog.generated.inc

@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Build a compact read-only catalog from the existing YW4 v2.2.0 images.
+
+Only the original UIDs are stored in the manifest. Reconstruct the exact
+previously generated images at build time and verify their aggregate hash.
+Never generate a new UID, or invent payloads for the 13 missing entries.
+"""
+import argparse
+import base64
+import hashlib
+import hmac
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EXPECTED = "559269829b677197c20970d9e03c9600a4226574034f7287e579ea3fe79c1544"
+UID_HASH = "4ac7c4a4e851cb3793ba21c88636a452b79da262d173e38e0573380e936b96a3"
+NIBBLE = (4,9,15,0,5,10,14,1,6,11,13,2,7,12,3,8)
+ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+CATEGORIES = {"ark": 0, "sword": 1, "-": 4}
+
+
+def read_manifest(path):
+    sections = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            name = line[1:-1]
+            if name in sections:
+                raise ValueError("duplicate section")
+            sections[name] = []
+        else:
+            sections[name].append(line)
+    numbers = []
+    for item in "".join(sections["ranges"]).split(","):
+        parts = [int(v) for v in item.split("-")]
+        numbers.extend(range(parts[0], parts[-1]+1))
+    if len(numbers) != 506 or sorted(set(numbers)) != numbers:
+        raise ValueError("unexpected code catalog")
+    uids = base64.b64decode("".join(sections["uids"]), validate=True)
+    if len(uids) != 493*6 or hashlib.sha256(uids).hexdigest() != UID_HASH:
+        raise ValueError("original UID manifest mismatch")
+    labels = {}
+    for line in sections["labels"]:
+        code, category, label = line.split("\t", 2)
+        if code in labels or int(code,36) not in numbers or category not in CATEGORIES or len(label.encode()) > 59:
+            raise ValueError("invalid label: " + line)
+        labels[code] = (CATEGORIES[category], label)
+    if len(labels) != 116:
+        raise ValueError("name manifest mismatch")
+    return numbers, uids, labels
+
+
+def code36(n):
+    return "".join(ALPHABET[n//k%36] for k in (1296,36,1))
+
+
+# AES-128 for offline catalog generation only. No crypto code is added to the
+# firmware. The AES known-answer test and complete original-image SHA-256 are
+# mandatory to guard against errors in reconstruction.
+def xtime(x):
+    return ((x << 1) ^ (0x11b if x & 128 else 0)) & 255
+
+
+def gf_mul(a,b):
+    result = 0
+    while b:
+        if b & 1:
+            result ^= a
+        a = xtime(a)
+        b >>= 1
+    return result
+
+
+def sbox(x):
+    inv = 1 if x else 0
+    for _ in range(254):
+        inv = gf_mul(inv,x)
+    return inv ^ 0x63 ^ (lambda n: ((inv << n) | (inv >> (8-n))) & 255)(1) ^ (lambda n: ((inv << n) | (inv >> (8-n))) & 255)(2) ^ (lambda n: ((inv << n) | (inv >> (8-n))) & 255)(3) ^ (lambda n: ((inv << n) | (inv >> (8-n))) & 255)(4)
+
+
+AES_S = tuple(sbox(x) for x in range(256))
+
+
+def round_keys(key):
+    expanded = list(key)
+    rcon = 1
+    while len(expanded) < 176:
+        t = expanded[-4:]
+        if len(expanded) % 16 == 0:
+            t = [AES_S[t[1]] ^ rcon, AES_S[t[2]], AES_S[t[3]], AES_S[t[0]]]
+            rcon = xtime(rcon)
+        for byte in t:
+            expanded.append(expanded[-16] ^ byte)
+    return [expanded[i:i+16] for i in range(0,176,16)]
+
+
+def aes_block(block, keys):
+    state = [a^b for a,b in zip(block,keys[0])]
+    for r in range(1,11):
+        sub = [AES_S[x] for x in state]
+        state = [sub[4*((c+i)%4)+i] for c in range(4) for i in range(4)]
+        if r != 10:
+            for i in range(0,16,4):
+                a,b,c,d = state[i:i+4]
+                v = a^b^c^d
+                state[i:i+4] = [a^v^xtime(a^b), b^v^xtime(b^c), c^v^xtime(c^d), d^v^xtime(d^a)]
+        state = [a^b for a,b in zip(state,keys[r])]
+    return bytes(state)
+
+
+def original_image(code, uid):
+    first = hmac.digest(b"DKtjn3JAZc",uid,"sha256")
+    second = hmac.digest(b"5g9D63n8Mt",bytes((NIBBLE[x>>4]<<4)|NIBBLE[x&15] for x in first),"sha256")
+    iv = int.from_bytes(bytes(a^b for a,b in zip(second[24:]+uid+b"\0",second[:15]+b"\0")),"big")
+    number = int(code,36)-28652
+    if not 0 <= number <= 9999:
+        raise ValueError("no original image for " + code)
+    plain = bytearray(48)
+    plain[:7] = f"{number:04d}{code}".encode("ascii")
+    plain[15] = sum(plain[:15]) & 255
+    keys = round_keys(second[:16])
+    stream = b"".join(aes_block(((iv+i)%(1<<128)).to_bytes(16,"big"),keys) for i in range(3))
+    out = bytearray(180)
+    out[:16] = uid[:3] + bytes([0x88^uid[0]^uid[1]^uid[2]]) + uid[3:] + bytes([uid[3]^uid[4]^uid[5]^uid[6],0x48,0,0]) + bytes.fromhex("E111120F")
+    uri = b"\x04www.ywg.jp/"+code.encode("ascii")
+    record = bytes([0xd1,1,len(uri),0x55])+uri
+    ndef = bytes([3,len(record)])+record+b"\xfe"
+    out[16:16+len(ndef)] = ndef
+    out[108:112] = bytes.fromhex("BAB00101")
+    out[112:160] = bytes(a^b for a,b in zip(plain,stream))
+    out[160:172] = bytes.fromhex("000000BD0400001CC0000000")
+    out[172:180] = second[28:]+bytes.fromhex("BEEF0000")
+    return bytes(out)
+
+
+def render(path):
+    if aes_block(bytes.fromhex("00112233445566778899aabbccddeeff"),round_keys(bytes(range(16)))).hex() != "69c4e0d86a7b0430d8cdb78070b4c55a":
+        raise ValueError("AES known-answer test failed")
+    numbers,uids,labels = read_manifest(path)
+    payloads,entries,images = [],[],[]
+    for number in numbers:
+        code = code36(number)
+        category,label = labels.get(code,(4,""))
+        index = 65535
+        if number >= 28652:
+            index = len(payloads)
+            uid = b"\x04"+uids[index*6:index*6+6]
+            image = original_image(code,uid)
+            images.append(image)
+            payloads.append(uid[1:]+image[112:160]+image[172:176])
+        entries.append((code,category,label,index))
+    if len(images)!=493 or hashlib.sha256(b"".join(images)).hexdigest()!=EXPECTED:
+        raise ValueError("reconstructed original images do not match archived BINs")
+    lines = ["/* Generated by yw4_catalog_gen.py; do not edit. */", "static const uint8_t yw4_payloads[][58] = {"]
+    for payload in payloads:
+        lines.append("    {"+",".join(f"0x{x:02x}" for x in payload)+"},")
+    lines += ["};", "const yw4_catalog_entry_t yw4_catalog[] = {"]
+    for code,category,label,index in entries:
+        lines.append('    {"'+code+'", '+json.dumps(label,ensure_ascii=False)+f", {index}, {category}"+'},')
+    lines += ["};", "const size_t yw4_catalog_count = sizeof(yw4_catalog)/sizeof(yw4_catalog[0]);", ""]
+    return "\n".join(lines)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, default=ROOT/"data/yw4_catalog_v220.txt")
+    parser.add_argument("--out", type=Path, default=ROOT/"application/src/app/yokai/yw4_catalog.generated.inc")
+    args=parser.parse_args()
+    content=render(args.manifest)
+    if not args.out.exists() or args.out.read_text(encoding="utf-8")!=content:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(content,encoding="utf-8")
+    print("YW4 catalog: 506 entries, 493 exact archived images, 13 missing; verified SHA-256")
+
+
+if __name__ == "__main__":
+    main()

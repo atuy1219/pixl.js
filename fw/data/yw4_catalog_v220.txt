@@ -1,0 +1,155 @@
+# YW4 v2.2.0: NFC_INFO codes, original virtual BIN UIDs, name candidates.
+# Missing data: numeric IDs below 28652. Names are not necessarily product names.
+[ranges]
+28638-28643,28645-28674,28680-28716,28719,28721-28722,28736-28738,28743-28744,28746-28791,28794-28861,28863-28876,28878-28883,28885,28887-28888,28890-28896,28898-28900,28905,28907,28914-28925,28929-28935,28938-28945,28954-28955,28959-28962,28964-28968,28970,28973-28974,28977-28980,28982,28984-28985,28988,28992-28997,28999-29000,29002-29004,29012,29015,29017,29020,29024-29025,29031,29035-29037,29040,29075-29076,29082,29087,29102,29133-29138,29142-29145,29150-29151,29156-29209,29211-29215,29252-29266,29268-29329,29331-29332,29335-29336,29339,29345,29353,29356-29357,29359-29363,29365,29369-29370,29374,29388-29389,29392-29403,29405-29407,29409,29411,29423-29424,29426,29434,29436-29441,29445-29448,29463
+[uids]
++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
+[labels]
+M3I	-	ジバニャン
+M3J	-	コマさん
+M3K	-	バンチョー
+M3P	-	ハレ女
+M3Q	-	キュンシー
+M3R	-	フウくん
+M3S	-	チャーリー
+M3T	-	寸胴丸
+M3U	-	ジンタ
+M3V	-	パックン
+M3Y	-	ホンマグロ大将
+M44	-	ミッチー
+M45	-	ひも爺
+M49	-	メラメライオン
+M4O	-	ライちゃん
+M4P	-	コマじろう
+M4S	-	セミコロン
+M5A	-	クサナギ
+M5B	-	猫又
+M5C	-	河童
+M5D	-	座敷童子
+M5E	-	猫又
+M5F	-	河童
+M5G	-	座敷童子
+M5H	-	スーさん
+M5R	-	ヤマンバア
+M5T	-	牛鬼
+M5U	-	瓜坊
+M68	-	うんがい鏡
+M69	-	鳴釜
+M6O	-	フユニャン
+M6P	-	猫又
+M6T	ark	ワカメくん
+M6U	ark	コンブさん
+M70	ark	ダイヤニャン
+M72	-	聖盾ツクヨミ
+M73	-	賢杖アマテラス
+M79	-	缶太郎
+M7A	-	猫又
+M7B	-	河童
+M7C	-	座敷童子
+M7D	-	スーさん
+M7V	ark	ジバニャン・ジバニャンSS・グスト
+M7Z	-	じんめん犬
+M80	-	ヒキコウモリ
+M88	-	ジバニャン
+M8B	-	オロチ
+M8C	-	キュウビ
+M8M	-	ジバニャン
+M8N	-	コマさん
+M8Q	-	大妖蛇の牙
+M8R	-	ひも爺
+M8S	-	バクロ婆
+M8X	-	コマじろう
+M91	-	ふぶき姫
+M92	-	メラメライオン
+M9H	-	ハリー
+M9I	-	ゴメンダコ
+M9J	-	ジミー
+M9K	-	ゆきおんな
+M9L	-	グレるりん
+M9N	-	なまはげ
+M9O	ark	ツチノコ
+M9S	-	ムリカベ
+M9T	-	ロボニャン
+M9U	-	ノガッパ
+M9V	-	赤鬼
+M9Y	-	ブリー隊長
+MA0	-	ヒカリオロチ
+MA1	-	フユニャン
+MA3	-	ヤミキュウビ
+MA4	-	砂夫
+MA9	-	ＵＳＡピョン
+MAA	-	ピントコーン
+MAJ	-	輪廻転生杖
+MB6	-	黒鉄金剛丸
+MB7	-	神槍紅十字
+MBH	-	謎のイヤーチップ
+MBR	-	ぬっぺふほふ
+MBU	sword	不動雷鳴剣（天）
+MBV	sword	朱雀蒼天斬
+MBW	sword	阿修羅豪炎丸
+MBX	sword	玄武法典斧
+MBY	sword	白虎大霊槍
+MBZ	-	エンマ獄炎剣
+MC0	-	カイラ風雷剣
+MC1	sword	不動雷鳴剣（界）
+MCI	-	チョッキー
+MCL	-	かわうそ
+MCN	-	はむはむ
+MCY	-	ドンヨリーヌ
+MCZ	-	フゥミン
+MD2	-	ホノボーノ
+MD4	-	バク
+MDC	-	どんどろ
+MDD	-	青鬼
+MDG	-	モノマネキン
+MDM	-	認ＭＥＮ
+MDO	-	コンたん
+MH9	-	超硬カチカチメイル
+MHB	-	炎獄覇王の衣
+MIX	-	炎獄覇王の霊衣
+MJG	-	幻獣聖槍・翠玉
+MJJ	-	幻龍具足・青藍
+MKX	-	霊剣　断絶丸
+MLI	-	九尾のレイピア
+MM2	-	ワイルドシューター
+MMN	-	シャドウヘッド
+MMP	-	双魔刀・神刃獄帝丸
+MMR	-	双霊剣・紅蓮煌炎舞
+MMS	-	霊剣　断絶丸
+MN5	-	猫拳ジバジバニャックル
+MOT	-	セントブルーロッド
+MOU	-	オロチ８ヘッド
+MOV	-	ギャラクシーヘッドギア
+MOX	-	悠久のペンダント

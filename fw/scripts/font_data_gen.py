@@ -96,6 +96,15 @@ def main():
         with open(catalog_path,encoding="utf8") as f:
             for table in json.load(f)["tables"]:
                 combined_content += table["name"]+"".join(r["name"] for r in table["records"])
+    yw4_manifest = os.path.join(data_dir, "yw4_catalog_v220.txt")
+    with open(yw4_manifest, encoding="utf-8") as f:
+        in_labels = False
+        for line in f:
+            if line.strip() == "[labels]":
+                in_labels = True
+                continue
+            if in_labels and line.strip():
+                combined_content += line.rstrip("\n").split("\t", 2)[2]
     combined_content += "".join(chr(i) for i in range(0x3041, 0x30ff+1))
     sorted_converted = convert_and_sort(combined_content.splitlines())
     write_to_file(
