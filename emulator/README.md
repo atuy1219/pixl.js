@@ -22,7 +22,9 @@ GPL-3.0 InfiniEmu project. The firmware image is input data, not linked code.
 # From the Pixl.js repository root:
 git clone https://github.com/pipe01/InfiniEmu.git ../InfiniEmu
 git -C ../InfiniEmu checkout 3d9eba873ac9ea986bf60fbf07c5ef73b12de886
-git -C ../InfiniEmu submodule update --init --recursive
+git -C ../InfiniEmu -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive
+git -C ../InfiniEmu apply --check "$(realpath emulator/infiniemu-allmiibo.patch)"
+git -C ../InfiniEmu apply "$(realpath emulator/infiniemu-allmiibo.patch)"
 cmake -S emulator -B emulator/build -DINFINIEMU_DIR="$(realpath ../InfiniEmu)" -DCMAKE_BUILD_TYPE=Release
 cmake --build emulator/build --target allmiibo-emu device_tests -j
 ctest --test-dir emulator/build --output-on-failure
@@ -44,10 +46,11 @@ ctest --test-dir emulator/test-build --output-on-failure
 
 ## Current limitations
 
-This initial adapter has not booted a Pixl.js image yet. The CPU backend
-does not implement NFCT; SoftDevice, UICR/FICR and bootloader behavior must
-be verified, and additional peripheral registers may be needed. UICR data
-is excluded from the raw image. Do not interpret an emulator fault as a
+The patched WASM backend booted LCD firmware from workflow run 46144566189
+and the down button changed the Japanese launcher selection in Node. The
+native runner has not received the same end-to-end verification. NFCT is
+idle-only; the Nordic SoC model is incomplete. UICR data is excluded from
+the native raw image. Do not interpret an emulator fault as a
 firmware bug until the peripheral implementation is checked. The LCD
 orientation and analog battery values need hardware comparison. No BLE/NFC
 RF timing, persistent virtual flash, GUI, or cycle-accurate power modeling
