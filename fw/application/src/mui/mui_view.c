@@ -1,5 +1,6 @@
 #include "mui_view.h"
 #include <stdlib.h>
+#include <string.h>
 #include "mui_mem.h"
 
 void mui_view_draw(mui_view_t* p_view, mui_canvas_t* p_canvas){
@@ -25,7 +26,9 @@ void mui_view_exit(mui_view_t* p_view){
 }
 
 mui_view_t* mui_view_create(){
-    return mui_mem_malloc(sizeof(mui_view_t));
+    mui_view_t *view = mui_mem_malloc(sizeof(mui_view_t));
+    memset(view, 0, sizeof(*view));
+    return view;
 }
 
 
