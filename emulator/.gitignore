@@ -2,3 +2,6 @@
 /test-build/
 *.bin
 *.pbm
+
+/build-wasm/
+/backend/

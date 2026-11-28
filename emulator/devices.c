@@ -48,7 +48,7 @@ void nor_reset(nor_t *n) {
 }
 void nor_select(nor_t *n, bool selected) {
     if (!selected && n->selected) {
-        if (n->command == 0x02 || n->command == 0x20 || n->command == 0xc7 || n->command == 0x60) n->wel = false;
+        if (n->command == 0x02 || n->command == 0x20 || n->command == 0x52 || n->command == 0xd8 || n->command == 0x01 || n->command == 0xc7 || n->command == 0x60) n->wel = false;
     }
     if (selected && !n->selected) {
         n->command = n->count = 0; n->address = 0;
@@ -68,12 +68,13 @@ void nor_write(nor_t *n, uint8_t v) {
         return;
     }
     if (n->asleep) return;
-    if (n->command == 0x03 || n->command == 0x02 || n->command == 0x20 || n->command == 0x0b) {
+    if (n->command == 0x03 || n->command == 0x02 || n->command == 0x20 || n->command == 0x52 || n->command == 0xd8 || n->command == 0x0b) {
         if (n->count < 4) {
             n->address = (n->address << 8) | v; ++n->count;
-            if (n->count == 4 && n->command == 0x20 && n->wel) {
-                uint32_t a = (n->address % NOR_SIZE) & ~4095u;
-                memset(n->bytes + a, 0xff, 4096);
+            if (n->count == 4 && n->wel && (n->command==0x20||n->command==0x52||n->command==0xd8)) {
+                uint32_t size=n->command==0x20?4096u:n->command==0x52?32768u:65536u;
+                uint32_t a=(n->address%NOR_SIZE)&~(size-1);
+                memset(n->bytes+a,0xff,size);
             }
             return;
         }

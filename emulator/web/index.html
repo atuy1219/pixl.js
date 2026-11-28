@@ -7,7 +7,7 @@
 <body><main><header><h1>Allmiibo Emulator</h1><span id="status">未起動</span></header>
 <input id="file" type="file" accept=".hex,.bin">
 <div class="device"><canvas id="lcd" width="128" height="64" aria-label="LCD"></canvas><div class="keys"><button data-key="1" aria-label="上" disabled>▲</button><button data-key="2" aria-label="決定" disabled>●</button><button data-key="3" aria-label="下" disabled>▼</button></div></div>
-<div class="toolbar"><button id="run" disabled>実行</button><button id="pause" disabled>停止</button><button id="step" disabled>ステップ</button><button id="shot" disabled>画面保存</button></div>
+<div class="toolbar"><button id="run" disabled>実行</button><button id="pause" disabled>停止</button><button id="step" disabled>ステップ</button><button id="shot" disabled>画面保存</button><button id="flash" disabled>Flash保存</button><button id="reset" disabled>リセット</button></div>
 <pre id="log" aria-live="polite"></pre></main>
 <script type="module">
 const $=id=>document.getElementById(id), ctx=$('lcd').getContext('2d');
@@ -15,18 +15,18 @@ ctx.fillStyle='#bac8ae';ctx.fillRect(0,0,128,64);
 let worker, ready=false, running=false, generation=0;
 const keys=[...document.querySelectorAll('[data-key]')];
 const held=new Set();
-function controls(){ $('run').disabled=!ready||running; $('pause').disabled=!ready||!running;$('step').disabled=!ready||running;$('shot').disabled=!ready;keys.forEach(b=>b.disabled=!ready);}
+function controls(){ $('run').disabled=!ready||running; $('pause').disabled=!ready||!running;$('step').disabled=!ready||running;$('shot').disabled=!ready;$('flash').disabled=!ready;$('reset').disabled=!$('file').files.length;keys.forEach(b=>b.disabled=!ready);}
 function log(s){$('log').textContent=($('log').textContent+s+'\n').slice(-10000);$('log').scrollTop=$('log').scrollHeight;}
 function send(type,args={}){worker?.postMessage({type,...args});}
 function key(button,pressed){if(!ready)return;if(pressed){if(held.has(button))return;held.add(button);}else{if(!held.delete(button))return;}send('button',{button,pressed});}
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const g=++generation;worker?.terminate();ready=running=false;held.clear();controls();$('log').textContent='';$('status').textContent='読み込み中';const bytes=await f.arrayBuffer();if(g!==generation)return;
 worker=new Worker('./worker.js',{type:'module'});
 worker.onerror=e=>{ready=running=false;controls();$('status').textContent='エラー';log(e.message||'WASM読み込み失敗');};
-worker.onmessage=({data:d})=>{if(d.type==='ready'){ready=true;$('status').textContent='準備完了';controls();}else if(d.type==='frame'){ctx.putImageData(new ImageData(new Uint8ClampedArray(d.pixels),128,64),0,0);}else if(d.type==='error'){ready=running=false;$('status').textContent='停止';log(d.message);controls();}else if(d.type==='log')log(d.message);};
+worker.onmessage=({data:d})=>{if(g!==generation)return;if(d.type==='ready'){ready=true;$('status').textContent='準備完了';controls();}else if(d.type==='frame'){ctx.putImageData(new ImageData(new Uint8ClampedArray(d.pixels),128,64),0,0);}else if(d.type==='error'){ready=running=false;$('status').textContent='停止';log(d.message);controls();}else if(d.type==='log')log(d.message);else if(d.type==='flash'){const url=URL.createObjectURL(new Blob([d.bytes],{type:'application/octet-stream'}));const a=document.createElement('a');a.href=url;a.download='allmiibo-external.bin';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}};
 worker.postMessage({type:'load',bytes,hex:f.name.toLowerCase().endsWith('.hex')},[bytes]);};
 $('run').onclick=()=>{running=true;send('run');$('status').textContent='実行中';controls();};
 $('pause').onclick=()=>{running=false;send('pause');$('status').textContent='停止中';controls();};
-$('step').onclick=()=>send('step');
+$('step').onclick=()=>send('step');$('flash').onclick=()=>send('flash-export');$('reset').onclick=()=>{$('file').onchange();};
 $('shot').onclick=()=>{const a=document.createElement('a');a.href=$('lcd').toDataURL('image/png');a.download='allmiibo.png';a.click();};
 for(const b of keys){const n=+b.dataset.key;b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);key(n,true);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>key(n,false);}
 const mapping={ArrowUp:1,Enter:2,ArrowDown:3};

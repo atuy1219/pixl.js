@@ -18,3 +18,19 @@ The display is read from the ST7567 model, not synthesized from menu data.
 This is initial integration, not a validated browser boot. NFCT and
 SoftDevice limitations of the native runner still apply. The WASM build
 and real firmware boot must be tested locally before relying on this tool.
+
+## Local diagnostics
+
+```sh
+node --test emulator/web/image.test.mjs
+node emulator/build-wasm/web/smoke.mjs
+node emulator/build-wasm/web/smoke.mjs /path/to/pixljs_all.hex
+```
+
+The first test needs only Node. The second runs real Thumb instructions using
+InfiniEmu. The third runs the full HEX and captures boot-screen.pbm after
+observing a complete LCD transfer. Verify the screenshot manually. UICR HEX
+records are preserved; raw BIN uses Pixl.js 2.16.0 bootloader defaults. NFCT
+has an idle register model only: no RF field, no response emulation. SoftDevice
+and SPIM timing are still incomplete; faults include the PC. Export raw virtual
+flash from the browser for diagnosis. No CI for the emulator has been added.

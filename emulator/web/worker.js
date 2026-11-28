@@ -1,33 +1,8 @@
 import createModule from './allmiibo.mjs';
+import {decodeHex,defaultUICR,validateFlash} from './image.mjs';
 
 let m, running = false, timer, stopped = false;
 const WIDTH = 128, HEIGHT = 64, SIZE = 0x80000;
-function decodeHex(text) {
-  const out = new Uint8Array(SIZE).fill(255);
-  let base = 0, eof = false;
-  for (const raw of text.split(/\r?\n/)) {
-    const l = raw.trim(); if (!l) continue;
-    if (eof || !/^:(?:[0-9a-f]{2})+$/i.test(l)) throw Error('HEX形式が不正です');
-    const b = Uint8Array.from(l.slice(1).match(/../g), x => parseInt(x, 16));
-    if (b.length < 5 || b.length !== b[0] + 5 || (b.reduce((a,v) => a+v,0)&255)) throw Error('HEXチェックサムが不正です');
-    const addr = b[1]*256+b[2], kind = b[3], data = b.slice(4,-1);
-    if (kind === 0) {
-      const start = base+addr, end = start+data.length;
-      if (end <= SIZE) out.set(data,start);
-      else if (!(start >= 0x10001000 && end <= 0x10002000)) throw Error('Flash範囲外');
-    } else if (kind === 1 && !data.length && !addr) eof = true;
-    else if ((kind === 2 || kind === 4) && data.length===2 && !addr) base=(data[0]*256+data[1])*(kind===2?16:65536);
-    else if (!((kind===3||kind===5)&&data.length===4&&!addr)) throw Error('未対応HEXレコード');
-  }
-  if (!eof) throw Error('HEX EOFがありません');
-  return out;
-}
-function validate(image) {
-  if (image.length !== SIZE) throw Error('512 KiBの全Flashイメージが必要です');
-  const v = new DataView(image.buffer,image.byteOffset,image.byteLength);
-  const sp=v.getUint32(0,true), pc=v.getUint32(4,true);
-  if (!(sp>0x20000000 && sp<=0x20010000 && (pc&1) && pc<SIZE)) throw Error('リセットベクタがありません。pixljs_all.hexを指定してください');
-}
 function frame() {
   if (!m) return;
   const p=m._allmiibo_screen(), pixels=m.HEAPU8.slice(p,p+WIDTH*HEIGHT*4);
@@ -39,7 +14,7 @@ function step(count) {
   if (!m || stopped) return false;
   const status=m._allmiibo_step(count);
   frame();
-  if(status!==0){fail('CPU/周辺機器フォールト: '+status);return false;}
+  if(status!==0){fail('CPU/周辺機器フォールト: '+status+' PC=0x'+(m._allmiibo_pc()>>>0).toString(16));return false;}
   return true;
 }
 function loop() {
@@ -49,18 +24,23 @@ function loop() {
 onmessage=async ({data:d})=>{
   try {
     if(d.type==='load') {
-      let bytes=new Uint8Array(d.bytes);
-      if(d.hex) bytes=decodeHex(new TextDecoder().decode(bytes));
-      validate(bytes);
+      const bytes=new Uint8Array(d.bytes);
+      const image=d.hex?decodeHex(new TextDecoder().decode(bytes)):{flash:bytes,uicr:defaultUICR(),uicrBytes:0};
+      validateFlash(image.flash);
+      if(!image.uicrBytes)postMessage({type:'log',message:'UICRなし: 2.16.0の既定ブートローダー設定を使用'});
       m=await createModule({print:s=>postMessage({type:'log',message:s}),printErr:s=>postMessage({type:'log',message:s})});
-      const p=m._malloc(bytes.length); if(!p) throw Error('WASM allocation failed');
-      m.HEAPU8.set(bytes,p);
-      const status=m._allmiibo_init(p,bytes.length);m._free(p);
+      const p=m._malloc(image.flash.length),u=m._malloc(image.uicr.length);
+      if(!p||!u)throw Error('WASM allocation failed');
+      m.HEAPU8.set(image.flash,p);m.HEAPU8.set(image.uicr,u);
+      const status=m._allmiibo_init(p,image.flash.length,u,image.uicr.length);
+      m._free(p);m._free(u);
       if(status!==0) throw Error('初期化フォールト: '+status);
       postMessage({type:'ready'});frame();
     } else if(d.type==='run' && m && !running && !stopped) {running=true;loop();}
     else if(d.type==='pause') pause();
     else if(d.type==='step' && !running) step(100000);
+    else if(d.type==='flash-export' && m){const p=m._allmiibo_external_flash();if(p){const bytes=m.HEAPU8.slice(p,p+0x200000);postMessage({type:'flash',bytes},[bytes.buffer]);}}
+    else if(d.type==='flash-import' && m && !running && !stopped){const bytes=new Uint8Array(d.bytes);if(bytes.length!==0x200000)throw Error('外部Flashは2 MiBの生イメージが必要です');const p=m._allmiibo_external_flash();if(!p)throw Error('Flash未初期化');m.HEAPU8.set(bytes,p);postMessage({type:'log',message:'仮想Flashを更新しました。ファイルシステムの再マウントが必要です。'});}
     else if(d.type==='button' && m && !stopped) m._allmiibo_button(d.button,d.pressed?1:0);
   }catch(e){fail(e);}
 };
