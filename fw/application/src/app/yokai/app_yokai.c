@@ -23,15 +23,8 @@ enum { BACK=1, NEXT, PREV, FILE_ITEM, CATEGORY_BASE=16 };
 
 static const char *const names[]={"妖怪アーク","妖聖剣","妖怪Yメダル","妖怪メダル"};
 static const char *const dirs[]={"/yokai/ark","/yokai/sword","/yokai/y","/yokai/medal"};
-/* Static RAM so the protocol handler never retains a pointer to freed memory. */
-static union {
-    uint32_t align;
-    uint8_t bytes[sizeof(nfc_tag_14a_coll_res_entity_t)+sizeof(nfc_tag_mf0_ntag_configure_t)+NTAG213_TOTAL_PAGES*4+4];
-} nfc_storage;
-static uint16_t nfc_crc;
-static tag_data_buffer_t nfc_buffer = {
-    .length=sizeof(nfc_storage.bytes), .buffer=nfc_storage.bytes, .crc=&nfc_crc
-};
+/* Borrow the existing Chameleon HF buffer; restore every overwritten byte. */
+#define NFC_STORAGE_SIZE (sizeof(nfc_tag_14a_coll_res_entity_t)+sizeof(nfc_tag_mf0_ntag_configure_t)+NTAG213_TOTAL_PAGES*4+4)
 typedef struct {
     mui_view_dispatcher_t *dispatcher;
     mui_list_view_t *list;
@@ -41,7 +34,8 @@ typedef struct {
     bool nfc_active, qr_active;
     char title[VFS_MAX_NAME_LEN];
     char error[64];
-    uint8_t qr[QR_CAPACITY];
+    tag_data_buffer_t *borrowed;
+    union { uint8_t qr[QR_CAPACITY]; uint8_t saved[NFC_STORAGE_SIZE]; };
 } yokai_app_t;
 
 static void show_list(yokai_app_t *a);
@@ -59,12 +53,20 @@ static void stop_nfc(yokai_app_t *a) {
         hal_nfc_set_nrfx_irq_enable(false);
         a->nfc_active=false;
     }
+    if(a->borrowed) {
+        memcpy(a->borrowed->buffer,a->saved,NFC_STORAGE_SIZE);
+        a->borrowed=NULL;
+    }
 }
 static bool start_nfc(yokai_app_t *a, const uint8_t *dump) {
     if (!valid_dump(dump)) return false;
     stop_nfc(a);
-    memset(nfc_storage.bytes,0,sizeof(nfc_storage.bytes));
-    nfc_tag_mf0_ntag_information_t *info=(void*)nfc_storage.bytes;
+    tag_data_buffer_t *buffer=get_buffer_by_tag_type(TAG_TYPE_NTAG_213);
+    if(!buffer || buffer->length<NFC_STORAGE_SIZE)return false;
+    a->borrowed=buffer;
+    memcpy(a->saved,buffer->buffer,NFC_STORAGE_SIZE);
+    memset(buffer->buffer,0,NFC_STORAGE_SIZE);
+    nfc_tag_mf0_ntag_information_t *info=(void*)buffer->buffer;
     memcpy(info->memory,dump,NTAG213_PAGES*4);
     info->res_coll.size=NFC_TAG_14A_UID_DOUBLE_SIZE;
     info->res_coll.atqa[0]=0x44;
@@ -75,7 +77,7 @@ static bool start_nfc(yokai_app_t *a, const uint8_t *dump) {
     static const uint8_t ver[]={0,4,4,2,1,0,0x0f,3};
     memcpy(info->memory[NTAG213_PAGES+NTAG_NUM_CTRS],ver,sizeof(ver));
     /* Keep the original memory and authentication bytes; writes are RAM-only. */
-    if (nfc_tag_mf0_ntag_data_loadcb(TAG_TYPE_NTAG_213,&nfc_buffer)<=0) return false;
+    if (nfc_tag_mf0_ntag_data_loadcb(TAG_TYPE_NTAG_213,buffer)<=0) {stop_nfc(a);return false;}
     hal_nfc_stop();
     hal_nfc_done();
     hal_nfc_set_nrfx_irq_enable(true);
