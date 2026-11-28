@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allmiibo Emulator</title>
+<style>
+:root{color-scheme:light dark;font:16px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:light-dark(#f2f3f5,#141618)}main{width:min(100%,520px);display:grid;gap:16px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:20px;margin:0}#status{font-size:13px;color:light-dark(#555,#aaa)}.device{background:#d3d6d9;border:1px solid #a9adb3;border-radius:22px;padding:20px;color:#272b2c;box-shadow:0 8px 26px #0002}canvas{display:block;width:100%;aspect-ratio:2;image-rendering:pixelated;background:#bac8ae;border:5px solid #343a39;border-radius:7px}.keys,.toolbar{display:flex;gap:8px;justify-content:center;margin-top:16px}button,label.upload{font:inherit;border:1px solid light-dark(#aaa,#555);background:light-dark(#fff,#27292b);color:light-dark(#222,#eee);padding:9px 13px;border-radius:8px;cursor:pointer}button:disabled{opacity:.45;cursor:default}.keys button{background:#f6f7f8;color:#222;min-width:52px;touch-action:none;user-select:none}.keys button:active{background:#abb2b8}input{max-width:100%}pre{margin:0;min-height:65px;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:light-dark(#555,#bbb)}.toolbar{margin:0;flex-wrap:wrap}#file{width:100%}
+</style></head>
+<body><main><header><h1>Allmiibo Emulator</h1><span id="status">未起動</span></header>
+<input id="file" type="file" accept=".hex,.bin">
+<div class="device"><canvas id="lcd" width="128" height="64" aria-label="LCD"></canvas><div class="keys"><button data-key="1" aria-label="上" disabled>▲</button><button data-key="2" aria-label="決定" disabled>●</button><button data-key="3" aria-label="下" disabled>▼</button></div></div>
+<div class="toolbar"><button id="run" disabled>実行</button><button id="pause" disabled>停止</button><button id="step" disabled>ステップ</button><button id="shot" disabled>画面保存</button></div>
+<pre id="log" aria-live="polite"></pre></main>
+<script type="module">
+const $=id=>document.getElementById(id), ctx=$('lcd').getContext('2d');
+ctx.fillStyle='#bac8ae';ctx.fillRect(0,0,128,64);
+let worker, ready=false, running=false, generation=0;
+const keys=[...document.querySelectorAll('[data-key]')];
+const held=new Set();
+function controls(){ $('run').disabled=!ready||running; $('pause').disabled=!ready||!running;$('step').disabled=!ready||running;$('shot').disabled=!ready;keys.forEach(b=>b.disabled=!ready);}
+function log(s){$('log').textContent=($('log').textContent+s+'\n').slice(-10000);$('log').scrollTop=$('log').scrollHeight;}
+function send(type,args={}){worker?.postMessage({type,...args});}
+function key(button,pressed){if(!ready)return;if(pressed){if(held.has(button))return;held.add(button);}else{if(!held.delete(button))return;}send('button',{button,pressed});}
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const g=++generation;worker?.terminate();ready=running=false;held.clear();controls();$('log').textContent='';$('status').textContent='読み込み中';const bytes=await f.arrayBuffer();if(g!==generation)return;
+worker=new Worker('./worker.js',{type:'module'});
+worker.onerror=e=>{ready=running=false;controls();$('status').textContent='エラー';log(e.message||'WASM読み込み失敗');};
+worker.onmessage=({data:d})=>{if(d.type==='ready'){ready=true;$('status').textContent='準備完了';controls();}else if(d.type==='frame'){ctx.putImageData(new ImageData(new Uint8ClampedArray(d.pixels),128,64),0,0);}else if(d.type==='error'){ready=running=false;$('status').textContent='停止';log(d.message);controls();}else if(d.type==='log')log(d.message);};
+worker.postMessage({type:'load',bytes,hex:f.name.toLowerCase().endsWith('.hex')},[bytes]);};
+$('run').onclick=()=>{running=true;send('run');$('status').textContent='実行中';controls();};
+$('pause').onclick=()=>{running=false;send('pause');$('status').textContent='停止中';controls();};
+$('step').onclick=()=>send('step');
+$('shot').onclick=()=>{const a=document.createElement('a');a.href=$('lcd').toDataURL('image/png');a.download='allmiibo.png';a.click();};
+for(const b of keys){const n=+b.dataset.key;b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);key(n,true);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>key(n,false);}
+const mapping={ArrowUp:1,Enter:2,ArrowDown:3};
+addEventListener('keydown',e=>{if(ready&&mapping[e.key]&&!['INPUT','BUTTON'].includes(document.activeElement?.tagName)){e.preventDefault();key(mapping[e.key],true);}});
+addEventListener('keyup',e=>{if(mapping[e.key])key(mapping[e.key],false);});
+addEventListener('blur',()=>{for(const n of [...held])key(n,false);});
+controls();
+</script></body></html>
