@@ -46,12 +46,12 @@ static void amiidb_scene_amiibo_game_list_generate(app_amiidb_t *app) {
 
 static void amiidb_scene_amiibo_game_list_init(app_amiidb_t *app) {
     // total count and focus
-    uint8_t total = 0;
-    uint8_t focus = -1;
+    uint16_t total = 0;
+    uint16_t focus = 0;
     const db_link_t *p_link = link_list;
     uint8_t cur_game_id = app->game_id_path[app->game_id_index];
     while (p_link->game_id > 0) {
-        if (p_link->game_id == cur_game_id) {
+        if (p_link->game_id == cur_game_id && !is_valid_amiibo_v3(p_link->head,p_link->tail)) {
             total++;
             if (p_link->head == app->cur_amiibo->head && p_link->tail == app->cur_amiibo->tail) {
                 focus = total - 1;
@@ -63,20 +63,19 @@ static void amiidb_scene_amiibo_game_list_init(app_amiidb_t *app) {
     amiidb_scene_amiibo_game_list_generate(app);
 
     amiibo_view_set_max_ntags(app->p_amiibo_view, total);
-    amiibo_view_set_focus(app->p_amiibo_view, focus >= 0 ? focus : 0);
+    amiibo_view_set_focus(app->p_amiibo_view, focus);
     amiibo_view_set_game_id(app->p_amiibo_view, cur_game_id);
 }
 
 static void amiidb_scene_amiibo_game_list_update(app_amiidb_t *app) {
-    uint8_t focus = amiibo_view_get_focus(app->p_amiibo_view);
+    uint16_t focus = amiibo_view_get_focus(app->p_amiibo_view);
 
     const db_link_t *p_link = link_list;
-    uint8_t index = -1;
+    uint16_t index = 0;
     uint8_t cur_game_id = app->game_id_path[app->game_id_index];
     while (p_link->game_id > 0) {
-        if (p_link->game_id == cur_game_id) {
-            index++;
-            if (index == focus) {
+        if (p_link->game_id == cur_game_id && !is_valid_amiibo_v3(p_link->head,p_link->tail)) {
+            if (index++ == focus) {
                 app->cur_amiibo = get_amiibo_by_id(p_link->head, p_link->tail);
                 break;
             }
@@ -143,7 +142,7 @@ static void amiidb_scene_amiibo_fav_list_update(app_amiidb_t *app) {
 
 static void amiidb_scene_amiibo_search_cb(const db_amiibo_t *p_amiibo, void *ctx) {
     app_amiidb_t *app = ctx;
-    if (amiidb_fav_array_size(app->fav_array) < LIST_VIEW_ITEM_MAX_COUNT) {
+    if (!is_valid_amiibo_v3(p_amiibo->head,p_amiibo->tail) && amiidb_fav_array_size(app->fav_array) < LIST_VIEW_ITEM_MAX_COUNT) {
         amiidb_fav_t *p_fav = amiidb_fav_array_push_new(app->fav_array);
         p_fav->amiibo_head = p_amiibo->head;
         p_fav->amiibo_tail = p_amiibo->tail;
@@ -173,7 +172,7 @@ static void amiidb_scene_amiibo_search_update(app_amiidb_t *app) { amiidb_scene_
 
 static void ntag_generate_timer_handler(void *p_context) {
     app_amiidb_t *app = p_context;
-    if (app->prev_scene_id == AMIIDB_SCENE_GAME_LIST || app->prev_scene_id == AMIIDB_SCENE_FAV_LIST) {
+    if (app->prev_scene_id == AMIIDB_SCENE_GAME_LIST || app->prev_scene_id == AMIIDB_SCENE_FAV_LIST || app->prev_scene_id == AMIIDB_SCENE_AMIIBO_SEARCH) {
         amiidb_scene_amiibo_game_list_generate(app);
     }
     mui_update(mui());

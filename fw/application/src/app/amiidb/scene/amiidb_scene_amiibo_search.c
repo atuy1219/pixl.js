@@ -54,6 +54,10 @@ static void amiidb_scene_amiibo_search_list_view_on_selected(mui_list_view_event
 
     case ICON_FILE: {
         const db_amiibo_t *p_amiibo = p_item->user_data;
+        if(!p_amiibo || is_valid_amiibo_v3(p_amiibo->head,p_amiibo->tail)) {
+            mui_toast_view_show(app->p_toast_view,_T(APP_AMIIDB_NOT_SUPPORT_V3));
+            break;
+        }
         app->cur_amiibo = p_amiibo;
         app->prev_scene_id = AMIIDB_SCENE_AMIIBO_SEARCH;
         mui_scene_dispatcher_next_scene(app->p_scene_dispatcher, AMIIDB_SCENE_AMIIBO_DETAIL);
@@ -73,7 +77,7 @@ static void amiidb_scene_amiibo_search_list_view_on_selected(mui_list_view_event
 
 static uint16_t amiibo_hit_total = 0;
 static void amiidb_scene_amiibo_search_cb(const db_amiibo_t *p_amiibo, void *ctx) {
-    settings_data_t *p_settings_data = settings_get_data();
+    if(is_valid_amiibo_v3(p_amiibo->head,p_amiibo->tail))return;
     app_amiidb_t *app = ctx;
     if (amiibo_hit_total < LIST_VIEW_ITEM_MAX_COUNT) {
         const char *name = get_amiibo_display_name(p_amiibo);

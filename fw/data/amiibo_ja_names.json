@@ -1,0 +1,26 @@
+{
+  "0x0000000000000002": {
+    "name": "マリオ",
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/aaaa/index.html"
+  },
+  "0x0000000000340102": {
+    "name": "マリオ",
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abaa/index.html"
+  },
+  "0x0000000003710102": {
+    "name": "マリオ【ウェディングスタイル】",
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abat/index.html"
+  },
+  "0x0000040004c10102": {
+    "name": "ゾウマリオ",
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abay/index.html"
+  },
+  "0x0000050004e90102": {
+    "name": "マリオ&チコ",
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abbb/index.html"
+  },
+  "0x0004010004ea0102": {
+    "name": "ロゼッタ&チコ",
+    "url": "https://www.nintendo.com/jp/hardware/amiibo/lineup/abbc/index.html"
+  }
+}

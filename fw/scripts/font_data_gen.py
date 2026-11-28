@@ -32,7 +32,7 @@ def extract_non_printable_chars():
     for source_dir in source_dirs:
         for root, _, files in os.walk(source_dir):
             for file in files:
-                if file.endswith(".c"):
+                if file.endswith(".c") and (not root.endswith("/i18n") or file == "ja_JP.c"):
                     with open(os.path.join(root, file), "r", encoding="utf-8") as f:
                         content = f.read()
                         non_printable_chars.update(re.findall(r"[^\x20-\x7E]", content))
@@ -86,10 +86,11 @@ def main():
     extract_non_printable_chars()
 
     combined_content = ""
-    for file_name in ["chinese3.txt", "pixjs.txt"]:
+    for file_name in ["pixjs.txt"]:
         with open(os.path.join(data_dir, file_name), "r", encoding="utf-8") as file:
             combined_content += file.read()
 
+    combined_content += "".join(chr(i) for i in range(0x3041, 0x30ff+1))
     sorted_converted = convert_and_sort(combined_content.splitlines())
     write_to_file(
         os.path.join(data_dir, "gb2312a.map"), "32-128,\n" + "\n".join(sorted_converted)

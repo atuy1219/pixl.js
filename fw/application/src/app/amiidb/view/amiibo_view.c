@@ -43,8 +43,7 @@ static void amiibo_view_on_draw(mui_view_t *p_view, mui_canvas_t *p_canvas) {
 
     const db_amiibo_t *amd = get_amiibo_by_id(head, tail);
     if (amd != NULL) {
-        const char *name =
-            (getLanguage() == LANGUAGE_ZH_TW || getLanguage() == LANGUAGE_ZH_HANS) && strlen(amd->name_cn) > 0 ? amd->name_cn : amd->name_en;
+        const char *name = get_amiibo_display_name(amd);
 
         if (ntag->read_only) {
             mui_canvas_set_font(p_canvas, u8g2_font_siji_t_6x10);
@@ -74,23 +73,11 @@ static void amiibo_view_on_draw(mui_view_t *p_view, mui_canvas_t *p_canvas) {
         }
         p_amiibo_view->desc_step = 8;
         p_amiibo_view->desc_page_size = clip_win_cur.h;
-        const db_link_t *link = get_link_by_id(p_amiibo_view->game_id, head, tail);
+        p_amiibo_view->desc_total = 0;
         if (strlen(ntag->notes) > 0) {
             p_amiibo_view->desc_total =
                 mui_element_autowrap_text_box(p_canvas, clip_win_cur.x, clip_win_cur.y, clip_win_cur.w, clip_win_cur.h,
                                               p_amiibo_view->desc_offset, square_r, ntag->notes);
-        } else if (link != NULL) {
-            const char *notes;
-            if (getLanguage() == LANGUAGE_ZH_HANS) {
-                notes = link->note_cn;
-            } else if (getLanguage() == LANGUAGE_IT_IT) {
-                notes = link->note_it;
-            } else {
-                notes = link->note_en;
-            }
-            p_amiibo_view->desc_total =
-                mui_element_autowrap_text_box(p_canvas, clip_win_cur.x, clip_win_cur.y, clip_win_cur.w, clip_win_cur.h,
-                                              p_amiibo_view->desc_offset, square_r, notes);
         }
         mui_canvas_set_clip_window(p_canvas, &clip_win_prev);
     } else if (head > 0 && tail > 0) {
