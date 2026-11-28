@@ -158,9 +158,6 @@ static void settings_scene_main_reload(void *user_data) {
     snprintf(txt, sizeof(txt), "[%s]", version_get_version(version_get()));
     mui_list_view_add_item_ext(app->p_list_view, 0xe1c7, _T(APP_SET_VERSION), txt, (void *)SETTINGS_MAIN_MENU_VERSION);
 
-    snprintf(txt, sizeof(txt), "[%s]", getLangDesc(p_settings->language));
-    mui_list_view_add_item_ext(app->p_list_view, 0xe26d, _T(APP_SET_LANGUAGE), txt,
-                               (void *)SETTINGS_MAIN_MENU_LANGUAGE);
 
     vfs_driver_t *p_driver = vfs_get_default_driver();
     vfs_stat_t stat = {0};

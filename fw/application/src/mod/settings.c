@@ -23,7 +23,7 @@ const settings_data_t def_settings_data = {.backlight = 0,
                                            .skip_driver_select = 0,
                                            .bat_mode = DEFAULT_BAT_MODE,
                                            .amiibo_link_ver = BLE_AMIIBOLINK_VER_V1,
-                                           .language = LANGUAGE_EN_US,
+                                           .language = LANGUAGE_JA_JP,
                                            .hibernate_enabled = false,
                                            .show_mem_usage = false,
                                            .lcd_backlight = 0,
@@ -71,7 +71,7 @@ static void validate_settings() {
     INT8_VALIDATE(m_settings_data.oled_contrast, 0, 100, 80);
     BOOL_VALIDATE(m_settings_data.anim_enabled, 0);
     BOOL_VALIDATE(m_settings_data.qrcode_enabled, 0);
-    INT8_VALIDATE(m_settings_data.language, 0, LANGUAGE_COUNT - 1, LANGUAGE_EN_US);
+    m_settings_data.language = LANGUAGE_JA_JP;
     INT8_VALIDATE(m_settings_data.amiidb_data_slot_num, 1, 100, 20);
     INT8_VALIDATE(m_settings_data.chameleon_slot_num, 8, 50, 8);
     INT8_VALIDATE(m_settings_data.chameleon_default_slot_index, 0, m_settings_data.chameleon_slot_num, INVALID_SLOT_INDEX);
