@@ -28,17 +28,41 @@ if(!firmware){
   assert.equal(m._allmiibo_register(0),43);
   console.log('PASS: real Thumb instructions executed');
 }else{
-  let writes=0;
-  for(let i=0;i<500;i++){
-    const status=m._allmiibo_step(100000);
+  function step(count){
+    const status=m._allmiibo_step(count);
     if(status)throw Error('fault='+status+' PC=0x'+(m._allmiibo_pc()>>>0).toString(16));
-    writes=m._allmiibo_lcd_writes();
-    if(writes>=1024)break;
   }
-  assert.ok(writes>=1024,'No complete LCD transfer detected');
-  console.log('LCD transfer detected, writes='+writes+'; inspect the frame (not proof of menu correctness)');
-  const addr=m._allmiibo_screen();
-  const rgba=m.HEAPU8.slice(addr,addr+128*64*4);
-  const pbm=Buffer.alloc(1024);for(let y=0;y<64;y++)for(let x=0;x<128;x++)if(rgba[(y*128+x)*4]<100)pbm[y*16+(x>>3)]|=1<<(7-(x&7));
-  fs.writeFileSync('boot-screen.pbm',Buffer.concat([Buffer.from('P4\n128 64\n'),pbm]));
+  function capture(){
+    const addr=m._allmiibo_screen();
+    return m.HEAPU8.slice(addr,addr+128*64*4);
+  }
+  function pbm(rgba,path){
+    const bits=Buffer.alloc(1024);
+    for(let y=0;y<64;y++)for(let x=0;x<128;x++)if(rgba[(y*128+x)*4]<100)bits[y*16+(x>>3)]|=1<<(7-(x&7));
+    fs.writeFileSync(path,Buffer.concat([Buffer.from('P4\n128 64\n'),bits]));
+  }
+  let writes=0,steps=0,frame;
+  for(let i=0;i<500;i++){
+    step(100000);steps+=100000;
+    writes=m._allmiibo_lcd_writes();
+    if(writes>=1024){
+      frame=capture();
+      let dark=0;for(let j=0;j<frame.length;j+=4)if(frame[j]<100)dark++;
+      if(dark>0&&dark<8192)break;
+      frame=undefined;
+    }
+  }
+  assert.ok(frame,'No complete nonblank LCD frame detected; PC=0x'+(m._allmiibo_pc()>>>0).toString(16)+' writes='+writes);
+  pbm(frame,'boot-screen.pbm');
+  console.log('PASS: nonblank firmware LCD frame; steps='+steps+' writes='+writes);
+  if(process.argv.includes('--buttons')){
+    for(let i=0;i<30;i++)step(100000);
+    const before=capture();
+    m._allmiibo_button(3,1);for(let i=0;i<100;i++)step(100000);
+    m._allmiibo_button(3,0);for(let i=0;i<100;i++)step(100000);
+    const after=capture();
+    pbm(after,'button-screen.pbm');
+    assert.ok(!Buffer.from(before).equals(Buffer.from(after)),'Button press did not change the LCD screen');
+    console.log('PASS: button press changed firmware LCD frame, writes='+m._allmiibo_lcd_writes());
+  }
 }
