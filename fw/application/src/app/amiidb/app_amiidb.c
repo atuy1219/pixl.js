@@ -109,7 +109,7 @@ void app_amiidb_on_kill(mini_app_inst_t *p_app_inst) {
 
     uint32_t current_scene_id = mui_scene_dispatcher_current_scene(p_app_handle->p_scene_dispatcher);
 
-    if (app_amiidb_info.hibernate_enabled) {
+    if (p_app_inst->p_retain_data && app_amiidb_info.hibernate_enabled) {
         app_amiidb_cache_data_t p_cache_data = {0};
         p_cache_data.cached_enabled = true;
         memcpy(p_cache_data.game_id_path, p_app_handle->game_id_path, sizeof(p_app_handle->game_id_path));
@@ -121,7 +121,7 @@ void app_amiidb_on_kill(mini_app_inst_t *p_app_inst) {
 
         memcpy(p_app_inst->p_retain_data, &p_cache_data, sizeof(app_amiidb_cache_data_t));
     } else {
-        memset(p_app_inst->p_retain_data, 0, CACHEDATASIZE);
+        if (p_app_inst->p_retain_data) memset(p_app_inst->p_retain_data, 0, CACHEDATASIZE);
         memset(&(cache_get_data()->ntag), 0, sizeof(ntag_t));
     }
 

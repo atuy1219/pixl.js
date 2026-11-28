@@ -17,7 +17,7 @@ EXPECTED = "559269829b677197c20970d9e03c9600a4226574034f7287e579ea3fe79c1544"
 UID_HASH = "4ac7c4a4e851cb3793ba21c88636a452b79da262d173e38e0573380e936b96a3"
 NIBBLE = (4,9,15,0,5,10,14,1,6,11,13,2,7,12,3,8)
 ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-CATEGORIES = {"ark": 0, "sword": 1, "-": 4}
+CATEGORIES = {"ark": 0, "sword": 1, "y": 2, "-": 4}
 
 
 def read_manifest(path):
@@ -47,8 +47,11 @@ def read_manifest(path):
         if code in labels or int(code,36) not in numbers or category not in CATEGORIES or len(label.encode()) > 59:
             raise ValueError("invalid label: " + line)
         labels[code] = (CATEGORIES[category], label)
-    if len(labels) != 116:
-        raise ValueError("name manifest mismatch")
+    if len(labels) != 506 or set(labels) != {code36(n) for n in numbers}:
+        raise ValueError("catalog classification mismatch")
+    counts = {cat: sum(c == cat for c, _ in labels.values()) for cat in CATEGORIES.values()}
+    if counts != {0: 329, 1: 6, 2: 134, 4: 37}:
+        raise ValueError("unexpected category counts")
     return numbers, uids, labels
 
 

@@ -45,3 +45,7 @@ M3T、M3U、M3V）は元の生成式の番号範囲外でBINが存在しない�
 外部BINの読み込み機能は維持する。Yメダルの実物種別との対応は未確認。
 全493件のC復元結果を元ZIPのBINとバイト単位で照合済み。
 ファームウェアのリンク容量、LCD/OLEDでの表示とゲーム実機認識は別途検証が必要。
+
+## Catalog review v5.1 and integrated UI
+
+The existing archived payloads and UIDs are unchanged. The review classifies 329 Arc, 6 swords, 134 Y medals and 37 unresolved IDs; 172 labels are available (including game reward/name candidates). Arc and Y medal assignments based on shared lottery tables are provisional, not verified physical products. NFC IDs remain distinct even when names match. M7Y and MBL retain the distinct Shadow Color / Hagure labels. Missing 13 BIN entries remain unavailable. Both the legacy Amiibo file browser and Amiibo Database open a single hidden Yo-kai Watch app; the original launch order and existing file browser remain intact. The app is loaded only on demand. No bootloader, SoftDevice, settings layout or signing key changes.

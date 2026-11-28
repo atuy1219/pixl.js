@@ -118,7 +118,7 @@ void app_amiibo_on_kill(mini_app_inst_t *p_app_inst) {
     app_amiibo_t *p_app_handle = p_app_inst->p_handle;
 
     uint32_t current_scene_id = mui_scene_dispatcher_current_scene(p_app_handle->p_scene_dispatcher);
-    if (app_amiibo_info.hibernate_enabled &&
+    if (p_app_inst->p_retain_data && app_amiibo_info.hibernate_enabled &&
         (current_scene_id == AMIIBO_SCENE_AMIIBO_DETAIL || current_scene_id == AMIIBO_SCENE_FILE_BROWSER)) {
         app_amiibo_cache_data_t p_cache_data = {0};
         p_cache_data.cached_enabled = true;
@@ -130,7 +130,7 @@ void app_amiibo_on_kill(mini_app_inst_t *p_app_inst) {
 
         memcpy(p_app_inst->p_retain_data, &p_cache_data, sizeof(app_amiibo_cache_data_t));
     } else {
-        memset(p_app_inst->p_retain_data, 0, CACHEDATASIZE);
+        if (p_app_inst->p_retain_data) memset(p_app_inst->p_retain_data, 0, CACHEDATASIZE);
         memset(&(cache_get_data()->ntag), 0, sizeof(ntag_t));
     }
 

@@ -28,7 +28,14 @@ enum { BACK=1, NEXT, PREV, FILE_ITEM, DB_ITEM, CATALOG_IMPORT, CATEGORY_BASE=16,
 static const char *const names[]={"妖怪アーク","妖聖剣","妖怪Yメダル","妖怪メダル","分類未確認"};
 static const char *const dirs[]={"/yokai/ark","/yokai/sword","/yokai/y","/yokai/medal","/yokai/unclassified"};
 #define CATEGORY_COUNT (sizeof(names)/sizeof(names[0]))
-static bool built_in_category(int category) {return category==0 || category==1 || category==4;}
+static bool built_in_category(int category) {return category==0 || category==1 || category==2 || category==4;}
+static uint32_t parent_app_id = MINI_APP_ID_AMIIDB;
+
+void app_yokai_open(uint32_t parent_id) {
+    if (parent_id != MINI_APP_ID_AMIIBO && parent_id != MINI_APP_ID_AMIIDB) return;
+    parent_app_id = parent_id;
+    mini_app_launcher_run(mini_app_launcher(), MINI_APP_ID_YOKAI);
+}
 /* Borrow the existing Chameleon HF buffer; restore every overwritten byte. */
 #define NFC_STORAGE_SIZE (sizeof(nfc_tag_14a_coll_res_entity_t)+sizeof(nfc_tag_mf0_ntag_configure_t)+NTAG213_TOTAL_PAGES*4+4)
 typedef struct {
@@ -227,7 +234,7 @@ static void on_select(mui_list_view_event_t e,mui_list_view_t *list,mui_list_ite
     yokai_app_t *a=mui_list_view_get_user_data(list);
     uintptr_t action=(uintptr_t)item->user_data;
     if(action==BACK) {
-        if(a->category<0) {mini_app_launcher_kill(mini_app_launcher(),MINI_APP_ID_YOKAI);return;}
+        if(a->category<0) {mini_app_launcher_run(mini_app_launcher(),parent_app_id);return;}
         if(a->db_name[0]){a->db_name[0]=0;a->page=a->root_page;}
         else if(built_in_category(a->category)&&a->external_only){a->external_only=false;a->page=a->root_page;}
         else{a->category=-1;a->page=0;}
@@ -299,5 +306,5 @@ static void event(mini_app_inst_t *i,mini_app_event_t *e){(void)i;(void)e;}
 const mini_app_t app_yokai_info={
     .id=MINI_APP_ID_YOKAI,.name="Yo-kai Watch",.name_i18n_key=_L_APP_YOKAI,
     .icon=0xe0ba,.icon_32x32=&app_card_emulator_32x32,
-    .sys=false,.deamon=false,.hibernate_enabled=false,.run_cb=run,.kill_cb=kill,.on_event_cb=event
+    .sys=true,.deamon=false,.hibernate_enabled=false,.run_cb=run,.kill_cb=kill,.on_event_cb=event
 };

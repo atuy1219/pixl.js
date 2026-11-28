@@ -37,119 +37,509 @@ MAygAku7ZS7oPgzYPxjAjlOr9XggeARnhjK7K1zFHJpgQm7PQw5vWYiAg4QJHYpvMHr1GjBotQmwFTEy
 p/FBY7kcr9z5kQ7Ir2RSH8jhDeUpL2uuoF3V1dfOct3MjVNFNochj+Tv7eIqlpIMv9RvDaLKhk2EbfITfoRtPNsl5dcg4VOorEdbpqvGADQUjDo//6dwAghf
 5TEyymODrmv19T2Jvt2hgnmsTaDt8bhlQQBrueSgkcRxqDuggZFjTnhUDsizl7+7n6bs0IyNBVyiNDhRHx5hrycvv00kfLdpjk5WK0Ga
 [labels]
-M3I	-	ジバニャン
-M3J	-	コマさん
-M3K	-	バンチョー
-M3P	-	ハレ女
-M3Q	-	キュンシー
+M3I	ark	ジバニャン
+M3J	ark	コマさん
+M3K	ark	バンチョー
+M3L	ark	ジュニア（シャドウサイド・1st・レア）
+M3M	ark	ジュニア（バーニングドラゴン）
+M3N	ark	ジュニア（ブリザードウルフ）
+M3P	ark	ハレ女
+M3Q	ark	キュンシー
 M3R	-	フウくん
-M3S	-	チャーリー
-M3T	-	寸胴丸
-M3U	-	ジンタ
-M3V	-	パックン
-M3Y	-	ホンマグロ大将
-M44	-	ミッチー
-M45	-	ひも爺
-M49	-	メラメライオン
+M3S	ark	チャーリー
+M3T	ark	寸胴丸
+M3U	ark	ジンタ
+M3V	ark	パックン
+M3W	ark	ラッキー（1st・ノーマル）
+M3X	ark	ロボニャン00
+M3Y	ark	ホンマグロ大将
+M3Z	ark	マッシュバーバー
+M40	ark	フクロウ
+M41	ark	洞潔
+M42	ark	酒呑童子
+M43	ark	蛇王カイラ
+M44	ark	ミッチー
+M45	ark	ひも爺
+M46	ark	ふぶき姫（シャドウサイド・1st・レア）
+M47	ark	雷オトン（3rd / SP）
+M48	ark	青龍（2nd）
+M49	ark	メラメライオン
+M4A	ark	キュウビ（シャドウサイド・1st・レア）
+M4B	ark	オロチ（2nd・レア）
+M4C	ark	ウィスパー（5th）
+M4D	ark	ハイパーミッチー（ミツマタギドラ）
+M4E	ark	魔布羅ジバニャン（3rd）
+M4F	ark	
+M4G	ark	
+M4H	ark	
+M4I	ark	ブシニャン（3rd / SP）
 M4O	-	ライちゃん
-M4P	-	コマじろう
-M4S	-	セミコロン
+M4P	ark	コマじろう
+M4Q	ark	イナリ（2nd）
+M4R	ark	シブメン犬（3rd）
+M4S	ark	セミコロン
+M4T	ark	フィルムリン（3rd）
+M4U	ark	オグトグモグ（2nd）
+M4V	ark	
+M4W	ark	
+M4X	ark	窯元熱（4th）
+M4Y	ark	イカリン（3rd）
+M4Z	ark	レオン（3rd）
+M50	ark	花ちゃん（4th）
+M51	ark	コマさん＆コマじろう（3rd）
+M52	ark	土蜘蛛（3rd / SP・レア）
+M53	ark	土蜘蛛（シークレット）
+M54	ark	大ガマ（3rd / SP・レア）
+M55	ark	大ガマ（シークレット）
+M56	ark	百鬼姫（5th / SP）
+M57	ark	犬神（4th / SP）
+M58	ark	影オロチ（4th / SP・レア）
+M59	ark	ツチノコ（3rd / SP）
 M5A	-	クサナギ
-M5B	-	猫又
-M5C	-	河童
-M5D	-	座敷童子
+M5B	ark	猫又
+M5C	ark	河童
+M5D	ark	座敷童子
 M5E	-	猫又
-M5F	-	河童
+M5F	ark	河童（ゴールド・1st・激レア）
 M5G	-	座敷童子
 M5H	-	スーさん
-M5R	-	ヤマンバア
-M5T	-	牛鬼
+M5I	ark	紫炎（零 / SP）
+M5J	ark	夜叉エンマ（SP）
+M5K	ark	ヤマンバア（零）
+M5L	ark	夜叉エンマ羅雪（零）
+M5M	ark	ククリ姫（零 / SP）
+M5N	ark	
+M5O	ark	カラス天狗（零）
+M5R	ark	ヤマンバア
+M5T	ark	牛鬼
 M5U	-	瓜坊
-M68	-	うんがい鏡
-M69	-	鳴釜
-M6O	-	フユニャン
-M6P	-	猫又
+M68	ark	うんがい鏡
+M69	ark	鳴釜
+M6A	ark	うんちく魔（4th）
+M6F	ark	ツチノコ（3rd）
+M6G	ark	
+M6I	ark	轟雷オトン（4th）
+M6J	ark	黒鬼
+M6K	ark	黒鬼（零）
+M6L	ark	
+M6M	ark	
+M6N	ark	
+M6O	ark	フユニャン
+M6P	ark	猫又
+M6Q	ark	
+M6R	ark	
+M6S	ark	
 M6T	ark	ワカメくん
 M6U	ark	コンブさん
+M6V	ark	メカブちゃん
+M6W	ark	
+M6X	ark	
+M6Y	ark	
+M6Z	ark	
 M70	ark	ダイヤニャン
+M71	ark	
 M72	-	聖盾ツクヨミ
 M73	-	賢杖アマテラス
-M79	-	缶太郎
+M74	ark	
+M75	ark	
+M76	ark	
+M77	ark	
+M78	ark	
+M79	ark	缶太郎
 M7A	-	猫又
 M7B	-	河童
 M7C	-	座敷童子
 M7D	-	スーさん
+M7E	ark	
+M7F	ark	
+M7G	ark	
+M7H	ark	
+M7I	ark	
+M7J	ark	
+M7K	ark	
+M7L	ark	
+M7M	ark	
+M7N	ark	
+M7O	ark	
+M7P	ark	
+M7Q	ark	
+M7R	ark	
+M7U	ark	
 M7V	ark	ジバニャン・ジバニャンSS・グスト
-M7Z	-	じんめん犬
-M80	-	ヒキコウモリ
-M88	-	ジバニャン
-M8B	-	オロチ
-M8C	-	キュウビ
-M8M	-	ジバニャン
-M8N	-	コマさん
-M8Q	-	大妖蛇の牙
-M8R	-	ひも爺
-M8S	-	バクロ婆
-M8X	-	コマじろう
-M91	-	ふぶき姫
-M92	-	メラメライオン
-M9H	-	ハリー
-M9I	-	ゴメンダコ
-M9J	-	ジミー
-M9K	-	ゆきおんな
-M9L	-	グレるりん
-M9N	-	なまはげ
+M7W	ark	
+M7X	ark	
+M7Y	ark	日ノ神（シャドウカラー）
+M7Z	ark	じんめん犬
+M80	ark	ヒキコウモリ
+M81	ark	
+M82	ark	
+M83	ark	
+M84	ark	
+M85	ark	
+M86	ark	
+M87	ark	
+M88	ark	ジバニャン
+M89	ark	
+M8A	ark	
+M8B	ark	オロチ
+M8C	ark	キュウビ
+M8D	ark	
+M8E	ark	
+M8F	ark	
+M8G	ark	
+M8H	ark	
+M8I	ark	
+M8J	ark	
+M8K	ark	
+M8L	ark	
+M8M	ark	ジバニャン
+M8N	ark	コマさん
+M8O	ark	小不動明王
+M8P	-	
+M8Q	ark	大妖蛇の牙
+M8R	ark	ひも爺
+M8S	ark	バクロ婆
+M8T	ark	
+M8U	ark	
+M8V	ark	
+M8W	ark	
+M8X	ark	コマじろう
+M8Y	ark	
+M8Z	ark	
+M90	ark	
+M91	ark	ふぶき姫（K2・レア）
+M92	ark	メラメライオン
+M93	ark	
+M94	ark	
+M95	ark	おすべり様（K2・レア）
+M96	-	
+M97	ark	
+M98	-	
+M99	ark	ジバニャン劉備（K2）
+M9A	ark	ふぶき姫（極ふぶき姫）
+M9B	ark	
+M9C	ark	
+M9D	ark	
+M9E	ark	
+M9F	ark	
+M9G	ark	
+M9H	ark	ハリー
+M9I	ark	ゴメンダコ
+M9J	ark	ジミー
+M9K	ark	ゆきおんな
+M9L	ark	グレるりん
+M9M	ark	
+M9N	ark	なまはげ
 M9O	ark	ツチノコ
-M9S	-	ムリカベ
-M9T	-	ロボニャン
-M9U	-	ノガッパ
-M9V	-	赤鬼
-M9Y	-	ブリー隊長
-MA0	-	ヒカリオロチ
-MA1	-	フユニャン
-MA3	-	ヤミキュウビ
-MA4	-	砂夫
-MA9	-	ＵＳＡピョン
-MAA	-	ピントコーン
-MAJ	-	輪廻転生杖
-MB6	-	黒鉄金剛丸
-MB7	-	神槍紅十字
-MBH	-	謎のイヤーチップ
-MBR	-	ぬっぺふほふ
+M9P	ark	
+M9R	ark	
+M9S	ark	ムリカベ
+M9T	ark	ロボニャン
+M9U	ark	ノガッパ
+M9V	ark	赤鬼
+M9W	ark	
+M9X	ark	
+M9Y	ark	ブリー隊長
+M9Z	ark	
+MA0	ark	ヒカリオロチ
+MA1	ark	フユニャン
+MA2	ark	
+MA3	ark	ヤミキュウビ
+MA4	ark	砂夫
+MA6	ark	
+MA7	ark	
+MA8	ark	
+MA9	ark	ＵＳＡピョン
+MAA	ark	ピントコーン
+MAB	ark	
+MAD	ark	
+MAF	ark	
+MAG	ark	
+MAI	-	
+MAJ	ark	輪廻転生杖
+MAK	-	
+MAL	ark	
+MAM	ark	
+MAN	ark	ふぶき姫（ミラクル・K4・激レア）
+MAO	ark	キュウビ（シークレット・1st・激レア）
+MAQ	ark	
+MAR	ark	
+MAS	ark	
+MAX	ark	
+MAZ	ark	
+MB6	ark	黒鉄金剛丸
+MB7	ark	神槍紅十字
+MB8	ark	
+MB9	-	
+MBA	ark	
+MBB	-	
+MBC	-	
+MBD	-	
+MBE	-	
+MBF	-	
+MBG	-	
+MBH	ark	謎のイヤーチップ
+MBL	ark	日ノ神（シャドウカラー・はぐれ）
+MBM	ark	
+MBN	ark	
+MBO	ark	
+MBP	ark	
+MBQ	ark	
+MBR	ark	ぬっぺふほふ
 MBU	sword	不動雷鳴剣（天）
 MBV	sword	朱雀蒼天斬
 MBW	sword	阿修羅豪炎丸
 MBX	sword	玄武法典斧
 MBY	sword	白虎大霊槍
-MBZ	-	エンマ獄炎剣
-MC0	-	カイラ風雷剣
+MBZ	ark	エンマ獄炎剣
+MC0	ark	カイラ風雷剣
 MC1	sword	不動雷鳴剣（界）
-MCI	-	チョッキー
-MCL	-	かわうそ
-MCN	-	はむはむ
-MCY	-	ドンヨリーヌ
-MCZ	-	フゥミン
-MD2	-	ホノボーノ
-MD4	-	バク
-MDC	-	どんどろ
-MDD	-	青鬼
-MDG	-	モノマネキン
-MDM	-	認ＭＥＮ
-MDO	-	コンたん
-MH9	-	超硬カチカチメイル
-MHB	-	炎獄覇王の衣
-MIX	-	炎獄覇王の霊衣
-MJG	-	幻獣聖槍・翠玉
-MJJ	-	幻龍具足・青藍
-MKX	-	霊剣　断絶丸
-MLI	-	九尾のレイピア
-MM2	-	ワイルドシューター
-MMN	-	シャドウヘッド
-MMP	-	双魔刀・神刃獄帝丸
-MMR	-	双霊剣・紅蓮煌炎舞
-MMS	-	霊剣　断絶丸
-MN5	-	猫拳ジバジバニャックル
-MOT	-	セントブルーロッド
-MOU	-	オロチ８ヘッド
-MOV	-	ギャラクシーヘッドギア
-MOX	-	悠久のペンダント
+MCA	ark	
+MCB	ark	
+MCF	ark	
+MCG	ark	
+MCH	ark	
+MCI	ark	チョッキー
+MCK	ark	
+MCL	ark	かわうそ
+MCM	ark	
+MCN	ark	はむはむ
+MCO	ark	
+MCQ	ark	
+MCT	ark	
+MCU	ark	
+MCX	ark	
+MCY	ark	ドンヨリーヌ
+MCZ	ark	フゥミン
+MD0	ark	
+MD2	ark	ホノボーノ
+MD4	ark	バク
+MD5	ark	
+MD8	ark	
+MDC	ark	どんどろ
+MDD	ark	青鬼
+MDE	ark	
+MDF	ark	
+MDG	ark	モノマネキン
+MDH	ark	
+MDJ	ark	
+MDK	ark	
+MDM	ark	認ＭＥＮ
+MDN	ark	
+MDO	ark	コンたん
+MDW	ark	
+MDZ	ark	
+ME1	ark	
+ME4	ark	
+ME8	ark	
+ME9	ark	
+MEF	ark	
+MEJ	ark	
+MEK	ark	
+MEL	ark	
+MEO	ark	
+MFN	ark	
+MFO	ark	
+MFU	ark	
+MFZ	ark	
+MGE	ark	
+MH9	ark	邪神カチカチ
+MHA	ark	
+MHB	ark	炎獄覇王の衣
+MHC	ark	
+MHD	ark	
+MHE	-	
+MHI	ark	
+MHJ	ark	
+MHK	ark	
+MHL	ark	
+MHQ	ark	
+MHR	ark	
+MHW	ark	
+MHX	ark	
+MHY	ark	
+MHZ	ark	
+MI0	ark	
+MI1	ark	
+MI2	ark	
+MI3	ark	
+MI4	ark	
+MI5	ark	
+MI6	ark	
+MI7	ark	
+MI8	ark	
+MI9	ark	
+MIA	ark	
+MIB	ark	
+MIC	ark	
+MID	ark	
+MIE	-	
+MIF	-	
+MIG	-	
+MIH	-	
+MII	-	
+MIJ	ark	
+MIK	ark	
+MIL	ark	
+MIM	-	
+MIN	-	
+MIO	-	
+MIP	-	
+MIQ	-	
+MIR	ark	
+MIS	ark	
+MIT	ark	
+MIU	ark	
+MIV	ark	
+MIW	-	
+MIX	ark	炎獄覇王の霊衣
+MIY	ark	
+MIZ	ark	
+MJ0	ark	
+MJ1	ark	
+MJ2	ark	
+MJ3	ark	
+MJ4	ark	
+MJ5	ark	
+MJ6	ark	
+MJ7	ark	
+MJ8	ark	
+MJ9	ark	
+MJA	ark	
+MJB	ark	
+MJC	ark	
+MJD	ark	
+MJF	y	
+MJG	y	幻獣聖槍・翠玉
+MJH	y	
+MJI	y	
+MJJ	y	幻龍具足・青藍
+MKK	y	
+MKL	y	
+MKM	y	
+MKN	y	
+MKO	y	
+MKP	y	
+MKQ	y	
+MKR	y	
+MKS	y	
+MKT	y	
+MKU	y	
+MKV	y	
+MKW	y	
+MKX	y	霊剣　断絶丸
+MKY	y	
+ML0	y	
+ML1	y	
+ML2	y	
+ML3	y	
+ML4	y	
+ML5	y	
+ML6	y	
+ML7	y	
+ML8	y	
+ML9	y	
+MLA	y	
+MLB	y	
+MLC	y	
+MLD	y	
+MLE	y	
+MLF	y	
+MLG	y	
+MLH	y	
+MLI	y	九尾のレイピア
+MLJ	y	
+MLK	y	
+MLL	y	
+MLM	y	
+MLN	y	
+MLO	y	
+MLP	y	
+MLQ	y	
+MLR	y	
+MLS	y	
+MLT	y	
+MLU	y	
+MLV	y	
+MLW	y	
+MLX	y	
+MLY	y	
+MLZ	y	
+MM0	y	
+MM1	y	
+MM2	y	ワイルドシューター
+MM3	y	
+MM4	y	
+MM5	y	
+MM6	y	
+MM7	y	
+MM8	y	
+MM9	y	
+MMA	y	
+MMB	y	
+MMC	y	
+MMD	y	
+MME	y	
+MMF	y	
+MMG	y	
+MMH	y	
+MMI	y	
+MMJ	y	
+MMK	y	
+MML	y	
+MMM	y	
+MMN	y	シャドウヘッド
+MMO	y	
+MMP	y	双魔刀・神刃獄帝丸
+MMR	y	双霊剣・紅蓮煌炎舞
+MMS	y	霊剣　断絶丸
+MMV	y	
+MMW	y	
+MMZ	y	
+MN5	y	ジバニャン＆ジンペイ
+MND	y	
+MNG	y	
+MNH	y	
+MNJ	y	
+MNK	y	
+MNL	y	
+MNM	y	
+MNN	y	
+MNP	y	
+MNT	y	
+MNU	y	
+MNY	y	
+MOC	y	
+MOD	y	
+MOG	y	
+MOH	y	
+MOI	y	
+MOJ	y	
+MOK	y	
+MOL	y	
+MOM	y	
+MON	y	
+MOO	y	
+MOP	y	
+MOQ	y	
+MOR	y	
+MOT	y	セントブルーロッド
+MOU	y	オロチ８ヘッド
+MOV	y	ギャラクシーヘッドギア
+MOX	y	悠久のペンダント
+MOZ	y	
+MPB	y	
+MPC	y	
+MPE	y	
+MPM	y	
+MPO	y	
+MPP	y	
+MPQ	y	
+MPR	y	
+MPS	y	
+MPT	y	
+MPX	y	
+MPY	y	
+MPZ	y	
+MQ0	y	
+MQF	y	
