@@ -226,7 +226,7 @@ M99	ark	ジバニャン劉備（K2）
 M9A	ark	ふぶき姫（極ふぶき姫）
 M9B	ark	
 M9C	ark	
-M9D	ark	
+M9D	ark	メデタイエンマ
 M9E	ark	
 M9F	ark	
 M9G	ark	

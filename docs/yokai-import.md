@@ -86,3 +86,7 @@ Yo-kai favorites are code-keyed marker files. Auto UID generation is opt-in and 
 ## Database-first root and automatic field-loss regeneration
 
 The visible launcher now opens stock app_amiidb with an appended unified root scene. The prior hub is hidden and existing app/scene IDs are preserved. Stock Amiibo detail, favorites, search and saved-slot views remain in that application. Yo-kai and legacy file handlers are separate protocol adapters, using common VFS helpers. The Yo-kai auto option also observes the stock Chameleon RF field state from the main loop; after an observed active field disappears it regenerates the active built-in tag and updates the UID display. This is a field-loss heuristic, not a confirmed game-read callback. Saved entries retain their UID unless explicitly reset. NFC and filesystem hardware behavior have not yet been verified.
+
+## Medetai Enma
+
+M9D is Medetai Enma (Fanbook 10, A212N/A212), identified by matching the product's printed number at https://www.suruga-ya.jp/product/detail/607144730 to the explicit NFC code at https://www.mtwildwood.net/ja/medals/medal/arc-k-others-enma-jibanyan-komasan-whisper. The publisher describes Karma as a separate bonus download code; the extracted NFC reward tables contain no Karma entry. No claim that the synthetic tag unlocks that weapon is made.
