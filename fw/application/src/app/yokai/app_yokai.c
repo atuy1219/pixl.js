@@ -8,6 +8,7 @@
 #include "mui_include.h"
 #include "mui_list_view.h"
 #include "mui_text_input.h"
+#include "amiidb_storage.h"
 #include "mui_icons.h"
 #include "vfs.h"
 #include "nfc_mf0_ntag.h"
@@ -31,7 +32,13 @@ static const char *const dirs[]={"/yokai/ark","/yokai/sword","/yokai/y","/yokai/
 #define CATEGORY_COUNT (sizeof(names)/sizeof(names[0]))
 #define CATEGORY_DAILY ((int)CATEGORY_COUNT)
 #define CATEGORY_SEARCH (CATEGORY_DAILY+1)
-static bool built_in_category(int category) {return category==0 || category==1 || category==2 || category==4 || category==5 || category==CATEGORY_DAILY || category==CATEGORY_SEARCH;}
+#define CATEGORY_FAVORITES (CATEGORY_DAILY+2)
+#define CATEGORY_SAVED (CATEGORY_DAILY+3)
+#define FAVORITE_BYTES 64
+#define YOKAI_DATA_DIR "/yokai/data"
+#define YOKAI_FAV_DIR "/yokai/fav"
+#define YOKAI_AUTO_PATH "/yokai/auto_uid"
+static bool built_in_category(int category) {return category==0 || category==1 || category==2 || category==4 || category==5 || category==CATEGORY_DAILY || category==CATEGORY_SEARCH || category==CATEGORY_FAVORITES;}
 static bool catalog_matches(const yw4_catalog_entry_t *entry, int category) {
     return category==CATEGORY_DAILY ? entry->daily != 0 : entry->category==category;
 }
@@ -53,7 +60,10 @@ typedef struct {
     int8_t category;
     uint16_t page;
     bool nfc_active, qr_active, external_only;
-    bool catalog_active;
+    bool catalog_active, auto_uid, saved_active, list_dirty;
+    uint16_t active_index;
+    uint8_t favorites[FAVORITE_BYTES];
+    char saved_path[VFS_MAX_PATH_LEN];
     uint8_t active_image[YW4_TAG_SIZE];
     char query[32];
     char title[64];
@@ -65,6 +75,77 @@ typedef struct {
 } yokai_app_t;
 
 static void show_list(yokai_app_t *a);
+static int find_code(const char *code) {
+    for(size_t i=0;i<yw4_catalog_count;i++)if(!memcmp(yw4_catalog[i].code,code,3))return (int)i;
+    return -1;
+}
+static bool is_favorite(yokai_app_t *a,size_t index) {
+    return index<yw4_catalog_count && index<FAVORITE_BYTES*8 && (a->favorites[index/8] & (1u<<(index%8)));
+}
+static void load_preferences(yokai_app_t *a) {
+    vfs_driver_t *d=amiidb_storage_driver();
+    if(!d)return;
+    vfs_dir_t dir;vfs_obj_t obj;
+    if(d->open_dir(YOKAI_FAV_DIR,&dir)==VFS_OK) {
+        while(d->read_dir(&dir,&obj)==VFS_OK) {
+            if(obj.type!=VFS_TYPE_REG || strlen(obj.name)!=7 || strcmp(obj.name+3,".fav"))continue;
+            int i=find_code(obj.name);
+            if(i>=0 && i<FAVORITE_BYTES*8)a->favorites[i/8]|=1u<<(i%8);
+        }
+        d->close_dir(&dir);
+    }
+    uint8_t flag=0;
+    a->auto_uid=amiidb_storage_read(d,YOKAI_AUTO_PATH,&flag,1)&&flag==1;
+}
+static vfs_driver_t *prepare_storage(void) {
+    vfs_driver_t *d=amiidb_storage_driver();
+    if(!d)return NULL;
+    d->create_dir("/yokai");
+    d->create_dir(YOKAI_FAV_DIR);
+    d->create_dir(YOKAI_DATA_DIR);
+    return d;
+}
+static bool toggle_favorite(yokai_app_t *a) {
+    if(a->active_index>=yw4_catalog_count || a->active_index>=FAVORITE_BYTES*8)return false;
+    vfs_driver_t *d=prepare_storage();
+    char path[VFS_MAX_PATH_LEN];
+    snprintf(path,sizeof(path),YOKAI_FAV_DIR "/%s.fav",yw4_catalog[a->active_index].code);
+    uint8_t marker=1;
+    bool ok=is_favorite(a,a->active_index) ? amiidb_storage_remove(d,path) : amiidb_storage_write(d,path,&marker,1);
+    if(ok) {
+        a->favorites[a->active_index/8]^=1u<<(a->active_index%8);
+        a->list_dirty=a->category==CATEGORY_FAVORITES;
+    }
+    return ok;
+}
+static bool toggle_auto(yokai_app_t *a) {
+    uint8_t flag=!a->auto_uid;
+    if(!amiidb_storage_write(prepare_storage(),YOKAI_AUTO_PATH,&flag,1))return false;
+    a->auto_uid=flag;
+    return true;
+}
+static bool save_active(yokai_app_t *a) {
+    if(!a->catalog_active || a->active_index>=yw4_catalog_count)return false;
+    vfs_driver_t *d=prepare_storage();
+    if(!d)return false;
+    const uint8_t *b=a->active_image;
+    char path[VFS_MAX_PATH_LEN];vfs_obj_t obj;
+    int n=snprintf(path,sizeof(path),YOKAI_DATA_DIR "/%s-%02X%02X%02X%02X%02X%02X.bin",
+        yw4_catalog[a->active_index].code,b[1],b[2],b[4],b[5],b[6],b[7]);
+    if(n<0 || n>=sizeof(path))return false;
+    int32_t res=d->stat_file(path,&obj);
+    uint8_t check[YW4_TAG_SIZE];
+    if(res==VFS_OK)
+        return amiidb_storage_read(d,path,check,sizeof(check))&&!memcmp(check,b,sizeof(check));
+    if(res!=VFS_ERR_NOOBJ)return false;
+    if(!amiidb_storage_write(d,path,a->active_image,sizeof(a->active_image)) ||
+       !amiidb_storage_read(d,path,check,sizeof(check)) || memcmp(check,b,sizeof(check))) {
+        d->remove_file(path);
+        return false;
+    }
+    if(a->category==CATEGORY_SAVED)a->list_dirty=true;
+    return true;
+}
 static bool suffix(const char *s, const char *end) {
     size_t n=strlen(s), m=strlen(end);
     return n>=m && !strcmp(s+n-m,end);
@@ -140,20 +221,42 @@ static void detail_input(mui_view_t *v,mui_input_event_t *e) {
         else mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_LIST);
     }
 }
-enum { MENU_RESET=1, MENU_RESUME, MENU_BACK };
+enum { MENU_RESET=1, MENU_AUTO, MENU_FAV, MENU_SAVE, MENU_DELETE, MENU_RESUME, MENU_BACK };
 static void detail_menu_selected(mui_list_view_event_t event,mui_list_view_t *list,mui_list_item_t *item) {
     if(event!=MUI_LIST_VIEW_EVENT_SELECTED)return;
     yokai_app_t *a=mui_list_view_get_user_data(list);
     uintptr_t action=(uintptr_t)item->user_data;
-    if(action==MENU_BACK){a->catalog_active=false;mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_LIST);return;}
-    a->error[0]=0;
-    if(action==MENU_RESET && !yw4_catalog_reset_uid(a->active_image)) strcpy(a->error,"IDリセット失敗");
+    if(action==MENU_BACK){
+        a->catalog_active=false;
+        if(a->list_dirty){a->list_dirty=false;a->page=0;show_list(a);}
+        else mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_LIST);
+        return;
+    }
+    if(action==MENU_DELETE){
+        if(a->saved_active && amiidb_storage_remove(amiidb_storage_driver(),a->saved_path)){
+            a->catalog_active=false;a->saved_active=false;a->page=0;show_list(a);return;
+        }
+        strcpy(a->error,"削除失敗");
+    } else {
+        a->error[0]=0;
+        if(action==MENU_RESET && !yw4_catalog_reset_uid(a->active_image))strcpy(a->error,"IDリセット失敗");
+        if(action==MENU_AUTO && !toggle_auto(a))strcpy(a->error,"設定保存失敗");
+        if(action==MENU_FAV && !toggle_favorite(a))strcpy(a->error,"お気に入り保存失敗");
+        if(action==MENU_SAVE) {
+            if(!save_active(a))strcpy(a->error,"保存失敗");
+            else strcpy(a->error,"保存しました");
+        }
+    }
     if(!start_nfc(a,a->active_image))strcpy(a->error,"NFC起動失敗");
     mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_DETAIL);
 }
 static void show_detail_menu(yokai_app_t *a) {
     mui_list_view_clear_items(a->menu);
     mui_list_view_add_item(a->menu,0xe1c5,"IDリセット",(void*)MENU_RESET);
+    mui_list_view_add_item_ext(a->menu,0xe1c6,"自動IDリセット",a->auto_uid?_T(ON_F):_T(OFF_F),(void*)MENU_AUTO);
+    mui_list_view_add_item_ext(a->menu,ICON_FAVORITE,"お気に入り",is_favorite(a,a->active_index)?_T(ON_F):_T(OFF_F),(void*)MENU_FAV);
+    mui_list_view_add_item(a->menu,ICON_DATA,"個体データ保存",(void*)MENU_SAVE);
+    if(a->saved_active)mui_list_view_add_item(a->menu,ICON_DELETE,"保存データ削除",(void*)MENU_DELETE);
     mui_list_view_add_item(a->menu,ICON_FILE,"詳細に戻る",(void*)MENU_RESUME);
     mui_list_view_add_item(a->menu,ICON_BACK,"一覧に戻る",(void*)MENU_BACK);
     mui_list_view_set_focus(a->menu,0);
@@ -240,15 +343,20 @@ static bool search_match(const yw4_catalog_entry_t *entry,const char *query) {
     return !query[0] || strstr(entry->code,query)!=NULL || strstr(entry->name,query)!=NULL;
 }
 static bool entry_matches(yokai_app_t *a,const yw4_catalog_entry_t *entry) {
+    if(a->category==CATEGORY_FAVORITES)return is_favorite(a,(size_t)(entry-yw4_catalog));
     return a->category==CATEGORY_SEARCH ? search_match(entry,a->query) : catalog_matches(entry,a->category);
 }
 static void open_catalog(yokai_app_t *a,unsigned index) {
     if(index>=yw4_catalog_count || !entry_matches(a,&yw4_catalog[index]))return;
     a->error[0]=0;a->qr_active=false;stop_nfc(a);
     catalog_label(a->title,sizeof(a->title),&yw4_catalog[index]);
+    a->active_index=index;a->saved_active=false;a->list_dirty=false;
     a->catalog_active=yw4_catalog_image(index,a->active_image);
     if(!a->catalog_active)strcpy(a->error,"BIN未収録");
-    else if(!start_nfc(a,a->active_image))strcpy(a->error,"NFC起動失敗");
+    else {
+        if(a->auto_uid && !yw4_catalog_reset_uid(a->active_image))strcpy(a->error,"IDリセット失敗");
+        if(!start_nfc(a,a->active_image))strcpy(a->error,"NFC起動失敗");
+    }
     mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_DETAIL);
 }
 
@@ -268,7 +376,7 @@ static void catalog_page(yokai_app_t *a) {
     if(!added)mui_list_view_add_item(a->list,ICON_ERROR,"データなし",(void*)0);
     if(a->page)mui_list_view_add_item(a->list,ICON_FOLDER,"前のページ",(void*)PREV);
     if(more)mui_list_view_add_item(a->list,ICON_FOLDER,"次のページ",(void*)NEXT);
-    if(a->category!=CATEGORY_DAILY && a->category!=CATEGORY_SEARCH) mui_list_view_add_item(a->list,ICON_FOLDER,"外部データ",(void*)CATALOG_IMPORT);
+    if(a->category!=CATEGORY_DAILY && a->category!=CATEGORY_SEARCH && a->category!=CATEGORY_FAVORITES) mui_list_view_add_item(a->list,ICON_FOLDER,"外部データ",(void*)CATALOG_IMPORT);
 }
 
 static void search_done(mui_text_input_event_t event,mui_text_input_t *input) {
@@ -297,11 +405,29 @@ static void on_select(mui_list_view_event_t e,mui_list_view_t *list,mui_list_ite
     else if(action==PREV && a->page) --a->page;
     else if(action>=QDB_BASE && a->category==3 && a->db_name[0]){qdb_record(a,action-QDB_BASE);return;}
     else if(action==DB_ITEM && a->category==3){snprintf(a->db_name,sizeof(a->db_name),"%s",string_get_cstr(item->text));a->root_page=a->page;a->page=0;}
-    else if(action==CATALOG_IMPORT && built_in_category(a->category) && a->category!=CATEGORY_DAILY && a->category!=CATEGORY_SEARCH){a->root_page=a->page;a->external_only=true;a->page=0;}
+    else if(action==CATALOG_IMPORT && built_in_category(a->category) && a->category!=CATEGORY_DAILY && a->category!=CATEGORY_SEARCH && a->category!=CATEGORY_FAVORITES){a->root_page=a->page;a->external_only=true;a->page=0;}
     else if(action>=CATALOG_BASE && action-CATALOG_BASE<yw4_catalog_count && built_in_category(a->category) && !a->external_only){open_catalog(a,action-CATALOG_BASE);return;}
-    else if(action==FILE_ITEM && a->category>=0) {
+    else if(action==FILE_ITEM && a->category==CATEGORY_SAVED) {
+        const char *name=string_get_cstr(item->text);
+        int i=strlen(name)==20 && name[3]=='-' && suffix(name,".bin") ? find_code(name) : -1;
+        a->catalog_active=false;a->saved_active=false;a->list_dirty=false;a->qr_active=false;a->error[0]=0;
+        snprintf(a->title,sizeof(a->title),"%s",name);
+        if(i<0)strcpy(a->error,"無効な保存データ");
+        else {
+            snprintf(a->saved_path,sizeof(a->saved_path),YOKAI_DATA_DIR "/%s",name);
+            if(!amiidb_storage_read(amiidb_storage_driver(),a->saved_path,a->active_image,sizeof(a->active_image)) ||
+               !valid_dump(a->active_image)||memcmp(a->active_image+34,yw4_catalog[i].code,3))
+                strcpy(a->error,"無効な保存データ");
+            else {
+                a->active_index=i;a->catalog_active=true;a->saved_active=true;
+                catalog_label(a->title,sizeof(a->title),&yw4_catalog[i]);
+                if(!start_nfc(a,a->active_image))strcpy(a->error,"NFC起動失敗");
+            }
+        }
+        mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_DETAIL);return;
+    } else if(action==FILE_ITEM && a->category>=0 && a->category<(int)CATEGORY_COUNT) {
         open_payload(a,string_get_cstr(item->text)); return;
-    } else if(action>=CATEGORY_BASE && action<=CATEGORY_BASE+CATEGORY_COUNT) {
+    } else if(action>=CATEGORY_BASE && action<=CATEGORY_BASE+CATEGORY_SAVED) {
         a->category=action-CATEGORY_BASE;a->page=0;a->external_only=false;
     }
     show_list(a);
@@ -311,6 +437,8 @@ static void show_list(yokai_app_t *a) {
     if(a->category<0) {
         mui_list_view_add_item(a->list,ICON_FOLDER,"毎日連動 (40)",(void*)(uintptr_t)(CATEGORY_BASE+CATEGORY_DAILY));
         mui_list_view_add_item(a->list,ICON_SEARCH,"種別ID検索",(void*)SEARCH);
+        mui_list_view_add_item(a->list,ICON_FAVORITE,"お気に入り",(void*)(uintptr_t)(CATEGORY_BASE+CATEGORY_FAVORITES));
+        mui_list_view_add_item(a->list,ICON_DATA,"マイ妖怪",(void*)(uintptr_t)(CATEGORY_BASE+CATEGORY_SAVED));
         for(unsigned i=0;i<CATEGORY_COUNT;i++) mui_list_view_add_item(a->list,ICON_FOLDER,names[i],(void*)(uintptr_t)(CATEGORY_BASE+i));
     } else if(built_in_category(a->category)&&!a->external_only){
         catalog_page(a);
@@ -318,7 +446,8 @@ static void show_list(yokai_app_t *a) {
     } else {
         vfs_driver_t *d=vfs_get_default_driver();
         vfs_dir_t dir;vfs_obj_t obj;unsigned seen=0,added=0;bool more=false;
-        if(d && d->open_dir(dirs[a->category],&dir)==VFS_OK) {
+        const char *folder=a->category==CATEGORY_SAVED?YOKAI_DATA_DIR:((a->category>=0 && a->category<(int)CATEGORY_COUNT)?dirs[a->category]:NULL);
+        if(d && folder && d->open_dir(folder,&dir)==VFS_OK) {
             while(d->read_dir(&dir,&obj)==VFS_OK) {
                 if(obj.type!=VFS_TYPE_REG) continue;
                 bool qr=a->category==3 && suffix(obj.name,".qr") && obj.size<=QR_MAX_PAYLOAD && obj.size>0;
@@ -343,6 +472,7 @@ static void show_list(yokai_app_t *a) {
 static void run(mini_app_inst_t *inst) {
     yokai_app_t *a=mui_mem_malloc(sizeof(*a));
     memset(a,0,sizeof(*a));a->category=-1;inst->p_handle=a;
+    load_preferences(a);
     a->dispatcher=mui_view_dispatcher_create();a->list=mui_list_view_create();a->detail=mui_view_create();
     a->menu=mui_list_view_create();a->search=mui_text_input_create();
     mui_list_view_set_user_data(a->menu,a);

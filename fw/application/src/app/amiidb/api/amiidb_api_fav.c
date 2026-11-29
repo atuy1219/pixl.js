@@ -2,6 +2,7 @@
 // Created by solos on 8/19/2023.
 //
 #include "amiidb_api_fav.h"
+#include "amiidb_storage.h"
 #include "amiibo_helper.h"
 #include "vfs.h"
 #include "vfs_meta.h"
@@ -104,7 +105,7 @@ int32_t amiidb_api_fav_add(const char *folder, const amiidb_fav_t *p_fav) {
     char path[VFS_MAX_PATH_LEN];
     vfs_driver_t *p_driver = vfs_get_driver(VFS_DRIVE_EXT);
     amiidb_api_fav_format_filename(path, folder, p_fav);
-    if (p_driver->write_file_data(path, NULL, 0) < 0) {
+    if (!amiidb_storage_write(p_driver, path, NULL, 0)) {
         return -1;
     }
 

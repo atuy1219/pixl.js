@@ -2,6 +2,7 @@
 // Created by solos on 8/19/2023.
 //
 #include "amiidb_api_slot.h"
+#include "amiidb_storage.h"
 #include "amiibo_helper.h"
 #include "settings.h"
 #include "vfs.h"
@@ -46,8 +47,8 @@ int32_t amiidb_api_slot_write(uint8_t slot, ntag_t *p_ntag) {
 
     sprintf(path, "/amiibo/data/%02d.bin", slot);
     vfs_driver_t *p_vfs_driver = vfs_get_driver(VFS_DRIVE_EXT);
-    int32_t res = p_vfs_driver->write_file_data(path, p_ntag->data, sizeof(p_ntag->data));
-    if (res < 0) {
+    int32_t res;
+    if (!amiidb_storage_write(p_vfs_driver, path, p_ntag->data, sizeof(p_ntag->data))) {
         // TODO msg box
         return -1;
     }

@@ -78,3 +78,7 @@ A lightweight hub (new app ID 11) replaces the visible legacy emulator and datab
 ## Database-style operations
 
 The unified hub keeps the original Amiibo Database backend. Yo-kai Watch now uses the same stock text input widget for case-insensitive NFC code search across all 506 entries and a separate detail action list. The center button opens the detail menu for built-in NFC entries; its manual ID reset validates the old payload, regenerates only UID-dependent fields using existing SDK crypto and random functions, and keeps changes in RAM until leaving the detail. All original archive data and external files remain untouched. A game may still enforce separate reward limits. QR and imported tags use the original direct-back interaction; no reset is offered for them. Favorites, saved custom IDs and full backend refactor are not included yet. Hardware verification remains required.
+
+## Persistent catalog operations
+
+Yo-kai favorites are code-keyed marker files. Auto UID generation is opt-in and persisted separately; it applies on opening a built-in entry (not during a radio transaction). Saved virtual tags are distinct code-and-UID BINs under /yokai/data, never overwriting existing files. Saved entries keep their UID when opened, even if auto generation is enabled. The selected saved file can be explicitly removed. Both databases use shared exact-length VFS write primitives. Existing physical imports, QR entries and original catalog images are unchanged. Hardware and filesystem testing remains required.
