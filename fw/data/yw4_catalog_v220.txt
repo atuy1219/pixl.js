@@ -413,11 +413,11 @@ MJA	ark
 MJB	ark	
 MJC	ark	
 MJD	ark	
-MJF	disc	幻獣ディスク（未特定）
-MJG	disc	麒麟（候補）
-MJH	disc	幻獣ディスク（未特定）
-MJI	disc	幻獣ディスク（未特定）
-MJJ	disc	蒼龍（候補）
+MJF	disc	朱雀
+MJG	disc	麒麟
+MJH	disc	玄武
+MJI	disc	白虎
+MJJ	disc	蒼龍
 MKK	y	
 MKL	y	
 MKM	y	
@@ -431,7 +431,7 @@ MKT	y
 MKU	y	
 MKV	y	
 MKW	y	
-MKX	y	紅丸系DX（候補）
+MKX	y	紅丸系DX
 MKY	y	
 ML0	y	
 ML1	y	
@@ -451,7 +451,7 @@ MLE	y
 MLF	y	
 MLG	y	
 MLH	y	
-MLI	y	九尾＆ナインテイル（候補）
+MLI	y	九尾＆ナインテイル
 MLJ	y	
 MLK	y	
 MLL	y	
@@ -471,7 +471,7 @@ MLY	y
 MLZ	y	
 MM0	y	
 MM1	y	
-MM2	y	ワイルドボーイ系（候補）
+MM2	y	ワイルドボーイ系
 MM3	y	
 MM4	y	
 MM5	y	
@@ -492,11 +492,11 @@ MMJ	y
 MMK	y	
 MML	y	
 MMM	y	
-MMN	y	ラント＆ミストシャドウ（候補）
+MMN	y	ラント＆ミストシャドウ
 MMO	y	
 MMP	y	ジンペイ＆エンマ大王
 MMR	y	紅丸＆覚醒エンマ
-MMS	y	紅丸系DX（候補）
+MMS	y	紅丸系DX
 MMV	y	紅丸・ナインテイル報酬
 MMW	y	
 MMZ	y	
@@ -527,10 +527,10 @@ MOO	y
 MOP	y	
 MOQ	y	
 MOR	y	
-MOT	y	ジンペイ＆ブルームーン（候補）
-MOU	y	チアキ＆スカイスネーカー（候補）
-MOV	y	ラント＆DSギャラクシー（候補）
-MOX	y	フブキ＆クロックレディ（候補）
+MOT	y	ジンペイ＆ブルームーン
+MOU	y	チアキ＆スカイスネーカー
+MOV	y	ラント＆DSギャラクシー
+MOX	y	フブキ＆クロックレディ
 MOZ	y	紅丸・スカイスネーカー報酬
 MPB	y	
 MPC	y	
