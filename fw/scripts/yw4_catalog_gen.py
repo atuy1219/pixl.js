@@ -17,7 +17,7 @@ EXPECTED = "559269829b677197c20970d9e03c9600a4226574034f7287e579ea3fe79c1544"
 UID_HASH = "4ac7c4a4e851cb3793ba21c88636a452b79da262d173e38e0573380e936b96a3"
 NIBBLE = (4,9,15,0,5,10,14,1,6,11,13,2,7,12,3,8)
 ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-CATEGORIES = {"ark": 0, "sword": 1, "y": 2, "-": 4}
+CATEGORIES = {"ark": 0, "sword": 1, "y": 2, "-": 4, "disc": 5}
 
 
 def read_manifest(path):
@@ -50,7 +50,7 @@ def read_manifest(path):
     if len(labels) != 506 or set(labels) != {code36(n) for n in numbers}:
         raise ValueError("catalog classification mismatch")
     counts = {cat: sum(c == cat for c, _ in labels.values()) for cat in CATEGORIES.values()}
-    if counts != {0: 330, 1: 8, 2: 134, 4: 34}:
+    if counts != {0: 330, 1: 8, 2: 129, 4: 34, 5: 5}:
         raise ValueError("unexpected category counts")
     daily_codes = " ".join(sections["daily"]).split()
     daily = set(daily_codes)
@@ -58,7 +58,7 @@ def read_manifest(path):
         raise ValueError("unexpected daily catalog")
     if any(int(code, 36) < 28652 for code in daily):
         raise ValueError("daily entry has no archived image")
-    if {cat: sum(labels[c][0] == cat for c in daily) for cat in CATEGORIES.values()} != {0: 13, 1: 8, 2: 19, 4: 0}:
+    if {cat: sum(labels[c][0] == cat for c in daily) for cat in CATEGORIES.values()} != {0: 13, 1: 8, 2: 14, 4: 0, 5: 5}:
         raise ValueError("unexpected daily category counts")
     return numbers, uids, labels, daily
 

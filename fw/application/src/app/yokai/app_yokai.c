@@ -25,11 +25,11 @@
 enum { VIEW_LIST, VIEW_DETAIL };
 enum { BACK=1, NEXT, PREV, FILE_ITEM, DB_ITEM, CATALOG_IMPORT, CATEGORY_BASE=16, CATALOG_BASE=0x20000 };
 
-static const char *const names[]={"妖怪アーク","妖聖剣","妖怪Yメダル","妖怪メダル","分類未確認"};
-static const char *const dirs[]={"/yokai/ark","/yokai/sword","/yokai/y","/yokai/medal","/yokai/unclassified"};
+static const char *const names[]={"妖怪アーク","妖聖剣","妖怪Yメダル","妖怪メダル","分類未確認","幻獣ディスク"};
+static const char *const dirs[]={"/yokai/ark","/yokai/sword","/yokai/y","/yokai/medal","/yokai/unclassified","/yokai/disc"};
 #define CATEGORY_COUNT (sizeof(names)/sizeof(names[0]))
 #define CATEGORY_DAILY ((int)CATEGORY_COUNT)
-static bool built_in_category(int category) {return category==0 || category==1 || category==2 || category==4 || category==CATEGORY_DAILY;}
+static bool built_in_category(int category) {return category==0 || category==1 || category==2 || category==4 || category==5 || category==CATEGORY_DAILY;}
 static bool catalog_matches(const yw4_catalog_entry_t *entry, int category) {
     return category==CATEGORY_DAILY ? entry->daily != 0 : entry->category==category;
 }
