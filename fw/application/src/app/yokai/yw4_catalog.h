@@ -17,4 +17,6 @@ extern const yw4_catalog_entry_t yw4_catalog[];
 extern const size_t yw4_catalog_count;
 /* Restore an original archived image into caller-owned RAM. */
 bool yw4_catalog_image(size_t index, uint8_t out[YW4_TAG_SIZE]);
+/* Regenerate the UID of a verified built-in virtual tag in RAM only. */
+bool yw4_catalog_reset_uid(uint8_t image[YW4_TAG_SIZE]);
 #endif
