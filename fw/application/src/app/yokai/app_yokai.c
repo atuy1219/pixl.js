@@ -63,7 +63,7 @@ static bool suffix(const char *s, const char *end) {
     return n>=m && !strcmp(s+n-m,end);
 }
 static bool valid_dump(const uint8_t *d) {
-    return d[0]==0x04 && d[3]==(uint8_t)(0x88^d[0]^d[1]^d[2]) &&
+    return d[0]==0x04 && d[4]!=0x88 && d[3]==(uint8_t)(0x88^d[0]^d[1]^d[2]) &&
            d[8]==(uint8_t)(d[4]^d[5]^d[6]^d[7]);
 }
 static void stop_nfc(yokai_app_t *a) {

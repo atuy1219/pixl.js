@@ -66,3 +66,7 @@ User-requested display order for the five beast discs: MJF 朱雀, MJG 麒麟, M
 ## Early arc images
 
 The previous generator excluded IDs below 28652 because its printed-number formula returned a negative value. The upstream game analysis and `work/make_nfc.py` use `0000` for this unused field: https://github.com/mar1mo-41414/switch-youkaiwatch4-medal/blob/main/work/make_nfc.py. The 13 ROM-defined early IDs now have fixed, distinct synthetic UID images; the first 13 are not physical-tag dumps and have not been tested in the actual game. All 493 previous images and UIDs are unchanged, with separate aggregate SHA-256 validation for the archived and complete sets. No runtime randomization or bootloader change. MBY remains unchanged; offline validation of its archived image and ROM reward succeeded, but the physical read failure has not been reproduced.
+
+## NFC anticollision repair
+
+NXP AN10927 section 2.2 forbids UID3 = 0x88 for a seven-byte UID. Exactly two of the 506 source UIDs violate this: MBY (white tiger sword) and MCL (otter). The source manifests and aggregate image checks remain unchanged. The generator corrects the reserved byte to 0x89 only for these two entries, reconstructs their associated data, rejects duplicate active UIDs, and asserts the exact repair set. The other 504 images are unchanged. Imported invalid UIDs are rejected by the existing dump validation. Physical NFC retest is required.
