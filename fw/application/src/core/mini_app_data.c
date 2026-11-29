@@ -10,12 +10,14 @@
 #include "app_chameleon.h"
 #include "app_game.h"
 #include "app_yokai.h"
+#include "app_nfc_hub.h"
 #include <stddef.h>
 
 const mini_app_t* mini_app_registry[] = {
     &app_status_bar_info,
     &app_desktop_info,
-    &app_yokai_info, // hidden, opened from the two amiibo apps
+    &app_nfc_hub_info,
+    &app_yokai_info, // hidden backend
 #ifdef APP_LEGLAMIIBO_ENABLE
     &app_amiibo_info,
 #endif

@@ -70,3 +70,7 @@ The previous generator excluded IDs below 28652 because its printed-number formu
 ## NFC anticollision repair
 
 NXP AN10927 section 2.2 forbids UID3 = 0x88 for a seven-byte UID. Exactly two of the 506 source UIDs violate this: MBY (white tiger sword) and MCL (otter). The source manifests and aggregate image checks remain unchanged. The generator corrects the reserved byte to 0x89 only for these two entries, reconstructs their associated data, rejects duplicate active UIDs, and asserts the exact repair set. The other 504 images are unchanged. Imported invalid UIDs are rejected by the existing dump validation. Physical NFC retest is required.
+
+## Unified NFC emulator menu
+
+A lightweight hub (new app ID 11) replaces the visible legacy emulator and database launcher icons. The original IDs 2/3/10 remain registered as hidden backends so existing stored data, settings layouts and retained app IDs are not renumbered. The hub opens Yo-kai Watch, the stock Amiibo database, or the legacy external file browser, and backend root exits return to the hub. AmiiboLink, card emulator, BLE and settings remain separate. The root file browser no longer lists the internal key file or AmiiboLink folder, but neither is deleted. The menu does not change any NFC encoding or payload. List destruction stops all three animations and frees both strings to avoid leaks and stale animation callbacks during repeated transitions.

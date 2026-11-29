@@ -1,6 +1,5 @@
 #include "amiibo_scene.h"
 #include "app_amiibo.h"
-#include "app_yokai.h"
 #include "cwalk.h"
 #include "mini_app_launcher.h"
 #include "mini_app_registry.h"
@@ -8,6 +7,7 @@
 #include "nrf_log.h"
 #include "vfs.h"
 #include "vfs_meta.h"
+#include <string.h>
 
 #include "i18n/language.h"
 #include "settings.h"
@@ -19,7 +19,6 @@
 #define ICON_HOME 0xe1f0
 
 #define FOLDER_LIST_PARENT 0xFFFF
-#define FOLDER_LIST_YOKAI 0xFFFE
 
 static int amiibo_scene_file_browser_list_item_cmp(const mui_list_item_t *p_item_a, const mui_list_item_t *p_item_b) {
     if (p_item_a->icon == ICON_HOME) {
@@ -42,8 +41,7 @@ static void amiibo_scene_file_browser_reload_folders(app_amiibo_t *app) {
 
     mui_list_view_clear_items(app->p_list_view);
     if (string_cmp_str(app->current_folder, "/") == 0) {
-        mui_list_view_add_item(app->p_list_view, ICON_HOME, _T(MAIN_MENU), (void *)FOLDER_LIST_PARENT);
-        mui_list_view_add_item(app->p_list_view, ICON_FOLDER, getLangString(_L_APP_YOKAI), (void *)FOLDER_LIST_YOKAI);
+        mui_list_view_add_item(app->p_list_view, ICON_HOME, _T(BACK), (void *)FOLDER_LIST_PARENT);
     } else {
         mui_list_view_add_item(app->p_list_view, ICON_BACK, "..", (void *)FOLDER_LIST_PARENT);
     }
@@ -60,6 +58,9 @@ static void amiibo_scene_file_browser_reload_folders(app_amiibo_t *app) {
             if (meta.has_flags && (meta.flags & VFS_OBJ_FLAG_HIDDEN)) {
                 continue;
             }
+            /* Keep internal key and link storage out of this root browser. */
+            if (string_cmp_str(app->current_folder, "/") == 0 &&
+                (!strcmp(obj.name, "key_retail.bin") || !strcmp(obj.name, "amiibolink"))) continue;
             uint16_t icon = obj.type == VFS_TYPE_DIR ? ICON_FOLDER : ICON_FILE;
             mui_list_view_add_item(app->p_list_view, icon, obj.name, (void *)-1);
         }
@@ -77,10 +78,6 @@ static void amiibo_scene_file_browser_on_selected(mui_list_view_event_t event, m
     app_amiibo_t *app = p_list_view->user_data;
     uint32_t idx = (uint32_t)p_item->user_data;
 
-    if (idx == FOLDER_LIST_YOKAI) {
-        if (event == MUI_LIST_VIEW_EVENT_SELECTED) app_yokai_open(MINI_APP_ID_AMIIBO);
-        return;
-    }
     string_set(app->current_file, p_item->text);
 
     if (event == MUI_LIST_VIEW_EVENT_SELECTED) {

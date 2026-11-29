@@ -33,10 +33,10 @@ static bool built_in_category(int category) {return category==0 || category==1 |
 static bool catalog_matches(const yw4_catalog_entry_t *entry, int category) {
     return category==CATEGORY_DAILY ? entry->daily != 0 : entry->category==category;
 }
-static uint32_t parent_app_id = MINI_APP_ID_AMIIDB;
+static uint32_t parent_app_id = MINI_APP_ID_NFC_HUB;
 
 void app_yokai_open(uint32_t parent_id) {
-    if (parent_id != MINI_APP_ID_AMIIBO && parent_id != MINI_APP_ID_AMIIDB) return;
+    if (parent_id != MINI_APP_ID_NFC_HUB) return;
     parent_app_id = parent_id;
     mini_app_launcher_run(mini_app_launcher(), MINI_APP_ID_YOKAI);
 }

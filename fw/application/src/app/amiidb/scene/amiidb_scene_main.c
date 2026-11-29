@@ -1,7 +1,6 @@
 #include "amiibo_helper.h"
 #include "amiidb_scene.h"
 #include "app_amiidb.h"
-#include "app_yokai.h"
 #include "mui_list_view.h"
 #include "nrf_log.h"
 #include "vfs.h"
@@ -20,7 +19,6 @@ typedef enum {
     AMIIDB_MAIN_MENU_DATA,
     AMIIDB_MAIN_MENU_FAVORITE,
     AMIIDB_MAIN_MENU_EXIT,
-    AMIIDB_MAIN_MENU_YOKAI,
 } amiidb_main_menu_t;
 
 static void amiidb_scene_main_list_view_on_selected(mui_list_view_event_t event, mui_list_view_t *p_list_view,
@@ -53,10 +51,6 @@ static void amiidb_scene_main_list_view_on_selected(mui_list_view_event_t event,
         mui_scene_dispatcher_next_scene(app->p_scene_dispatcher, AMIIDB_SCENE_SETTINGS);
         break;
 
-    case AMIIDB_MAIN_MENU_YOKAI:
-        if (event == MUI_LIST_VIEW_EVENT_SELECTED) app_yokai_open(MINI_APP_ID_AMIIDB);
-        break;
-
     case AMIIDB_MAIN_MENU_EXIT:
         mini_app_launcher_kill(mini_app_launcher(), MINI_APP_ID_AMIIDB);
         break;
@@ -70,8 +64,7 @@ void amiidb_scene_main_on_enter(void *user_data) {
     mui_list_view_add_item(app->p_list_view, ICON_FAVORITE, getLangString(_L_APP_AMIIDB_MY_FAVORITES), (void *)AMIIDB_MAIN_MENU_FAVORITE);
     mui_list_view_add_item(app->p_list_view, ICON_DATA, getLangString(_L_APP_AMIIDB_MY_TAGS), (void *)AMIIDB_MAIN_MENU_DATA);
     mui_list_view_add_item(app->p_list_view, ICON_SETTINGS, getLangString(_L_APP_AMIIDB_SETTINGS), (void *)AMIIDB_MAIN_MENU_SETTINGS);
-    mui_list_view_add_item(app->p_list_view, ICON_FOLDER, getLangString(_L_APP_YOKAI), (void *)AMIIDB_MAIN_MENU_YOKAI);
-    mui_list_view_add_item(app->p_list_view, ICON_EXIT, getLangString(_L_APP_AMIIDB_EXIT), (void *)AMIIDB_MAIN_MENU_EXIT);
+    mui_list_view_add_item(app->p_list_view, ICON_EXIT, getLangString(_L_APP_AMIIDB_BACK), (void *)AMIIDB_MAIN_MENU_EXIT);
     mui_list_view_set_selected_cb(app->p_list_view, amiidb_scene_main_list_view_on_selected);
 
     mui_view_dispatcher_switch_to_view(app->p_view_dispatcher, AMIIDB_VIEW_ID_LIST);

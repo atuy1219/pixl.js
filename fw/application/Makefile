@@ -290,6 +290,7 @@ SRC_FILES += \
   $(PROJ_DIR)/app/chameleon/port/tag_helper.c \
   $(PROJ_DIR)/app/desktop/app_desktop.c \
   $(PROJ_DIR)/app/yokai/app_yokai.c \
+  $(PROJ_DIR)/app/yokai/app_nfc_hub.c \
   $(PROJ_DIR)/app/yokai/yw4_catalog.c \
   $(PROJ_DIR)/app/desktop/view/app_list_view.c \
   $(PROJ_DIR)/app/amiibo/app_amiibo.c \

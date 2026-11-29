@@ -24,7 +24,8 @@ static void mini_app_launcher_inst_run(mini_app_launcher_t *p_launcher, uint32_t
         p_app_inst = *pp_app_inst;
     }
     if (p_app_inst) {
-        p_app_inst->p_retain_data = NULL;
+        p_app_inst->state = APP_STATE_RUNNING;
+        p_app_inst->p_retain_data = retain_data;
         p_app_inst->p_app->run_cb(p_app_inst);
     } else {
         p_app_inst = mui_mem_malloc(sizeof(mini_app_inst_t));
@@ -57,15 +58,22 @@ void mini_app_launcher_run(mini_app_launcher_t *p_launcher, uint32_t id) {
 }
 
 void mini_app_launcher_kill(mini_app_launcher_t *p_launcher, uint32_t id) {
-    mini_app_inst_t *p_app_inst = *mui_app_inst_dict_get(p_launcher->app_inst_dict, id);
-    if (p_app_inst) {
+    mini_app_inst_t **pp = mui_app_inst_dict_get(p_launcher->app_inst_dict, id);
+    if (!pp || !*pp) return;
+    mini_app_inst_t *p_app_inst = *pp;
+    if (p_app_inst->state == APP_STATE_RUNNING) {
         mini_app_launcher_inst_kill(p_launcher, p_app_inst);
     }
 
     // run desktop if kill current app
     if (p_app_inst == p_launcher->p_main_app_inst) {
-        mini_app_launcher_inst_run(p_launcher, MINI_APP_ID_DESKTOP, NULL);
-        p_launcher->p_main_app_inst = *mui_app_inst_dict_get(p_launcher->app_inst_dict, MINI_APP_ID_DESKTOP);
+        uint32_t target = MINI_APP_ID_DESKTOP;
+        if ((id == MINI_APP_ID_AMIIBO || id == MINI_APP_ID_AMIIDB || id == MINI_APP_ID_YOKAI) &&
+            mini_app_registry_find_by_id(MINI_APP_ID_NFC_HUB)) {
+            target = MINI_APP_ID_NFC_HUB;
+        }
+        mini_app_launcher_inst_run(p_launcher, target, NULL);
+        p_launcher->p_main_app_inst = *mui_app_inst_dict_get(p_launcher->app_inst_dict, target);
     }
 }
 
