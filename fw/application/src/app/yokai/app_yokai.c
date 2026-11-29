@@ -28,7 +28,11 @@ enum { BACK=1, NEXT, PREV, FILE_ITEM, DB_ITEM, CATALOG_IMPORT, CATEGORY_BASE=16,
 static const char *const names[]={"妖怪アーク","妖聖剣","妖怪Yメダル","妖怪メダル","分類未確認"};
 static const char *const dirs[]={"/yokai/ark","/yokai/sword","/yokai/y","/yokai/medal","/yokai/unclassified"};
 #define CATEGORY_COUNT (sizeof(names)/sizeof(names[0]))
-static bool built_in_category(int category) {return category==0 || category==1 || category==2 || category==4;}
+#define CATEGORY_DAILY ((int)CATEGORY_COUNT)
+static bool built_in_category(int category) {return category==0 || category==1 || category==2 || category==4 || category==CATEGORY_DAILY;}
+static bool catalog_matches(const yw4_catalog_entry_t *entry, int category) {
+    return category==CATEGORY_DAILY ? entry->daily != 0 : entry->category==category;
+}
 static uint32_t parent_app_id = MINI_APP_ID_AMIIDB;
 
 void app_yokai_open(uint32_t parent_id) {
@@ -122,7 +126,8 @@ static void draw_detail(mui_view_t *v,mui_canvas_t *c) {
 static void detail_input(mui_view_t *v,mui_input_event_t *e) {
     yokai_app_t *a=v->user_data;
     if(e->key==INPUT_KEY_CENTER && e->type==INPUT_TYPE_SHORT) {
-        stop_nfc(a); a->qr_active=false; show_list(a);
+        stop_nfc(a); a->qr_active=false;
+        mui_view_dispatcher_switch_to_view(a->dispatcher,VIEW_LIST);
     }
 }
 /* QDB1 header: magic, LE count, LE record size. Record: label[64], length, payload[63]. */
@@ -201,7 +206,7 @@ static void catalog_label(char *buf,size_t size,const yw4_catalog_entry_t *entry
     else snprintf(buf,size,"%s",entry->code);
 }
 static void open_catalog(yokai_app_t *a,unsigned index) {
-    if(index>=yw4_catalog_count || yw4_catalog[index].category!=a->category)return;
+    if(index>=yw4_catalog_count || !catalog_matches(&yw4_catalog[index],a->category))return;
     a->error[0]=0;a->qr_active=false;stop_nfc(a);
     catalog_label(a->title,sizeof(a->title),&yw4_catalog[index]);
     uint8_t data[YW4_TAG_SIZE];
@@ -215,7 +220,7 @@ static void catalog_page(yokai_app_t *a) {
     bool more=false;
     for(size_t i=0;i<yw4_catalog_count;i++) {
         const yw4_catalog_entry_t *entry=&yw4_catalog[i];
-        if(entry->category!=a->category)continue;
+        if(!catalog_matches(entry,a->category))continue;
         if(seen++<start)continue;
         if(added==PAGE_ITEMS){more=true;break;}
         char label[64];catalog_label(label,sizeof(label),entry);
@@ -226,7 +231,7 @@ static void catalog_page(yokai_app_t *a) {
     if(!added)mui_list_view_add_item(a->list,ICON_ERROR,"データなし",(void*)0);
     if(a->page)mui_list_view_add_item(a->list,ICON_FOLDER,"前のページ",(void*)PREV);
     if(more)mui_list_view_add_item(a->list,ICON_FOLDER,"次のページ",(void*)NEXT);
-    mui_list_view_add_item(a->list,ICON_FOLDER,"外部データ",(void*)CATALOG_IMPORT);
+    if(a->category!=CATEGORY_DAILY) mui_list_view_add_item(a->list,ICON_FOLDER,"外部データ",(void*)CATALOG_IMPORT);
 }
 
 static void on_select(mui_list_view_event_t e,mui_list_view_t *list,mui_list_item_t *item) {
@@ -242,11 +247,11 @@ static void on_select(mui_list_view_event_t e,mui_list_view_t *list,mui_list_ite
     else if(action==PREV && a->page) --a->page;
     else if(action>=QDB_BASE && a->category==3 && a->db_name[0]){qdb_record(a,action-QDB_BASE);return;}
     else if(action==DB_ITEM && a->category==3){snprintf(a->db_name,sizeof(a->db_name),"%s",string_get_cstr(item->text));a->root_page=a->page;a->page=0;}
-    else if(action==CATALOG_IMPORT && built_in_category(a->category)){a->root_page=a->page;a->external_only=true;a->page=0;}
+    else if(action==CATALOG_IMPORT && built_in_category(a->category) && a->category!=CATEGORY_DAILY){a->root_page=a->page;a->external_only=true;a->page=0;}
     else if(action>=CATALOG_BASE && action-CATALOG_BASE<yw4_catalog_count && built_in_category(a->category) && !a->external_only){open_catalog(a,action-CATALOG_BASE);return;}
     else if(action==FILE_ITEM && a->category>=0) {
         open_payload(a,string_get_cstr(item->text)); return;
-    } else if(action>=CATEGORY_BASE && action<CATEGORY_BASE+CATEGORY_COUNT) {
+    } else if(action>=CATEGORY_BASE && action<=CATEGORY_BASE+CATEGORY_COUNT) {
         a->category=action-CATEGORY_BASE;a->page=0;a->external_only=false;
     }
     show_list(a);
@@ -254,6 +259,7 @@ static void on_select(mui_list_view_event_t e,mui_list_view_t *list,mui_list_ite
 static void show_list(yokai_app_t *a) {
     mui_list_view_clear_items(a->list);
     if(a->category<0) {
+        mui_list_view_add_item(a->list,ICON_FOLDER,"毎日連動 (40)",(void*)(uintptr_t)(CATEGORY_BASE+CATEGORY_DAILY));
         for(unsigned i=0;i<CATEGORY_COUNT;i++) mui_list_view_add_item(a->list,ICON_FOLDER,names[i],(void*)(uintptr_t)(CATEGORY_BASE+i));
     } else if(built_in_category(a->category)&&!a->external_only){
         catalog_page(a);

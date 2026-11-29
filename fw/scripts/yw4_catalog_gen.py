@@ -50,9 +50,17 @@ def read_manifest(path):
     if len(labels) != 506 or set(labels) != {code36(n) for n in numbers}:
         raise ValueError("catalog classification mismatch")
     counts = {cat: sum(c == cat for c, _ in labels.values()) for cat in CATEGORIES.values()}
-    if counts != {0: 329, 1: 6, 2: 134, 4: 37}:
+    if counts != {0: 330, 1: 8, 2: 134, 4: 34}:
         raise ValueError("unexpected category counts")
-    return numbers, uids, labels
+    daily_codes = " ".join(sections["daily"]).split()
+    daily = set(daily_codes)
+    if len(daily_codes) != 40 or len(daily) != 40 or not daily <= labels.keys():
+        raise ValueError("unexpected daily catalog")
+    if any(int(code, 36) < 28652 for code in daily):
+        raise ValueError("daily entry has no archived image")
+    if {cat: sum(labels[c][0] == cat for c in daily) for cat in CATEGORIES.values()} != {0: 13, 1: 8, 2: 19, 4: 0}:
+        raise ValueError("unexpected daily category counts")
+    return numbers, uids, labels, daily
 
 
 def code36(n):
@@ -141,7 +149,7 @@ def original_image(code, uid):
 def render(path):
     if aes_block(bytes.fromhex("00112233445566778899aabbccddeeff"),round_keys(bytes(range(16)))).hex() != "69c4e0d86a7b0430d8cdb78070b4c55a":
         raise ValueError("AES known-answer test failed")
-    numbers,uids,labels = read_manifest(path)
+    numbers,uids,labels,daily = read_manifest(path)
     payloads,entries,images = [],[],[]
     for number in numbers:
         code = code36(number)
@@ -161,7 +169,7 @@ def render(path):
         lines.append("    {"+",".join(f"0x{x:02x}" for x in payload)+"},")
     lines += ["};", "const yw4_catalog_entry_t yw4_catalog[] = {"]
     for code,category,label,index in entries:
-        lines.append('    {"'+code+'", '+json.dumps(label,ensure_ascii=False)+f", {index}, {category}"+'},')
+        lines.append('    {"'+code+'", '+json.dumps(label,ensure_ascii=False)+f", {index}, {category}, {int(code in daily)}"+'},')
     lines += ["};", "const size_t yw4_catalog_count = sizeof(yw4_catalog)/sizeof(yw4_catalog[0]);", ""]
     return "\n".join(lines)
 

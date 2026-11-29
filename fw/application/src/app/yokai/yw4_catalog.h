@@ -11,6 +11,7 @@ typedef struct {
     const char *name;
     uint16_t payload_index;
     uint8_t category;
+    uint8_t daily;
 } yw4_catalog_entry_t;
 extern const yw4_catalog_entry_t yw4_catalog[];
 extern const size_t yw4_catalog_count;

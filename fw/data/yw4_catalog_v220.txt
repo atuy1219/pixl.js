@@ -36,6 +36,10 @@ MAygAku7ZS7oPgzYPxjAjlOr9XggeARnhjK7K1zFHJpgQm7PQw5vWYiAg4QJHYpvMHr1GjBotQmwFTEy
 0YaRLsd2wsshCaOLZB6ZlatYGs0qiHQJgunbGIra00xPL2ud3nKPF78TFoaWPHBi70WwMlVuGlj9up/C/kBr2XR/v21TkMxGZTqKjAr5GeXdFvnF4gOLpO1w
 p/FBY7kcr9z5kQ7Ir2RSH8jhDeUpL2uuoF3V1dfOct3MjVNFNochj+Tv7eIqlpIMv9RvDaLKhk2EbfITfoRtPNsl5dcg4VOorEdbpqvGADQUjDo//6dwAghf
 5TEyymODrmv19T2Jvt2hgnmsTaDt8bhlQQBrueSgkcRxqDuggZFjTnhUDsizl7+7n6bs0IyNBVyiNDhRHx5hrycvv00kfLdpjk5WK0Ga
+# NFC_INFO field 3 == 1 in v2.2.0; corroborated by article reward matches.
+[daily]
+M5A M5B M5C M5D M72 M73 M8Q MAJ MB6 MB7 MBU MBV MBW MBX MBY MBZ MC0 MC1 MH9 MHB MIX MJF MJG MJH MJI MJJ MKX MLI MM2 MMN MMP MMR MMS MMV MN5 MOT MOU MOV MOX MOZ
+
 [labels]
 M3I	ark	ジバニャン
 M3J	ark	コマさん
@@ -95,7 +99,7 @@ M56	ark	百鬼姫（5th / SP）
 M57	ark	犬神（4th / SP）
 M58	ark	影オロチ（4th / SP・レア）
 M59	ark	ツチノコ（3rd / SP）
-M5A	-	クサナギ
+M5A	ark	スサノオ
 M5B	ark	猫又
 M5C	ark	河童
 M5D	ark	座敷童子
@@ -138,8 +142,8 @@ M6Y	ark
 M6Z	ark	
 M70	ark	ダイヤニャン
 M71	ark	
-M72	-	聖盾ツクヨミ
-M73	-	賢杖アマテラス
+M72	ark	ツクヨミ
+M73	ark	アマテラス
 M74	ark	
 M75	ark	
 M76	ark	
@@ -196,7 +200,7 @@ M8M	ark	ジバニャン
 M8N	ark	コマさん
 M8O	ark	小不動明王
 M8P	-	
-M8Q	ark	大妖蛇の牙
+M8Q	ark	極オロチ
 M8R	ark	ひも爺
 M8S	ark	バクロ婆
 M8T	ark	
@@ -256,7 +260,7 @@ MAD	ark
 MAF	ark	
 MAG	ark	
 MAI	-	
-MAJ	ark	輪廻転生杖
+MAJ	ark	輪廻
 MAK	-	
 MAL	ark	
 MAM	ark	
@@ -267,8 +271,8 @@ MAR	ark
 MAS	ark	
 MAX	ark	
 MAZ	ark	
-MB6	ark	黒鉄金剛丸
-MB7	ark	神槍紅十字
+MB6	ark	ブラックダイヤニャン
+MB7	ark	ルビーシュラコマ
 MB8	ark	
 MB9	-	
 MBA	ark	
@@ -291,8 +295,8 @@ MBV	sword	朱雀蒼天斬
 MBW	sword	阿修羅豪炎丸
 MBX	sword	玄武法典斧
 MBY	sword	白虎大霊槍
-MBZ	ark	エンマ獄炎剣
-MC0	ark	カイラ風雷剣
+MBZ	sword	エンマブレード
+MC0	sword	カイラ蛇王剣
 MC1	sword	不動雷鳴剣（界）
 MCA	ark	
 MCB	ark	
@@ -345,7 +349,7 @@ MFZ	ark
 MGE	ark	
 MH9	ark	邪神カチカチ
 MHA	ark	
-MHB	ark	炎獄覇王の衣
+MHB	ark	エンマ大王（DX）
 MHC	ark	
 MHD	ark	
 MHE	-	
@@ -392,7 +396,7 @@ MIT	ark
 MIU	ark	
 MIV	ark	
 MIW	-	
-MIX	ark	炎獄覇王の霊衣
+MIX	ark	覚醒エンマ（DX）
 MIY	ark	
 MIZ	ark	
 MJ0	ark	
