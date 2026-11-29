@@ -62,3 +62,7 @@ The five consecutive records MJF–MJJ share the same base and additional lotter
 ## Display name policy
 
 User-requested display order for the five beast discs: MJF 朱雀, MJG 麒麟, MJH 玄武, MJI 白虎, MJJ 蒼龍. This is an assumed mapping rather than a physical-tag verification. Candidate suffixes are removed from display labels only; the uncertainty noted above remains. No payload/UID change.
+
+## Early arc images
+
+The previous generator excluded IDs below 28652 because its printed-number formula returned a negative value. The upstream game analysis and `work/make_nfc.py` use `0000` for this unused field: https://github.com/mar1mo-41414/switch-youkaiwatch4-medal/blob/main/work/make_nfc.py. The 13 ROM-defined early IDs now have fixed, distinct synthetic UID images; the first 13 are not physical-tag dumps and have not been tested in the actual game. All 493 previous images and UIDs are unchanged, with separate aggregate SHA-256 validation for the archived and complete sets. No runtime randomization or bootloader change. MBY remains unchanged; offline validation of its archived image and ROM reward succeeded, but the physical read failure has not been reproduced.
