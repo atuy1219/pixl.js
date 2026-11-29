@@ -1,4 +1,8 @@
 #include "amiibo_helper.h"
+#include "app_yokai.h"
+#include "app_error.h"
+#include "ntag_emu.h"
+#include "hal_nfc_t2t.h"
 #include "amiidb_scene.h"
 #include "app_amiidb.h"
 #include "mui_list_view.h"
@@ -52,13 +56,19 @@ static void amiidb_scene_main_list_view_on_selected(mui_list_view_event_t event,
         break;
 
     case AMIIDB_MAIN_MENU_EXIT:
-        mini_app_launcher_kill(mini_app_launcher(), MINI_APP_ID_AMIIDB);
+        mui_scene_dispatcher_back_scene(app->p_scene_dispatcher, UINT32_MAX);
         break;
     }
 }
 
 void amiidb_scene_main_on_enter(void *user_data) {
     app_amiidb_t *app = (app_amiidb_t *)user_data;
+    if (!app->nfc_initialized) {
+        extern const ntag_t default_ntag215;
+        hal_nfc_set_nrfx_irq_enable(false);
+        APP_ERROR_CHECK(ntag_emu_init(&default_ntag215));
+        app->nfc_initialized = true;
+    }
     mui_list_view_add_item(app->p_list_view, ICON_VIEW,  getLangString(_L_APP_AMMIDB_BROWSER), (void *)AMIIDB_MAIN_MENU_VIEW);
     mui_list_view_add_item(app->p_list_view, ICON_SEARCH, getLangString(_L_APP_AMIIDB_SEARCH), (void *)AMIIDB_MAIN_MENU_SEARCH);
     mui_list_view_add_item(app->p_list_view, ICON_FAVORITE, getLangString(_L_APP_AMIIDB_MY_FAVORITES), (void *)AMIIDB_MAIN_MENU_FAVORITE);
@@ -72,5 +82,38 @@ void amiidb_scene_main_on_enter(void *user_data) {
 
 void amiidb_scene_main_on_exit(void *user_data) {
     app_amiidb_t *app = (app_amiidb_t *)user_data;
+    mui_list_view_clear_items(app->p_list_view);
+}
+static void unified_selected(mui_list_view_event_t event,mui_list_view_t *list,mui_list_item_t *item) {
+    if(event!=MUI_LIST_VIEW_EVENT_SELECTED)return;
+    app_amiidb_t *app=mui_list_view_get_user_data(list);
+    switch((uintptr_t)item->user_data) {
+    case MINI_APP_ID_YOKAI: app_yokai_open(MINI_APP_ID_AMIIDB);break;
+    case MINI_APP_ID_AMIIDB: mui_scene_dispatcher_next_scene(app->p_scene_dispatcher,AMIIDB_SCENE_MAIN);break;
+#ifdef APP_LEGLAMIIBO_ENABLE
+    case MINI_APP_ID_AMIIBO: mini_app_launcher_run(mini_app_launcher(),MINI_APP_ID_AMIIBO);break;
+#endif
+    case MINI_APP_ID_DESKTOP: mini_app_launcher_kill(mini_app_launcher(),MINI_APP_ID_AMIIDB);break;
+    }
+}
+void amiidb_scene_unified_on_enter(void *user_data) {
+    app_amiidb_t *app=user_data;
+    if(app->nfc_initialized) {
+        ntag_emu_set_update_cb(NULL,NULL);
+        hal_nfc_stop();hal_nfc_done();
+        app->nfc_initialized=false;
+    }
+    mui_list_view_clear_items(app->p_list_view);
+    mui_list_view_add_item(app->p_list_view,ICON_FOLDER,getLangString(_L_APP_YOKAI),(void*)MINI_APP_ID_YOKAI);
+    mui_list_view_add_item(app->p_list_view,ICON_FOLDER,"amiibo",(void*)MINI_APP_ID_AMIIDB);
+#ifdef APP_LEGLAMIIBO_ENABLE
+    mui_list_view_add_item(app->p_list_view,ICON_FOLDER,"外部ファイル",(void*)MINI_APP_ID_AMIIBO);
+#endif
+    mui_list_view_add_item(app->p_list_view,ICON_BACK,_T(BACK),(void*)MINI_APP_ID_DESKTOP);
+    mui_list_view_set_selected_cb(app->p_list_view,unified_selected);
+    mui_view_dispatcher_switch_to_view(app->p_view_dispatcher,AMIIDB_VIEW_ID_LIST);
+}
+void amiidb_scene_unified_on_exit(void *user_data) {
+    app_amiidb_t *app=user_data;
     mui_list_view_clear_items(app->p_list_view);
 }

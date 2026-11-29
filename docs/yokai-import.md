@@ -82,3 +82,7 @@ The unified hub keeps the original Amiibo Database backend. Yo-kai Watch now use
 ## Persistent catalog operations
 
 Yo-kai favorites are code-keyed marker files. Auto UID generation is opt-in and persisted separately; it applies on opening a built-in entry (not during a radio transaction). Saved virtual tags are distinct code-and-UID BINs under /yokai/data, never overwriting existing files. Saved entries keep their UID when opened, even if auto generation is enabled. The selected saved file can be explicitly removed. Both databases use shared exact-length VFS write primitives. Existing physical imports, QR entries and original catalog images are unchanged. Hardware and filesystem testing remains required.
+
+## Database-first root and automatic field-loss regeneration
+
+The visible launcher now opens stock app_amiidb with an appended unified root scene. The prior hub is hidden and existing app/scene IDs are preserved. Stock Amiibo detail, favorites, search and saved-slot views remain in that application. Yo-kai and legacy file handlers are separate protocol adapters, using common VFS helpers. The Yo-kai auto option also observes the stock Chameleon RF field state from the main loop; after an observed active field disappears it regenerates the active built-in tag and updates the UID display. This is a field-loss heuristic, not a confirmed game-read callback. Saved entries retain their UID unless explicitly reset. NFC and filesystem hardware behavior have not yet been verified.

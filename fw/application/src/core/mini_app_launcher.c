@@ -68,9 +68,9 @@ void mini_app_launcher_kill(mini_app_launcher_t *p_launcher, uint32_t id) {
     // run desktop if kill current app
     if (p_app_inst == p_launcher->p_main_app_inst) {
         uint32_t target = MINI_APP_ID_DESKTOP;
-        if ((id == MINI_APP_ID_AMIIBO || id == MINI_APP_ID_AMIIDB || id == MINI_APP_ID_YOKAI) &&
-            mini_app_registry_find_by_id(MINI_APP_ID_NFC_HUB)) {
-            target = MINI_APP_ID_NFC_HUB;
+        if ((id == MINI_APP_ID_AMIIBO || id == MINI_APP_ID_YOKAI || id == MINI_APP_ID_NFC_HUB) &&
+            mini_app_registry_find_by_id(MINI_APP_ID_AMIIDB)) {
+            target = MINI_APP_ID_AMIIDB;
         }
         mini_app_launcher_inst_run(p_launcher, target, NULL);
         p_launcher->p_main_app_inst = *mui_app_inst_dict_get(p_launcher->app_inst_dict, target);

@@ -13,6 +13,7 @@
 
 #include "amiibo_helper.h"
 #include "ntag_emu.h"
+#include "hal_nfc_t2t.h"
 
 static void app_amiidb_on_run(mini_app_inst_t *p_app_inst);
 static void app_amiidb_on_kill(mini_app_inst_t *p_app_inst);
@@ -61,7 +62,7 @@ void app_amiidb_on_run(mini_app_inst_t *p_app_inst) {
 
     mui_scene_dispatcher_set_user_data(p_app_handle->p_scene_dispatcher, p_app_handle);
     mui_scene_dispatcher_set_scene_defines(p_app_handle->p_scene_dispatcher, amiidb_scene_defines, AMIIDB_SCENE_MAX);
-    mui_mui_scene_dispatcher_set_default_scene_id(p_app_handle->p_scene_dispatcher, AMIIDB_SCENE_MAIN);
+    mui_mui_scene_dispatcher_set_default_scene_id(p_app_handle->p_scene_dispatcher, AMIIDB_SCENE_UNIFIED);
 
     mui_view_dispatcher_add_view(p_app_handle->p_view_dispatcher, AMIIDB_VIEW_ID_LIST,
                                  mui_list_view_get_view(p_app_handle->p_list_view));
@@ -82,10 +83,9 @@ void app_amiidb_on_run(mini_app_inst_t *p_app_inst) {
 
     app_amiidb_try_mount_drive(p_app_handle);
 
-    extern const ntag_t default_ntag215;
-    APP_ERROR_CHECK(ntag_emu_init(&default_ntag215));
+    /* No new NFC setup is required for the unified root menu. */
 
-    if (p_app_inst->p_retain_data) {
+    if (p_app_inst->p_retain_data && app_amiidb_info.hibernate_enabled) {
         app_amiidb_cache_data_t *p_cache_data = (app_amiidb_cache_data_t *)p_app_inst->p_retain_data;
         if (p_cache_data->cached_enabled) {
             //recover states from retain data
@@ -97,10 +97,10 @@ void app_amiidb_on_run(mini_app_inst_t *p_app_inst) {
             mui_scene_dispatcher_next_scene(p_app_handle->p_scene_dispatcher, p_cache_data->current_scene_id);
 
         } else {
-            mui_scene_dispatcher_next_scene(p_app_handle->p_scene_dispatcher, AMIIDB_SCENE_MAIN);
+            mui_scene_dispatcher_next_scene(p_app_handle->p_scene_dispatcher, AMIIDB_SCENE_UNIFIED);
         }
     } else {
-        mui_scene_dispatcher_next_scene(p_app_handle->p_scene_dispatcher, AMIIDB_SCENE_MAIN);
+        mui_scene_dispatcher_next_scene(p_app_handle->p_scene_dispatcher, AMIIDB_SCENE_UNIFIED);
     }
 }
 
@@ -125,6 +125,11 @@ void app_amiidb_on_kill(mini_app_inst_t *p_app_inst) {
         memset(&(cache_get_data()->ntag), 0, sizeof(ntag_t));
     }
 
+    if (p_app_handle->nfc_initialized) {
+        ntag_emu_set_update_cb(NULL, NULL);
+        hal_nfc_stop();
+        hal_nfc_done();
+    }
     mui_view_dispatcher_detach(p_app_handle->p_view_dispatcher, MUI_LAYER_FULLSCREEN);
     mui_view_dispatcher_free(p_app_handle->p_view_dispatcher);
     mui_list_view_free(p_app_handle->p_list_view);
@@ -150,9 +155,9 @@ void app_amiidb_on_event(mini_app_inst_t *p_app_inst, mini_app_event_t *p_event)
 
 const mini_app_t app_amiidb_info = {.id = MINI_APP_ID_AMIIDB,
                                     .name = "Amiibo数据库",
-                                    .name_i18n_key = _L_APP_AMIIDB,
+                                    .name_i18n_key = _L_APP_AMIIBO,
                                     .icon = 0xe0ba,
-                                    .sys = true,
+                                    .sys = false,
                                     .deamon = false,
                                     .hibernate_enabled = false,
                                     .icon_32x32 = &app_amiibo_database_32x32,

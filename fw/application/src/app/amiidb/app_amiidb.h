@@ -33,6 +33,8 @@ typedef struct {
 
     mui_view_dispatcher_t *p_view_dispatcher_toast;
 
+    bool nfc_initialized;
+
     /** amiibo detail */
     ntag_t ntag;
     uint8_t prev_scene_id;

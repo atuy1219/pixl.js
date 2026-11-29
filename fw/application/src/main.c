@@ -87,6 +87,7 @@
 #include "amiibo_helper.h"
 
 #include "mini_app_launcher.h"
+#include "app_yokai.h"
 #include "mui_include.h"
 
 #include "hal_spi_bus.h"
@@ -301,6 +302,7 @@ int main(void) {
 
         app_sched_execute();
         mui_tick(p_mui);
+        app_yokai_tick();
         NRF_LOG_FLUSH();
         nrf_pwr_mgmt_run();
     }

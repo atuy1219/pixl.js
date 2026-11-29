@@ -13,6 +13,7 @@
 #include "vfs.h"
 #include "nfc_mf0_ntag.h"
 #include "hal_nfc_t2t.h"
+#include "tag_emulation.h"
 #include "qrcodegen.h"
 #include "i18n/language.h"
 #include <string.h>
@@ -42,10 +43,10 @@ static bool built_in_category(int category) {return category==0 || category==1 |
 static bool catalog_matches(const yw4_catalog_entry_t *entry, int category) {
     return category==CATEGORY_DAILY ? entry->daily != 0 : entry->category==category;
 }
-static uint32_t parent_app_id = MINI_APP_ID_NFC_HUB;
+static uint32_t parent_app_id = MINI_APP_ID_AMIIDB;
 
 void app_yokai_open(uint32_t parent_id) {
-    if (parent_id != MINI_APP_ID_NFC_HUB) return;
+    if (parent_id != MINI_APP_ID_AMIIDB && parent_id != MINI_APP_ID_NFC_HUB) return;
     parent_app_id = parent_id;
     mini_app_launcher_run(mini_app_launcher(), MINI_APP_ID_YOKAI);
 }
@@ -60,7 +61,7 @@ typedef struct {
     int8_t category;
     uint16_t page;
     bool nfc_active, qr_active, external_only;
-    bool catalog_active, auto_uid, saved_active, list_dirty;
+    bool catalog_active, auto_uid, saved_active, list_dirty, field_seen;
     uint16_t active_index;
     uint8_t favorites[FAVORITE_BYTES];
     char saved_path[VFS_MAX_PATH_LEN];
@@ -73,6 +74,7 @@ typedef struct {
     tag_data_buffer_t *borrowed;
     union { uint8_t qr[QR_CAPACITY]; uint8_t saved[NFC_STORAGE_SIZE]; };
 } yokai_app_t;
+static yokai_app_t *running_yokai;
 
 static void show_list(yokai_app_t *a);
 static int find_code(const char *code) {
@@ -190,7 +192,32 @@ static bool start_nfc(yokai_app_t *a, const uint8_t *dump) {
     hal_nfc_set_nrfx_irq_enable(true);
     nfc_tag_14a_sense_switch(true);
     a->nfc_active=true;
+    a->field_seen=false;
     return true;
+}
+/* Poll the stock Chameleon field state in the main loop, never rekey in an
+ * NFC interrupt. A field loss is not proof of a successful game reward. */
+void app_yokai_tick(void) {
+    yokai_app_t *a=running_yokai;
+    if(!a || !a->nfc_active || !a->catalog_active || !a->auto_uid || a->saved_active)return;
+    if(*(volatile bool*)&g_is_tag_emulating) {a->field_seen=true;return;}
+    if(!a->field_seen)return;
+    a->field_seen=false;
+    uint8_t next[YW4_TAG_SIZE];
+    memcpy(next,a->active_image,sizeof(next));
+    if(!yw4_catalog_reset_uid(next)){
+        strcpy(a->error,"IDリセット失敗");
+        mui_update(mui());
+        return;
+    }
+    if(*(volatile bool*)&g_is_tag_emulating){a->field_seen=true;return;}
+    if(start_nfc(a,next)){
+        memcpy(a->active_image,next,sizeof(next));
+        a->error[0]=0;
+    } else {
+        strcpy(a->error,"NFC起動失敗");
+    }
+    mui_update(mui());
 }
 static void draw_detail(mui_view_t *v,mui_canvas_t *c) {
     yokai_app_t *a=v->user_data;
@@ -208,9 +235,16 @@ static void draw_detail(mui_view_t *v,mui_canvas_t *c) {
         return;
     }
     mui_canvas_draw_utf8_truncate(c,0,12,mui_canvas_get_width(c),a->title);
-    mui_canvas_draw_utf8(c,0,29,a->error[0]?a->error:"NFC");
-    mui_canvas_draw_utf8(c,0,44,a->nfc_active?"読み取り待機":"戻る");
-    if(a->catalog_active) mui_canvas_draw_utf8(c,0,61,"中央: メニュー");
+    if(a->catalog_active) {
+        char uid[24];const uint8_t *b=a->active_image;
+        snprintf(uid,sizeof(uid),"%02X:%02X:%02X:%02X:%02X:%02X:%02X",b[0],b[1],b[2],b[4],b[5],b[6],b[7]);
+        mui_canvas_draw_utf8(c,0,25,uid);
+        mui_canvas_draw_utf8(c,0,41,a->error[0]?a->error:(a->auto_uid&&!a->saved_active?"自動IDリセット ON":"読み取り待機"));
+        mui_canvas_draw_utf8(c,0,57,"中央: メニュー");
+    } else {
+        mui_canvas_draw_utf8(c,0,29,a->error[0]?a->error:"NFC");
+        mui_canvas_draw_utf8(c,0,44,a->nfc_active?"読み取り待機":"戻る");
+    }
 }
 static void show_detail_menu(yokai_app_t *a);
 static void detail_input(mui_view_t *v,mui_input_event_t *e) {
@@ -473,6 +507,7 @@ static void run(mini_app_inst_t *inst) {
     yokai_app_t *a=mui_mem_malloc(sizeof(*a));
     memset(a,0,sizeof(*a));a->category=-1;inst->p_handle=a;
     load_preferences(a);
+    running_yokai=a;
     a->dispatcher=mui_view_dispatcher_create();a->list=mui_list_view_create();a->detail=mui_view_create();
     a->menu=mui_list_view_create();a->search=mui_text_input_create();
     mui_list_view_set_user_data(a->menu,a);
@@ -490,7 +525,7 @@ static void run(mini_app_inst_t *inst) {
     show_list(a);
 }
 static void kill(mini_app_inst_t *inst) {
-    yokai_app_t *a=inst->p_handle;stop_nfc(a);
+    yokai_app_t *a=inst->p_handle;running_yokai=NULL;stop_nfc(a);
     mui_view_dispatcher_detach(a->dispatcher,MUI_LAYER_FULLSCREEN);
     mui_view_dispatcher_free(a->dispatcher);
     mui_list_view_free(a->list);mui_view_free(a->detail);
