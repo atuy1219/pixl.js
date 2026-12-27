@@ -13,7 +13,7 @@ bool yw4_catalog_image(size_t index, uint8_t out[YW4_TAG_SIZE]) {
     const uint8_t *p = yw4_payloads[entry->payload_index];
     static const uint8_t ndef_prefix[] = {0x03,0x13,0xd1,0x01,0x0f,0x55,0x04,
         'w','w','w','.','y','w','g','.','j','p','/'};
-    static const uint8_t config[] = {0,0,0,0xbd,4,0,0,0x1c,0xc0,0,0,0};
+    static const uint8_t config[] = {0,0,0,0xbd,4,0,0,0x1c,0x80,0,0,0};
     memset(out,0,YW4_TAG_SIZE);
     out[0]=4;out[1]=p[0];out[2]=p[1];out[3]=0x88^4^p[0]^p[1];
     memcpy(out+4,p+2,4);
