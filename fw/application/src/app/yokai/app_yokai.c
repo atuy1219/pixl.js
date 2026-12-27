@@ -153,38 +153,6 @@ static void fmt_nfc_cmd(char *buf, size_t cap, yokai_nfc_log_entry_t e) {
     else snprintf(buf, cap, "%02X%02X", e.op, e.a1);
 }
 
-#define YOKAI_DIAG_VARIANTS 5
-static uint8_t g_diag_variant = 0;
-
-static void apply_diag_variant(uint8_t img[YW4_TAG_SIZE], uint8_t v) {
-    if (v == 0 || v >= YOKAI_DIAG_VARIANTS) return;
-    char code[3];
-    memcpy(code, img + 34, 3);
-    memset(img + 16, 0, 92);
-    const bool use02 = (v == 1 || v == 2 || v == 4);
-    const bool long_tok = (v == 2 || v == 3 || v == 4);
-    const char *host = use02 ? "ywg.jp/" : "www.ywg.jp/";
-    const char *suffix = long_tok ? "hnxgjFy1234567890" : "";
-    size_t hlen = strlen(host), slen = strlen(suffix);
-    size_t ulen = hlen + 3 + slen;
-    uint8_t *p = img + 16;
-    *p++ = 0x03;
-    *p++ = (uint8_t)(5 + ulen);
-    *p++ = 0xD1;
-    *p++ = 0x01;
-    *p++ = (uint8_t)(1 + ulen);
-    *p++ = 0x55;
-    *p++ = use02 ? 0x02 : 0x04;
-    memcpy(p, host, hlen); p += hlen;
-    memcpy(p, code, 3); p += 3;
-    if (slen) { memcpy(p, suffix, slen); p += slen; }
-    *p++ = 0xFE;
-    if (v == 4) {
-        img[10] = 0xFF;
-        img[11] = 0xFF;
-    }
-}
-
 static bool built_in_category(const yokai_app_t *a, int category) {
     if (category==CATEGORY_DAILY || category==CATEGORY_SEARCH || category==CATEGORY_FAVORITES) return true;
     if (a->ygy_mode) return category>=0 && category<YGY_CATEGORY_COUNT;
@@ -295,11 +263,8 @@ static bool start_nfc(yokai_app_t *a, const uint8_t *dump) {
     a->borrowed=buffer;
     memcpy(a->saved,buffer->buffer,NFC_STORAGE_SIZE);
     memset(buffer->buffer,0,NFC_STORAGE_SIZE);
-    uint8_t patched[YW4_TAG_SIZE];
-    memcpy(patched, dump, YW4_TAG_SIZE);
-    if (a->catalog_active) apply_diag_variant(patched, g_diag_variant);
     nfc_tag_mf0_ntag_information_t *info=(void*)buffer->buffer;
-    memcpy(info->memory,patched,NTAG213_PAGES*4);
+    memcpy(info->memory,dump,NTAG213_PAGES*4);
     info->res_coll.size=NFC_TAG_14A_UID_DOUBLE_SIZE;
     info->res_coll.atqa[0]=0x44;
     info->res_coll.atqa[1]=0;
@@ -361,10 +326,7 @@ static void draw_detail(mui_view_t *v,mui_canvas_t *c) {
                 mui_canvas_draw_box(c,x0+x*scale,y0+y*scale,scale,scale);
         return;
     }
-    char hdr[96];
-    if (a->catalog_active) snprintf(hdr, sizeof(hdr), "V%u %s", (unsigned)g_diag_variant, a->title);
-    else snprintf(hdr, sizeof(hdr), "%s", a->title);
-    mui_canvas_draw_utf8_truncate(c,0,12,mui_canvas_get_width(c),hdr);
+    mui_canvas_draw_utf8_truncate(c,0,12,mui_canvas_get_width(c),a->title);
     if(a->catalog_active) {
         uint16_t tot = g_nfc_log_total;
         uint16_t rst = g_nfc_reset_cnt;
@@ -406,15 +368,7 @@ static void show_detail_menu(yokai_app_t *a);
 static void detail_input(mui_view_t *v,mui_input_event_t *e) {
     yokai_app_t *a=v->user_data;
     if((e->key==INPUT_KEY_LEFT || e->key==INPUT_KEY_RIGHT) && e->type==INPUT_TYPE_SHORT) {
-        if (a->catalog_active) {
-            if (e->key == INPUT_KEY_RIGHT) g_diag_variant = (uint8_t)((g_diag_variant + 1) % YOKAI_DIAG_VARIANTS);
-            else g_diag_variant = (uint8_t)((g_diag_variant + YOKAI_DIAG_VARIANTS - 1) % YOKAI_DIAG_VARIANTS);
-            yokai_nfc_log_clear();
-            if (!start_nfc(a, a->active_image)) strcpy(a->error, "NFC起動失敗");
-            else a->error[0] = 0;
-        } else {
-            yokai_nfc_log_clear();
-        }
+        yokai_nfc_log_clear();
         mui_update(mui());
         return;
     }
