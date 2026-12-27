@@ -79,6 +79,80 @@ typedef struct {
 } yokai_app_t;
 static yokai_app_t *running_yokai;
 
+typedef struct {
+    uint8_t op;
+    uint8_t a1;
+    uint8_t a2;
+    uint8_t flags;
+} yokai_nfc_log_entry_t;
+
+#define YOKAI_NFC_LOG_MAX 8
+static volatile yokai_nfc_log_entry_t g_nfc_log[YOKAI_NFC_LOG_MAX];
+static volatile uint16_t g_nfc_log_total = 0;
+static volatile uint16_t g_nfc_reset_cnt = 0;
+static volatile bool g_nfc_log_dirty = false;
+static nfc_tag_14a_handler_t g_real_14a_handler;
+
+static void yokai_nfc_log_clear(void) {
+    g_nfc_log_total = 0;
+    g_nfc_reset_cnt = 0;
+    g_nfc_log_dirty = false;
+}
+
+static void yokai_wrapped_cb_reset(void) {
+    if (running_yokai && running_yokai->nfc_active) {
+        g_nfc_reset_cnt++;
+        g_nfc_log_dirty = true;
+    }
+    if (g_real_14a_handler.cb_reset) g_real_14a_handler.cb_reset();
+}
+
+static void yokai_wrapped_cb_state(uint8_t *data, uint16_t szBits) {
+    if (running_yokai && running_yokai->nfc_active && data && szBits >= 8) {
+        uint16_t idx = g_nfc_log_total;
+        if (idx < YOKAI_NFC_LOG_MAX) {
+            uint8_t op = data[0];
+            uint8_t a1 = (szBits >= 16) ? data[1] : 0;
+            uint8_t a2 = (szBits >= 24) ? data[2] : 0;
+            uint8_t fl = 0;
+            if (op == 0x1B && szBits >= 40) {
+                const uint8_t *pwd = running_yokai->active_image + 172;
+                if (data[1] == pwd[0] && data[2] == pwd[1] &&
+                    data[3] == pwd[2] && data[4] == pwd[3]) {
+                    fl = 1;
+                }
+            }
+            g_nfc_log[idx].op = op;
+            g_nfc_log[idx].a1 = a1;
+            g_nfc_log[idx].a2 = a2;
+            g_nfc_log[idx].flags = fl;
+        }
+        g_nfc_log_total = idx + 1;
+        g_nfc_log_dirty = true;
+    }
+    if (g_real_14a_handler.cb_state) g_real_14a_handler.cb_state(data, szBits);
+}
+
+void __real_nfc_tag_14a_set_handler(nfc_tag_14a_handler_t *handler);
+void __wrap_nfc_tag_14a_set_handler(nfc_tag_14a_handler_t *handler) {
+    if (!handler) {
+        __real_nfc_tag_14a_set_handler(handler);
+        return;
+    }
+    g_real_14a_handler = *handler;
+    nfc_tag_14a_handler_t wrapped = *handler;
+    wrapped.cb_reset = yokai_wrapped_cb_reset;
+    wrapped.cb_state = yokai_wrapped_cb_state;
+    __real_nfc_tag_14a_set_handler(&wrapped);
+}
+
+static void fmt_nfc_cmd(char *buf, size_t cap, yokai_nfc_log_entry_t e) {
+    if (e.op == 0x3A) snprintf(buf, cap, "3A%02X%02X", e.a1, e.a2);
+    else if (e.op == 0x1B) snprintf(buf, cap, "1B%c", e.flags ? '+' : '-');
+    else if (e.op == 0x60) snprintf(buf, cap, "60");
+    else snprintf(buf, cap, "%02X%02X", e.op, e.a1);
+}
+
 static bool built_in_category(const yokai_app_t *a, int category) {
     if (category==CATEGORY_DAILY || category==CATEGORY_SEARCH || category==CATEGORY_FAVORITES) return true;
     if (a->ygy_mode) return category>=0 && category<YGY_CATEGORY_COUNT;
@@ -213,6 +287,10 @@ static bool start_nfc(yokai_app_t *a, const uint8_t *dump) {
  * NFC interrupt. A field loss is not proof of a successful game reward. */
 void app_yokai_tick(void) {
     yokai_app_t *a=running_yokai;
+    if(a && a->nfc_active && g_nfc_log_dirty) {
+        g_nfc_log_dirty=false;
+        mui_update(mui());
+    }
     if(!a || !a->nfc_active || !a->catalog_active || !a->auto_uid || a->saved_active)return;
     if(*(volatile bool*)&g_is_tag_emulating) {a->field_seen=true;return;}
     if(!a->field_seen)return;
@@ -250,11 +328,37 @@ static void draw_detail(mui_view_t *v,mui_canvas_t *c) {
     }
     mui_canvas_draw_utf8_truncate(c,0,12,mui_canvas_get_width(c),a->title);
     if(a->catalog_active) {
-        char uid[24];const uint8_t *b=a->active_image;
-        snprintf(uid,sizeof(uid),"%02X:%02X:%02X:%02X:%02X:%02X:%02X",b[0],b[1],b[2],b[4],b[5],b[6],b[7]);
-        mui_canvas_draw_utf8(c,0,25,uid);
-        mui_canvas_draw_utf8(c,0,41,a->error[0]?a->error:(a->auto_uid&&!a->saved_active?"自動IDリセット ON":"読み取り待機"));
-        mui_canvas_draw_utf8(c,0,57,"中央: メニュー");
+        uint16_t tot = g_nfc_log_total;
+        uint16_t rst = g_nfc_reset_cnt;
+        if (tot > 0 || rst > 0) {
+            uint16_t shown = tot < YOKAI_NFC_LOG_MAX ? tot : YOKAI_NFC_LOG_MAX;
+            char tok[YOKAI_NFC_LOG_MAX][8];
+            for (uint16_t i = 0; i < shown; i++) {
+                yokai_nfc_log_entry_t e = g_nfc_log[i];
+                fmt_nfc_cmd(tok[i], sizeof(tok[i]), e);
+            }
+            char l1[32], l2[32], l3[32];
+            int n1 = snprintf(l1, sizeof(l1), "R%u N%u", (unsigned)rst, (unsigned)tot);
+            for (uint16_t i = 0; i < shown && i < 2; i++)
+                n1 += snprintf(l1 + n1, sizeof(l1) - n1, " %s", tok[i]);
+            l2[0] = 0;
+            int n2 = 0;
+            for (uint16_t i = 2; i < shown && i < 5; i++)
+                n2 += snprintf(l2 + n2, sizeof(l2) - n2, "%s%s", n2 ? " " : "", tok[i]);
+            l3[0] = 0;
+            int n3 = 0;
+            for (uint16_t i = 5; i < shown && i < 8; i++)
+                n3 += snprintf(l3 + n3, sizeof(l3) - n3, "%s%s", n3 ? " " : "", tok[i]);
+            mui_canvas_draw_utf8(c, 0, 25, l1);
+            mui_canvas_draw_utf8(c, 0, 41, l2[0] ? l2 : "(ログ消去: 左右)");
+            mui_canvas_draw_utf8(c, 0, 57, l3[0] ? l3 : "左右:クリア 中央:Menu");
+        } else {
+            char uid[24];const uint8_t *b=a->active_image;
+            snprintf(uid,sizeof(uid),"%02X:%02X:%02X:%02X:%02X:%02X:%02X",b[0],b[1],b[2],b[4],b[5],b[6],b[7]);
+            mui_canvas_draw_utf8(c,0,25,uid);
+            mui_canvas_draw_utf8(c,0,41,a->error[0]?a->error:(a->auto_uid&&!a->saved_active?"自動IDリセット ON":"読み取り待機"));
+            mui_canvas_draw_utf8(c,0,57,"中央: メニュー");
+        }
     } else {
         mui_canvas_draw_utf8(c,0,29,a->error[0]?a->error:"NFC");
         mui_canvas_draw_utf8(c,0,44,a->nfc_active?"読み取り待機":"戻る");
@@ -263,6 +367,11 @@ static void draw_detail(mui_view_t *v,mui_canvas_t *c) {
 static void show_detail_menu(yokai_app_t *a);
 static void detail_input(mui_view_t *v,mui_input_event_t *e) {
     yokai_app_t *a=v->user_data;
+    if((e->key==INPUT_KEY_LEFT || e->key==INPUT_KEY_RIGHT) && e->type==INPUT_TYPE_SHORT) {
+        yokai_nfc_log_clear();
+        mui_update(mui());
+        return;
+    }
     if(e->key==INPUT_KEY_CENTER && e->type==INPUT_TYPE_SHORT) {
         stop_nfc(a); a->qr_active=false;
         if(a->catalog_active) show_detail_menu(a);
@@ -407,7 +516,7 @@ static bool entry_matches(const yokai_app_t *a,const yw4_catalog_entry_t *entry)
 }
 static void open_catalog(yokai_app_t *a,unsigned index) {
     if(index>=yw4_catalog_count || !entry_matches(a,&yw4_catalog[index]))return;
-    a->error[0]=0;a->qr_active=false;stop_nfc(a);
+    a->error[0]=0;a->qr_active=false;stop_nfc(a);yokai_nfc_log_clear();
     catalog_label(a->title,sizeof(a->title),&yw4_catalog[index]);
     a->active_index=index;a->saved_active=false;a->list_dirty=false;
     a->catalog_active=yw4_catalog_image(index,a->active_image);
