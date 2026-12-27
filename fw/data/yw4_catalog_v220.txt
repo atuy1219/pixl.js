@@ -43,6 +43,264 @@ tHuUYAOBgeAFbTPAib7ewvSGE7g+xeiTEWhn2hquf8FKMqso7SB7763VSdnOEpDbV//tRX0MyUE7vJfx
 [daily]
 M5A M5B M5C M5D M72 M73 M8Q MAJ MB6 MB7 MBU MBV MBW MBX MBY MBZ MC0 MC1 MH9 MHB MIX MJF MJG MJH MJI MJJ MKX MLI MM2 MMN MMP MMR MMS MMV MN5 MOT MOU MOV MOX MOZ
 
+
+# Yo-kai Gakuen Y (YGY): 111 additional Y-medal IDs (MQG-MVQ) with fixed synthetic UIDs,
+# 36 daily/DX flags (param[3]==1), and 8 official Y-medal subcategories for all 240 Y-medals.
+[ygy_ranges]
+29465-29489,29491-29509,29511-29535,29546-29548,29552-29554,29556,29573-29574,29615,29623-29654
+[ygy_uids]
+cnT9ruDuKEiEsdfbXiM9V64av4aNu0+A/mRIYZb9chinuFebK3hpXwlo6vIoGWgPdqCYUKm+d802clPHEHGqgsnJuqOen4RYl01KEBZRSJvLPRFxqGuT2JX3
+QRJd0YhWut9skp9X7qjYJaC74iB92FAA0brpkZK5Q3SDXugcpCtSb/5hXEf2YPTjK4gHRcbrz52/BbpjGqBo2elh3xZUEFfnXMgsHX2wM9KaZJfvZvZvR1+j
+PgwFsew3o9y59Aw7WxG96+nVFQ9fFZtN/8s+R/AfredkyPJwI5vAw6feWGDMc8vtaMfrXIyp0k6HzH3gwyv7q8o4MFT/WjKMS5XhYJ9eJWHSOu+hHFF0dYKm
+wCp1s6eu5jcUsN8UQ7hJpeHXh2m6ur5Cy24zScTWGaD8Pk9aZ6ewRI35v4IGfxhxjptgrhMQAf0DJYAjZi9odsPUvmYiHQE1wf2znO3exJ7/Fw0PlLJKxThY
+/2RE1v59XZ4p/a8Gh38OF1WugC7t/5AjSyjHxB160smZp3/FOX3nOJ9VDIJQkWHscL2KMAbNqY4YwwMcb8b4nVMTiTNpxH3UAfPOYuaKRPxqZPiPQkNJPh1I
+wwK6f/V6vDgQcyIK3hOG/hHn+v0Lki4R/AZB+JR7QsY2QIq59NBJl1XY4EmmY40IC+CPi5cnuIZSYZyXyFWWFCV3D1qH/VZjNo1gUO2KVBGW60MjKsNkqXyA
+kUnARmOzqpU2JnDI4CL87adGowRHaRs6t2wh2w9OIXpQ52akfwKJy0PPtp6gN1//yuOh6318pH4/t72Bv3NGvf2CC2+b//Cz449vPsNKbXcFp4a230vLX7Cn
+Xegqm/m7oL2sUCAxk3b3FmhO2+ouECEfa+J1XNr8X+MQyrjv
+[ygy_daily]
+MKX MLI MM2 MMN MMP MMR MMS MMV MN5 MOT MOU MOV MOX MOZ MQH MQY MR2 MR3 MRO MS9 MSA MSC MSD MSX MSY MUN MUV MUX MUZ MV0 MV1 MV4 MV5 MVA MVP MVQ
+[ygy_categories]
+MKK	henshin
+MKL	henshin
+MKM	summon
+MKN	summon
+MKO	command
+MKP	command
+MKQ	item
+MKR	item
+MKS	summon
+MKT	summon
+MKU	summon
+MKV	summon
+MKW	mysterial
+MKX	dx
+MKY	summon
+ML0	henshin
+ML1	henshin
+ML2	summon
+ML3	summon
+ML4	command
+ML5	command
+ML6	command
+ML7	command
+ML8	command
+ML9	command
+MLA	summon
+MLB	summon
+MLC	summon
+MLD	summon
+MLE	summon
+MLF	mysterial
+MLG	mysterial
+MLH	mysterial
+MLI	dx
+MLJ	summon
+MLK	henshin
+MLL	henshin
+MLM	summon
+MLN	summon
+MLO	summon
+MLP	summon
+MLQ	summon
+MLR	summon
+MLS	command
+MLT	command
+MLU	command
+MLV	command
+MLW	command
+MLX	command
+MLY	mysterial
+MLZ	mysterial
+MM0	mysterial
+MM1	mysterial
+MM2	dx
+MM3	summon
+MM4	henshin
+MM5	command
+MM6	summon
+MM7	summon
+MM8	summon
+MM9	summon
+MMA	summon
+MMB	item
+MMC	command
+MMD	command
+MME	command
+MMF	command
+MMG	command
+MMH	mysterial
+MMI	mysterial
+MMJ	mysterial
+MMK	mysterial
+MML	mysterial
+MMM	mysterial
+MMN	dx
+MMO	summon
+MMP	dx
+MMR	dx
+MMS	dx
+MMV	dx
+MMW	summon
+MMZ	item
+MN5	dx
+MND	summon
+MNG	summon
+MNH	summon
+MNJ	summon
+MNK	summon
+MNL	summon
+MNM	summon
+MNN	summon
+MNP	summon
+MNT	summon
+MNU	summon
+MNY	summon
+MOC	summon
+MOD	summon
+MOG	mysterial
+MOH	mysterial
+MOI	mysterial
+MOJ	mysterial
+MOK	mysterial
+MOL	mysterial
+MOM	mysterial
+MON	mysterial
+MOO	mysterial
+MOP	mysterial
+MOQ	mysterial
+MOR	mysterial
+MOT	dx
+MOU	dx
+MOV	dx
+MOX	dx
+MOZ	dx
+MPB	item
+MPC	item
+MPE	item
+MPM	command
+MPO	command
+MPP	command
+MPQ	command
+MPR	command
+MPS	command
+MPT	command
+MPX	command
+MPY	henshin
+MPZ	henshin
+MQ0	henshin
+MQF	henshin
+MQH	henshin
+MQI	alien
+MQJ	alien
+MQK	alien
+MQL	alien
+MQM	alien
+MQN	alien
+MQO	item
+MQP	item
+MQQ	item
+MQR	item
+MQS	gakuen
+MQT	gakuen
+MQU	gakuen
+MQV	gakuen
+MQW	gakuen
+MQX	gakuen
+MQY	dx
+MQZ	henshin
+MR0	henshin
+MR1	alien
+MR2	henshin
+MR3	dx
+MR4	henshin
+MR5	item
+MR7	gakuen
+MR8	gakuen
+MR9	gakuen
+MRA	gakuen
+MRB	gakuen
+MRC	gakuen
+MRD	gakuen
+MRE	gakuen
+MRF	gakuen
+MRG	gakuen
+MRH	gakuen
+MRI	gakuen
+MRJ	gakuen
+MRK	alien
+MRL	henshin
+MRM	henshin
+MRN	alien
+MRO	henshin
+MRP	henshin
+MRR	summon
+MRS	summon
+MRT	summon
+MRU	summon
+MRV	alien
+MRW	alien
+MRX	mysterial
+MRY	item
+MRZ	command
+MS0	command
+MS1	command
+MS2	command
+MS3	command
+MS4	command
+MS5	item
+MS6	command
+MS7	command
+MS8	command
+MS9	dx
+MSA	dx
+MSB	summon
+MSC	henshin
+MSD	henshin
+MSE	henshin
+MSF	henshin
+MSQ	command
+MSR	command
+MSS	command
+MSW	henshin
+MSX	henshin
+MSY	henshin
+MT0	command
+MTH	command
+MTI	command
+MUN	dx
+MUV	henshin
+MUW	command
+MUX	dx
+MUY	gakuen
+MUZ	dx
+MV0	henshin
+MV1	henshin
+MV2	command
+MV3	command
+MV4	dx
+MV5	henshin
+MV6	henshin
+MV7	henshin
+MV8	henshin
+MV9	henshin
+MVA	henshin
+MVB	henshin
+MVC	henshin
+MVD	henshin
+MVE	gakuen
+MVF	gakuen
+MVG	gakuen
+MVH	gakuen
+MVI	summon
+MVJ	alien
+MVK	command
+MVL	command
+MVM	command
+MVN	command
+MVO	command
+MVP	henshin
+MVQ	dx
+
 [labels]
 M3I	ark	ジバニャン
 M3J	ark	コマさん
@@ -421,132 +679,243 @@ MJG	disc	麒麟
 MJH	disc	玄武
 MJI	disc	白虎
 MJJ	disc	蒼龍
-MKK	y	
-MKL	y	
-MKM	y	
-MKN	y	
-MKO	y	
-MKP	y	
-MKQ	y	
-MKR	y	
-MKS	y	
-MKT	y	
-MKU	y	
-MKV	y	
-MKW	y	
-MKX	y	紅丸系DX
-MKY	y	
-ML0	y	
-ML1	y	
-ML2	y	
-ML3	y	
-ML4	y	
-ML5	y	
-ML6	y	
-ML7	y	
-ML8	y	
-ML9	y	
-MLA	y	
-MLB	y	
-MLC	y	
-MLD	y	
-MLE	y	
-MLF	y	
-MLG	y	
-MLH	y	
+MKK	y	剣豪紅丸
+MKL	y	獅子王
+MKM	y	バケーラ
+MKN	y	獅子黒カズマ
+MKO	y	紅き一閃
+MKP	y	爆炎列島ウェルダン
+MKQ	y	霊剣 断絶丸
+MKR	y	豪面の盾
+MKS	y	メテオゴン
+MKT	y	オヤノメ
+MKU	y	メドゥーサ
+MKV	y	トグロス
+MKW	y	恋愛禁止の呪い
+MKX	y	ジンペイ＆紅丸
+MKY	y	メラ＆獅子黒
+ML0	y	ナインテイル
+ML1	y	リトルコマンダー
+ML2	y	イズナ
+ML3	y	コマジロ
+ML4	y	怒髪天横一文字斬り
+ML5	y	十文字粉砕斬
+ML6	y	紫の舞
+ML7	y	ビッグチャレンジ
+ML8	y	奥義 紙分身
+ML9	y	百獣ナックル
+MLA	y	サイクロプス
+MLB	y	モモ
+MLC	y	巨大サラリーマン宮沢さん
+MLD	y	クロックマン
+MLE	y	ノートくん
+MLF	y	呪われた古時計
+MLG	y	巨大サラリーマン宮沢さん
+MLH	y	ゲスノート
 MLI	y	九尾＆ナインテイル
-MLJ	y	
-MLK	y	
-MLL	y	
-MLM	y	
-MLN	y	
-MLO	y	
-MLP	y	
-MLQ	y	
-MLR	y	
-MLS	y	
-MLT	y	
-MLU	y	
-MLV	y	
-MLW	y	
-MLX	y	
-MLY	y	
-MLZ	y	
-MM0	y	
-MM1	y	
-MM2	y	ワイルドボーイ系
-MM3	y	
-MM4	y	
-MM5	y	
-MM6	y	
-MM7	y	
-MM8	y	
-MM9	y	
-MMA	y	
-MMB	y	
-MMC	y	
-MMD	y	
-MME	y	
-MMF	y	
-MMG	y	
-MMH	y	
-MMI	y	
-MMJ	y	
-MMK	y	
-MML	y	
-MMM	y	
-MMN	y	ラント＆ミストシャドウ
-MMO	y	
+MLJ	y	九尾＆イズナ
+MLK	y	ワイルドボーイ
+MLL	y	クロックレディ
+MLM	y	ゴロミ
+MLN	y	ブロッケンクロック
+MLO	y	キョンシー
+MLP	y	友道くん
+MLQ	y	トイレの花子さん
+MLR	y	スパルタ教師
+MLS	y	黄昏乱れ撃ち
+MLT	y	タイムバインド
+MLU	y	透明チャレンジ
+MLV	y	ゾンビタイム
+MLW	y	アソビマショ
+MLX	y	バーサーカーモード
+MLY	y	未来を予知するチョコレート
+MLZ	y	映りたがりの友道くん
+MM0	y	トイレの花子さん
+MM1	y	終わらない補習授業
+MM2	y	ジンペイ＆ワイルドボーイ
+MM3	y	ブロッケンクロック＆フブキ
+MM4	y	ミストシャドウ
+MM5	y	ダークブーメラン
+MM6	y	ブルポン
+MM7	y	モグラモス
+MM8	y	ダークアサシン
+MM9	y	ビンキチ
+MMA	y	スキャンダルメシアン
+MMB	y	ワイルドシューター
+MMC	y	スケット呼び
+MMD	y	鋼鉄パイプ・ラッシュ
+MME	y	ワイルドアクト
+MMF	y	ガマの油
+MMG	y	影縫い
+MMH	y	透明ヤンキー黒沢
+MMI	y	超校合体 ガッコウガーＹ
+MMJ	y	勝手に動くパワードスーツ
+MMK	y	絶対に捨てられないムフフ本
+MML	y	仮想世界からの暗殺者
+MMM	y	秘密の研究室 Ｙ研
+MMN	y	ラント&ミストシャドウ
+MMO	y	ジンペイ＆ブルポン
 MMP	y	ジンペイ＆エンマ大王
 MMR	y	紅丸＆覚醒エンマ
-MMS	y	紅丸系DX
-MMV	y	紅丸・ナインテイル報酬
-MMW	y	
-MMZ	y	
+MMS	y	ジンペイ＆剣豪紅丸
+MMV	y	キュウビチェンジメダル
+MMW	y	メデタイ
+MMZ	y	フドウ雷鳴剣
 MN5	y	ジバニャン＆ジンペイ
-MND	y	
-MNG	y	
-MNH	y	
-MNJ	y	
-MNK	y	
-MNL	y	
-MNM	y	
-MNN	y	
-MNP	y	
-MNT	y	
-MNU	y	
-MNY	y	
-MOC	y	
-MOD	y	
-MOG	y	
-MOH	y	
-MOI	y	
-MOJ	y	
-MOK	y	
-MOL	y	
-MOM	y	
-MON	y	
-MOO	y	
-MOP	y	
-MOQ	y	
-MOR	y	
+MND	y	ソウルパックン
+MNG	y	ブラック鬼ャメラ
+MNH	y	サーカス団長
+MNJ	y	アイゾウさん
+MNK	y	ゼンセーライセー
+MNL	y	ジミナディーヌ
+MNM	y	メダツコトスキー
+MNN	y	ブルポン・完
+MNP	y	ブルポン・全
+MNT	y	科学シャーマン
+MNU	y	魚キングデッド
+MNY	y	ザ・ホーム
+MOC	y	バッテンママギラス
+MOD	y	コマ母ちゃん＆コマ
+MOG	y	図書館の甘い罠
+MOH	y	珍客の多いＹマート
+MOI	y	ＥＳＰの真実
+MOJ	y	臼見沢先生の正体
+MOK	y	本当にあった前世の話
+MOL	y	エンターテイナーの執念
+MOM	y	学園マフィアの暗躍
+MON	y	来星ナユの過去
+MOO	y	エイリアン副委員長
+MOP	y	僕が夢見たヒーロー
+MOQ	y	湖畔の怨霊 魚キングデッド
+MOR	y	漆黒の襲撃者
 MOT	y	ジンペイ＆ブルームーン
 MOU	y	チアキ＆スカイスネーカー
-MOV	y	ラント＆DSギャラクシー
+MOV	y	ラント＆ＤＳギャラクシー
 MOX	y	フブキ＆クロックレディ
-MOZ	y	紅丸・スカイスネーカー報酬
-MPB	y	
-MPC	y	
-MPE	y	
-MPM	y	
-MPO	y	
-MPP	y	
-MPQ	y	
-MPR	y	
-MPS	y	
-MPT	y	
-MPX	y	
-MPY	y	
-MPZ	y	
-MQ0	y	
-MQF	y	
+MOZ	y	バイパーコネクターチェンジメダル
+MPB	y	オロチ８ヘッド
+MPC	y	ゴリラガーダー
+MPE	y	獅子王ナックル
+MPM	y	虚影の太刀
+MPO	y	無重力ハンド
+MPP	y	ブルーストリーム
+MPQ	y	マインドトラベル
+MPR	y	彗星ランス
+MPS	y	革命のフルーレ
+MPT	y	流星 飾り斬り
+MPX	y	ハイパービート
+MPY	y	ブルームーン
+MPZ	y	スカイスネーカー
+MQ0	y	ＤＳギャラクシー
+MQF	y	妖怪ヒーローズ
+MQH	ygy	モモタロ丸
+MQI	ygy	来星ナユ
+MQJ	ygy	マゼラ
+MQK	ygy	リゲル
+MQL	ygy	ドーベル
+MQM	ygy	グレイエージェント
+MQN	ygy	ビッグブラック
+MQO	ygy	コマンダー光線銃
+MQP	ygy	ゴロミシューター
+MQQ	ygy	獅子刀 激
+MQR	ygy	蒼月のロッド
+MQS	ygy	寺刃 ジンペイ
+MQT	ygy	玉田 マタロウ
+MQU	ygy	小間 サン太夫
+MQV	ygy	姫川 フブキ
+MQW	ygy	雷堂 メラ
+MQX	ygy	九尾 リュウスケ
+MQY	ygy	超校合体ガッコウガーＹ
+MQZ	ygy	闇ナインテイル
+MR0	ygy	闇獅子王
+MR1	ygy	来星ナユ＆臼見沢ハルヒコ
+MR2	ygy	鎧武者 紅丸
+MR3	ygy	エマ＆エンマ大王
+MR4	ygy	モモンガーレディ
+MR5	ygy	エレガントレイピア
+MR7	ygy	七雲 クウカ
+MR8	ygy	霧隠 ラント
+MR9	ygy	参歩 ツトム
+MRA	ygy	金仁 コマカ
+MRB	ygy	柿留 マックス
+MRC	ygy	布袋 カイト
+MRD	ygy	蛇山 チアキ
+MRE	ygy	三又義 ノズチカ
+MRF	ygy	大王路 エマ
+MRG	ygy	大王路 キンヤ
+MRH	ygy	園等 なつき
+MRI	ygy	臼見沢 ハルヒコ
+MRJ	ygy	雲池 クマ子
+MRK	ygy	天見 エルナ
+MRL	ygy	闇ミストシャドウ
+MRM	ygy	闇クロックレディ
+MRN	ygy	天見 エルナ＆ゾディアライア
+MRO	ygy	アースウォーカー
+MRP	ygy	ザ・バイパー
+MRR	ygy	ミケッティオ
+MRS	ygy	ゾロゾロ・ドロイド
+MRT	ygy	ＯＫハルヒコ
+MRU	ygy	エイリアンビースト
+MRV	ygy	エルゼメキア
+MRW	ygy	ゾディアライア
+MRX	ygy	銀色の宇宙人増殖事件
+MRY	ygy	ミケッティオの首輪
+MRZ	ygy	メカ化
+MS0	ygy	ムチムチ・ムッチー
+MS1	ygy	愛の炎
+MS2	ygy	ダブルアタック
+MS3	ygy	ローラーダッシュ
+MS4	ygy	ダイナミック猫エンド
+MS5	ygy	スターライト斬滅サーベル
+MS6	ygy	メモリアルジャンプ
+MS7	ygy	バックドロッパーニャオス
+MS8	ygy	グランゾート・ネコスカドライブ
+MS9	ygy	三又義＆ザ・バイパー
+MSA	ygy	ジンペイ＆アースウォーカー
+MSB	ygy	バケーラ&ゴロミ&ブルポン&ミケッティオ
+MSC	ygy	アースウォーカーＮＯＡ
+MSD	ygy	アースウォーカーＮＯＡ アーマード
+MSE	ygy	リトルコマンダーＡ
+MSF	ygy	ティーダイン
+MSQ	ygy	ガブリエルスクリュー
+MSR	ygy	フィニッシュスティング
+MSS	ygy	アルティメット・百獣ナックル
+MSW	ygy	ラストティーダイン
+MSX	ygy	ブラックキャット
+MSY	ygy	ＤＳゾディアック
+MT0	ygy	ブスパック
+MTH	ygy	モフモフ・トルネード
+MTI	ygy	モモンガー・スティンガー
+MUN	ygy	ＵＲチェンジメダル
+MUV	ygy	アシュラギルファー
+MUW	ygy	ギルファーフジヤマストライク
+MUX	ygy	魔神チェンジメダル
+MUY	ygy	芦矢 ライム
+MUZ	ygy	ライム＆アシュラギルファー
+MV0	ygy	フドウライザー
+MV1	ygy	スサノブレイダス
+MV2	ygy	不動雷鳴剣
+MV3	ygy	連携変身ムシャブレイダー
+MV4	ygy	豪万蛇&フドウ&須佐野&スサノブレイダス
+MV5	ygy	漆黒丸
+MV6	ygy	ナマハゲ王
+MV7	ygy	テング・ザ・ナイン
+MV8	ygy	ロクロ・ロックス
+MV9	ygy	ＤＳエンシャント
+MVA	ygy	アマテライア
+MVB	ygy	ザシキコマンダー
+MVC	ygy	ニンギョレディ
+MVD	ygy	バイ・カッパー
+MVE	ygy	須ン選組
+MVF	ygy	豪万蛇 スグル
+MVG	ygy	須佐野 オウジロウ
+MVH	ygy	阿万手 ラナ
+MVI	ygy	暴走魔天・空亡
+MVJ	ygy	ミューゼ
+MVK	ygy	闇夜の奇襲
+MVL	ygy	テング旋風脚
+MVM	ygy	スクリューロック
+MVN	ygy	ニンギョウェイブ
+MVO	ygy	クラッシャーラン
+MVP	ygy	ＭＴバウンサー
+MVQ	ygy	ジンペイ＆漆黒丸

@@ -10,6 +10,8 @@
 #include "i18n/language.h"
 #include <stdint.h>
 
+#define NFC_HUB_ITEM_YGY (0x10000u | MINI_APP_ID_YOKAI)
+
 typedef struct {
     mui_view_dispatcher_t *dispatcher;
     mui_list_view_t *list;
@@ -22,6 +24,9 @@ static void selected(mui_list_view_event_t event, mui_list_view_t *list, mui_lis
     switch (id) {
         case MINI_APP_ID_YOKAI:
             app_yokai_open(MINI_APP_ID_NFC_HUB);
+            break;
+        case NFC_HUB_ITEM_YGY:
+            app_yokai_open_ygy(MINI_APP_ID_NFC_HUB);
             break;
         case MINI_APP_ID_AMIIDB:
 #ifdef APP_LEGLAMIIBO_ENABLE
@@ -45,6 +50,7 @@ static void run(mini_app_inst_t *inst) {
     mui_list_view_set_user_data(a->list, a);
     mui_list_view_set_selected_cb(a->list, selected);
     mui_list_view_add_item(a->list, ICON_FOLDER, getLangString(_L_APP_YOKAI), (void*)(uintptr_t)MINI_APP_ID_YOKAI);
+    mui_list_view_add_item(a->list, ICON_FOLDER, "妖怪学園Y", (void*)(uintptr_t)NFC_HUB_ITEM_YGY);
     mui_list_view_add_item(a->list, ICON_FOLDER, "amiibo", (void*)(uintptr_t)MINI_APP_ID_AMIIDB);
 #ifdef APP_LEGLAMIIBO_ENABLE
     mui_list_view_add_item(a->list, ICON_FOLDER, "外部ファイル", (void*)(uintptr_t)MINI_APP_ID_AMIIBO);

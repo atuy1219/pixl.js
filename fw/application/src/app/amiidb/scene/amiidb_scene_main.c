@@ -16,6 +16,8 @@
 
 #include "mui_icons.h"
 
+#define UNIFIED_ITEM_YGY (0x10000u | MINI_APP_ID_YOKAI)
+
 typedef enum {
     AMIIDB_MAIN_MENU_VIEW,
     AMIIDB_MAIN_MENU_SEARCH,
@@ -89,6 +91,7 @@ static void unified_selected(mui_list_view_event_t event,mui_list_view_t *list,m
     app_amiidb_t *app=mui_list_view_get_user_data(list);
     switch((uintptr_t)item->user_data) {
     case MINI_APP_ID_YOKAI: app_yokai_open(MINI_APP_ID_AMIIDB);break;
+    case UNIFIED_ITEM_YGY: app_yokai_open_ygy(MINI_APP_ID_AMIIDB);break;
     case MINI_APP_ID_AMIIDB: mui_scene_dispatcher_next_scene(app->p_scene_dispatcher,AMIIDB_SCENE_MAIN);break;
 #ifdef APP_LEGLAMIIBO_ENABLE
     case MINI_APP_ID_AMIIBO: mini_app_launcher_run(mini_app_launcher(),MINI_APP_ID_AMIIBO);break;
@@ -105,6 +108,7 @@ void amiidb_scene_unified_on_enter(void *user_data) {
     }
     mui_list_view_clear_items(app->p_list_view);
     mui_list_view_add_item(app->p_list_view,ICON_FOLDER,getLangString(_L_APP_YOKAI),(void*)MINI_APP_ID_YOKAI);
+    mui_list_view_add_item(app->p_list_view,ICON_FOLDER,"妖怪学園Y",(void*)UNIFIED_ITEM_YGY);
     mui_list_view_add_item(app->p_list_view,ICON_FOLDER,"amiibo",(void*)MINI_APP_ID_AMIIDB);
 #ifdef APP_LEGLAMIIBO_ENABLE
     mui_list_view_add_item(app->p_list_view,ICON_FOLDER,"外部ファイル",(void*)MINI_APP_ID_AMIIBO);

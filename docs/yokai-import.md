@@ -90,3 +90,12 @@ The visible launcher now opens stock app_amiidb with an appended unified root sc
 ## Medetai Enma
 
 M9D is Medetai Enma (Fanbook 10, A212N/A212), identified by matching the product's printed number at https://www.suruga-ya.jp/product/detail/607144730 to the explicit NFC code at https://www.mtwildwood.net/ja/medals/medal/arc-k-others-enma-jibanyan-komasan-whisper. The publisher describes Karma as a separate bonus download code; the extracted NFC reward tables contain no Karma entry. No claim that the synthetic tag unlocks that weapon is made.
+
+## Yo-kai Gakuen Y (Y-Medal) catalog and dedicated menu
+
+Added a dedicated `妖怪学園Y` entry in the unified root menu (`amiidb_scene_main.c` and `app_nfc_hub.c`) backed by the existing `MINI_APP_ID_YOKAI` app without adding a new app ID or changing settings layouts. Extracted all 240 Y-medals (`MKK`–`MVQ`, IDs 29252–29654) from `nfc_lottery_config.cfg.bin` and `medal_text.cfg.bin`:
+
+- **129 overlapping Y-medals** (`MKK`–`MQF`): preserved all archived UIDs/payloads and updated labels from provisional/blank names to official `medal_text.cfg.bin` names.
+- **111 YGY-only Y-medals** (`MQG`–`MVQ`): added with fixed distinct synthetic UIDs (`[ygy_uids]`, verified via `YGY_UID_HASH` and `YGY_IMAGE_HASH`, all conforming to ISO/IEC 14443-3A with `UID3 != 0x88`). Two names exceeding the 59-byte UTF-8 display limit (`MSB`, `MV4`) use half-width `&` / shortened form.
+- **Menu organization**: `毎日連動 (36)` (`NFC_INFO` field 3 == 1: 23 DX medals + 13 daily henshin medals), `種別ID検索`, `お気に入り` (bitmap expanded from 64 to 80 bytes for 617 entries), `マイ妖怪`, and the 8 official categories (`変身メダル`, `召喚メダル`, `コマンドメダル`, `アイテムメダル`, `ミステリアルメダル`, `学園メダル`, `宇宙人メダル`, `DXメダル`), plus `/yokai/y` external `.bin` fallback.
+- Real-hardware recognition of the 111 synthetic YGY-only images on Yo-kai Gakuen Y remains to be verified on device.
